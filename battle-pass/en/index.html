@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uGa Battle Pass: documentation · uGa Productions</title>
+<meta name="description" content="uGa Battle Pass: documentation 1.0.0 · ESX · QBCore · Qbox">
+<link rel="icon" href="../../assets/uga-icon.png">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" type="button">Contents</button>
+  <a class="brand" href="../../index.html"><img src="../../assets/uga-icon.png" alt="uGa Productions"><span class="name">uGa Productions</span> <small>· Documentation</small></a>
+  <span class="sp"></span>
+  <nav class="langs" aria-label="Other languages"><a href="../en/index.html" aria-current="page" hreflang="en">EN</a><a href="../es/index.html" hreflang="es">ES</a><a href="../pt/index.html" hreflang="pt-BR">PT</a></nav>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="On this page"><h2>Contents</h2><ol><li><a href="#what-the-pass-offers">1. What the pass offers</a></li><li><a href="#requirements-and-compatibility">2. Requirements and compatibility</a></li><li><a href="#performance">3. Performance</a></li><li><a href="#installation-updates-and-removal">4. Installation, updates and removal</a></li><li><a href="#first-steps">5. First steps</a></li><li><a href="#the-pass-as-your-players-see-it">6. The pass, as your players see it</a></li><li><a href="#permissions">7. Permissions</a></li><li><a href="#the-admin-panel-how-it-works">8. The admin panel: how it works</a></li><li><a href="#every-section-of-the-panel">9. Every section of the panel</a><ol><li><a href="#overview">Overview</a></li><li><a href="#features">Features</a></li><li><a href="#seasons-and-rewards">Seasons and rewards</a></li><li><a href="#experience">Experience</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#missions">Missions</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#premium">Premium</a></li><li><a href="#redeem-codes">Redeem codes</a></li><li><a href="#level-purchase">Level purchase</a></li><li><a href="#ranking">Ranking</a></li><li><a href="#look">Look</a></li><li><a href="#texts-and-language">Texts and language</a></li><li><a href="#controls">Controls</a></li><li><a href="#players">Players</a></li><li><a href="#connections">Connections</a></li><li><a href="#permissions-2">Permissions</a></li><li><a href="#log">Log</a></li><li><a href="#versions">Versions</a></li></ol></li><li><a href="#how-players-get-premium">10. How players get premium</a></li><li><a href="#selling-premium-with-tebex">11. Selling premium with Tebex</a></li><li><a href="#connecting-your-other-resources">12. Connecting your other resources</a></li><li><a href="#what-is-open-in-the-code">13. What is open in the code</a></li><li><a href="#frequently-asked-questions">14. Frequently asked questions</a></li><li><a href="#support-and-refunds">15. Support and refunds</a></li><li><a href="#changelog">16. Changelog</a><ol><li><a href="#0-0">1.0.0</a></li></ol></li></ol></nav>
+  <main id="top"><h1>uGa Battle Pass: documentation</h1>
+<p class="meta">Version 1.0.0 · ESX · QBCore · Qbox · English, Spanish and Portuguese</p>
+<p class="lead">A season pass for your server that works the day you install it and that you set up entirely from an in-game admin panel. There is no configuration file to edit.</p>
+<h2 id="what-the-pass-offers"><span class="n">1.</span>What the pass offers</h2>
+<div class="pics"><figure><a href="../../assets/img/gif1-abrir-y-reclamar.gif"><img src="../../assets/img/gif1-abrir-y-reclamar.gif" alt="Opening the pass and claiming rewards"></a><figcaption>Opening the pass and claiming rewards</figcaption></figure></div>
+<p><strong>For your players</strong></p>
+<ul>
+<li>Two reward tracks: free for everyone, and premium. Every level has its own fixed reward. Nothing is random: no boxes, no wheels.</li>
+<li>Rewards of five kinds: money (bank or cash), items, vehicles, titles and custom rewards that your own resource delivers.</li>
+<li>Experience for time played, a daily reward with a streak bonus, a playtime reward, daily and weekly missions and achievements.</li>
+<li>A weekly ranking by time played, with prizes for the top places.</li>
+<li>&quot;Claim all&quot; in one press. A reward that does not fit in the inventory waits; it is never lost.</li>
+<li>The window in English, Spanish and Portuguese: each player picks their language.</li>
+</ul>
+<p><strong>For you and your staff</strong></p>
+<ul>
+<li>Everything is set up in game with <code>/bpadmin</code>: seasons, rewards, experience, missions, achievements, premium, ranking, colours, every text, command and key.</li>
+<li>You work on a draft: nothing reaches players until you press <strong>Save</strong>. Before that you see the list of problems and what will change for players.</li>
+<li>A preview of the pass with your changes, full screen or beside the panel, updated as you edit.</li>
+<li>The version in use and the 30 before it are kept, and you can bring any of them back.</li>
+<li>Three permission levels plus a separate premium permission, using your server&#39;s own permissions.</li>
+<li>A log of everything given and of every staff action, with names, and a page for each player.</li>
+<li>Your own look: colour themes or your own colours, your logo and a background picture, for the whole pass or for one season.</li>
+<li>Optional Discord alerts when something needs a look.</li>
+</ul>
+<p><strong>Ready the day you install it:</strong> a 30-day season with 36 levels, 6 daily and 6 weekly missions, 8 achievements and a weekly ranking with 3 prizes. The factory rewards are money and titles, because they exist on every server.</p>
+<h2 id="requirements-and-compatibility"><span class="n">2.</span>Requirements and compatibility</h2>
+<p><strong>Requirements</strong></p>
+<ul>
+<li><code>oxmysql</code>, with MariaDB or MySQL 8.0.</li>
+<li>The <code>sv_enableNetEventReassembly</code> setting on. It is on by default; if your server turned it off, the console says so in red at start.</li>
+<li>For selling premium with Tebex (optional): a Tebex store and its <code>sv_tebexSecret</code> key on the server.</li>
+</ul>
+<p><code>ox_lib</code> is not needed.</p>
+<p><strong>Frameworks.</strong> ESX, QBCore and Qbox, detected automatically. To force one: <code>setr uga_battlepass:framework &quot;esx&quot;</code> (or <code>qb</code> or <code>qbx</code>). If none is found, the pass waits, says so in the console every 30 seconds and gives nothing until it knows. Without a framework it only runs if you ask for it with <code>setr uga_battlepass:framework &quot;standalone&quot;</code>; in that mode players are known by their licence and money rewards do not work.</p>
+<p><strong>Inventories.</strong></p>
+<div class="table"><table><thead><tr><th></th><th style="text-align:center">ESX</th><th style="text-align:center">QBCore</th><th style="text-align:center">Qbox</th></tr></thead><tbody><tr><td>ox_inventory</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
+<tr><td>The framework&#39;s own inventory</td><td style="text-align:center">✅</td><td style="text-align:center">✅ (qb-inventory)</td><td style="text-align:center">—</td></tr></tbody></table></div>
+<p>Qbox uses ox_inventory. With ESX&#39;s own inventory, weapons are not items, so weapon rewards cannot be delivered: the pass refuses them, does not mark them as claimed, and warns staff. Other inventories (qs-inventory, ps-inventory, core_inventory and others) were not tested; everything that talks to the inventory is in the open file <code>server/bridge.lua</code>, which you can adapt.</p>
+<p><strong>Vehicles.</strong> Vehicle rewards are off by default. On QBCore and Qbox the vehicle goes to the player&#39;s garage <code>pillboxgarage</code>; change it with <code>setr uga_battlepass:garage &quot;name&quot;</code>. On ESX it is added to the player&#39;s vehicles (<code>owned_vehicles</code>) as stored, with no garage name; the garage setting does nothing there. Test on your server that your garage shows it before turning vehicle rewards on.</p>
+<p><strong>Tested in game</strong> on ESX, QBCore and Qbox, with MariaDB and MySQL 8.0.</p>
+<h2 id="performance"><span class="n">3.</span>Performance</h2>
+<div class="pics grid"><figure><a href="../../assets/img/16-resmon-reposo.jpg"><img src="../../assets/img/16-resmon-reposo.jpg" alt="resmon with the pass closed" loading="lazy"></a><figcaption>resmon with the pass closed</figcaption></figure><figure><a href="../../assets/img/17-resmon-pase-abierto.jpg"><img src="../../assets/img/17-resmon-pase-abierto.jpg" alt="resmon with the pass open" loading="lazy"></a><figcaption>resmon with the pass open</figcaption></figure></div>
+<p>Measured with <code>resmon 1</code> on the encrypted build that buyers receive:</p>
+<div class="table"><table><thead><tr><th>State</th><th>CPU on the player&#39;s side</th></tr></thead><tbody><tr><td>Pass closed</td><td>0.00 ms</td></tr>
+<tr><td>Pass open</td><td>0.00 ms</td></tr>
+<tr><td>Claiming a reward</td><td>0.01 – 0.03 ms, for a moment</td></tr>
+<tr><td>Admin panel open</td><td>0.00 ms</td></tr></tbody></table></div>
+<p>On the server, the pass works when a player does something. In the background it wakes every 10 seconds to count each player&#39;s minutes, and every 5 minutes it saves progress, closes the ranking week when it is due and tidies the log.</p>
+<h2 id="installation-updates-and-removal"><span class="n">4.</span>Installation, updates and removal</h2>
+<p><strong>Install</strong></p>
+<ol>
+<li><p>Copy the <code>uga_battlepass</code> folder into your server resources.</p>
+</li>
+<li><p>In <code>server.cfg</code>, after <code>oxmysql</code> and your framework, add:</p>
+<pre><code>ensure uga_battlepass
+add_ace group.admin uga_battlepass.admin allow
+add_ace group.admin uga_battlepass.premium allow
+</code></pre>
+<p>On QBCore, both <code>add_ace</code> lines take <code>qbcore.admin</code> instead of <code>group.admin</code>: admins there are not in <code>group.admin</code>.</p>
+<p>The second line opens the whole panel to your admins. The third lets them hand out premium and manage redeem codes; to be the only one who can, give it to your account alone (see &quot;Permissions&quot;).</p>
+</li>
+<li><p>Start the server. The pass creates its own tables; there is nothing to import.</p>
+</li>
+<li><p>Check the console. It must show the detected framework and inventory, for example <code>Framework: esx. Inventory: ox.</code>, and then the line <code>Version 1.0.0 ready.</code></p>
+</li>
+</ol>
+<p><strong>Update to a new version</strong></p>
+<p>Replace the <code>uga_battlepass</code> folder with the new one and restart the server (or type <code>refresh</code> and then <code>restart uga_battlepass</code> in the console). Your configuration, seasons and all player progress are kept, and the tables are updated by themselves.</p>
+<p><strong>Remove</strong></p>
+<p>Take the <code>ensure uga_battlepass</code> line out of <code>server.cfg</code>. The data stays in the database, in the tables whose names start with <code>uga_bp_</code>; delete those tables only if you will not use the pass again.</p>
+<h2 id="first-steps"><span class="n">5.</span>First steps</h2>
+<ol>
+<li>Join your server and type <code>/bpadmin</code>. The first time, the <strong>First steps</strong> guide opens: it shows what it detected, and in four steps you set your clock (time zone and the hour the day starts) and pick a colour theme.</li>
+<li>Go to <strong>Seasons and rewards</strong> and check the season: its name, its dates and the reward of each level.</li>
+<li>Press <strong>Save</strong>. From that moment players see your pass.</li>
+</ol>
+<p>Players open it with the <strong>F6</strong> key or with <code>/battlepass</code>. Both can be changed in <strong>Controls</strong>.</p>
+<p>To give items instead of money, open a level in <strong>Seasons and rewards</strong>, choose &quot;Item&quot; and pick it from the list of items of your server.</p>
+<h2 id="the-pass-as-your-players-see-it"><span class="n">6.</span>The pass, as your players see it</h2>
+<div class="pics grid"><figure><a href="../../assets/img/01-premios.jpg"><img src="../../assets/img/01-premios.jpg" alt="Rewards tab: free and premium tracks" loading="lazy"></a><figcaption>Rewards tab: free and premium tracks</figcaption></figure><figure><a href="../../assets/img/02-misiones.jpg"><img src="../../assets/img/02-misiones.jpg" alt="Missions tab" loading="lazy"></a><figcaption>Missions tab</figcaption></figure><figure><a href="../../assets/img/03-logros.jpg"><img src="../../assets/img/03-logros.jpg" alt="Achievements tab" loading="lazy"></a><figcaption>Achievements tab</figcaption></figure><figure><a href="../../assets/img/04-ranking.jpg"><img src="../../assets/img/04-ranking.jpg" alt="Weekly ranking" loading="lazy"></a><figcaption>Weekly ranking</figcaption></figure><figure><a href="../../assets/img/05-premium.jpg"><img src="../../assets/img/05-premium.jpg" alt="Premium window" loading="lazy"></a><figcaption>Premium window</figcaption></figure></div>
+<p><strong>The window</strong> has four tabs: <strong>Rewards</strong>, <strong>Missions</strong>, <strong>Achievements</strong> and <strong>Ranking</strong>. A tab that is turned off in the panel does not show.</p>
+<p><strong>Rewards.</strong> At the top, the player&#39;s level and a bar with their progress to the next level. Below, the level track: free rewards on one row and premium rewards on the other. Each reward shows its kind, amount, importance (common, rare, epic or legendary) and where it goes (&quot;Goes straight to your inventory&quot;, &quot;Sent to your garage&quot;…). A reward is claimed with <strong>Claim</strong>. <strong>Claim all</strong> claims, in order, everything that is ready; if a reward does not fit in the inventory it stops there, and that reward and the ones after it stay ready to claim.</p>
+<p><strong>Experience.</strong> The player earns experience while the season is running:</p>
+<ul>
+<li>for every minute connected with a character, up to a daily cap;</li>
+<li>with the <strong>daily reward</strong>, once a day. Claiming it several days in a row completes a streak that pays a bonus;</li>
+<li>with the <strong>playtime reward</strong>: one every so many minutes connected. They bank up to a maximum until the player claims them;</li>
+<li>with <strong>missions</strong> and <strong>achievements</strong>;</li>
+<li>from other resources of your server, if you connect them (see &quot;Connecting your other resources&quot;).</li>
+</ul>
+<p>Every source has its own cap, set in <strong>Experience</strong>.</p>
+<p><strong>After the season ends,</strong> the extra days to claim begin: players can still claim what they earned, but nobody earns experience, and premium and levels cannot be bought or redeemed until the next season starts.</p>
+<p><strong>Missions.</strong> Daily and weekly. Each player sees a few missions taken in order from your lists; they renew at the start of the day or the week. When one is done, the player claims its experience.</p>
+<p><strong>Achievements.</strong> Goals reached once: per season or forever. They unlock by themselves when the goal is reached.</p>
+<p><strong>Ranking.</strong> The 10 players with the most time played this week, the player&#39;s own place and the time left to the weekly close. When the week closes, the top places get their prize; whoever is not connected gets it on joining.</p>
+<p><strong>Premium.</strong> The <strong>Get premium</strong> button opens a window with the ways you turned on: buy with in-game money, buy in your store, your text explaining how to get it, and a field to type a redeem code or a Tebex purchase number. Premium unlocks the second track, including the premium rewards of the levels the player already reached.</p>
+<p><strong>Notices.</strong> Short notices on screen when the player levels up, completes a mission, unlocks an achievement or has something ready to claim. They can be turned off.</p>
+<p><strong>What belongs to the character and what to the account.</strong> Experience, level, missions and achievements belong to each character. Premium, claimed rewards and titles belong to the player&#39;s account and to the season: a player with several characters has premium on all of them, and each reward of the season is given once per account.</p>
+<h2 id="permissions"><span class="n">7.</span>Permissions</h2>
+<p>The pass uses your server&#39;s own permissions (<code>add_ace</code> lines in <code>server.cfg</code>). There are three levels; each one includes the one before:</p>
+<div class="table"><table><thead><tr><th>Permission</th><th>What it allows</th></tr></thead><tbody><tr><td><code>uga_battlepass.view</code></td><td>Look at every section of the panel, changing nothing</td></tr>
+<tr><td><code>uga_battlepass.manage</code></td><td>Also: give or take experience, allow a delivery in doubt to be claimed again, and review ranking prizes</td></tr>
+<tr><td><code>uga_battlepass.admin</code></td><td>Also: change and save the whole configuration, and copy or import it</td></tr></tbody></table></div>
+<p>And one more, apart from the levels:</p>
+<div class="table"><table><thead><tr><th>Permission</th><th>What it allows</th></tr></thead><tbody><tr><td><code>uga_battlepass.premium</code></td><td>Give or remove premium, and create, see or revoke redeem codes. Whoever has it also needs one of the three levels to open the panel</td></tr></tbody></table></div>
+<p>To be the only one who can hand out premium, give it to your account instead of a group: <code>add_ace identifier.license:YOUR_LICENSE uga_battlepass.premium allow</code>.</p>
+<p>Example for moderators: <code>add_ace group.mod uga_battlepass.manage allow</code> (on QBCore: <code>add_ace qbcore.mod uga_battlepass.manage allow</code>). The <strong>Permissions</strong> section of the panel shows the exact lines for your server.</p>
+<p>Nobody can give premium or experience to their own account, or redeem a code they created. The one exception is <strong>Give experience to everyone</strong>, which also reaches the characters of the admin who uses it. Every action is logged with the name of whoever did it.</p>
+<h2 id="the-admin-panel-how-it-works"><span class="n">8.</span>The admin panel: how it works</h2>
+<div class="pics grid"><figure><a href="../../assets/img/06-panel-lado-a-lado.jpg"><img src="../../assets/img/06-panel-lado-a-lado.jpg" alt="The panel with the pass beside it" loading="lazy"></a><figcaption>The panel with the pass beside it</figcaption></figure><figure><a href="../../assets/img/gif2-panel-color-en-vivo.gif"><img src="../../assets/img/gif2-panel-color-en-vivo.gif" alt="Changing a colour and seeing it live" loading="lazy"></a><figcaption>Changing a colour and seeing it live</figcaption></figure></div>
+<p>Open it with <code>/bpadmin</code> (the command can be changed in <strong>Controls</strong>). The sections are on the left; the one you open shows on the right.</p>
+<p><strong>Draft and Save.</strong> Everything you change goes to a draft. Players see nothing until you press <strong>Save</strong>.</p>
+<ul>
+<li><strong>Save draft</strong> keeps your work without applying it. You can close the panel and come back later.</li>
+<li><strong>Save</strong> shows first what will change for players and the list of problems, and applies the changes when you confirm. Players see them at once.</li>
+<li><strong>Discard draft</strong> throws away what you changed and goes back to what is applied.</li>
+</ul>
+<p><strong>Problems.</strong> Errors must be fixed before saving; warnings let you save anyway. Each problem takes you to the exact field. A field with an error is marked in red. The panel also warns when a colour makes a text hard to read, and when a reward names an item that does not exist on your server.</p>
+<p><strong>Preview.</strong> <strong>Preview</strong> shows the pass with your draft and a sample player, full screen; nothing you do there is real. <strong>Show beside</strong> draws the pass next to the panel and updates it with every change. The preview language can be chosen apart from yours.</p>
+<p><strong>Factory value.</strong> Every option you changed shows its original value and a button to go back to it. <strong>Reset the section</strong> puts the whole section back as it came.</p>
+<p><strong>Search and help.</strong> The search box at the top finds any option by a word, for example &quot;streak&quot; or &quot;colour&quot;. The <strong>Help</strong> button of each section explains it in a few lines.</p>
+<p><strong>One editor at a time.</strong> While an admin is editing, the others see the panel read-only, with a notice that says who is editing. When that admin closes the panel, another admin can edit.</p>
+<p><strong>A running season is protected.</strong> The panel does not let you move the start of a season that already started, change its experience per level, or change or remove a reward someone already claimed.</p>
+<p><strong>Versions.</strong> Every save is kept: the version in use and the 30 before it are in <strong>Versions</strong>, where you can bring any of them back to the draft.</p>
+<p><strong>Convenience.</strong> Everything works with the keyboard (Tab, Enter and Esc) and Ctrl+S saves the draft. <strong>Text size</strong> makes the panel&#39;s letters bigger or smaller, only for you. The panel is shown in the language you chose in your own pass window, and you can change it at the top with <strong>Language</strong>.</p>
+<h2 id="every-section-of-the-panel"><span class="n">9.</span>Every section of the panel</h2>
+<h3 id="overview">Overview</h3>
+<p>How the pass is doing right now: the running season and its stage, players online, players in the season, how many have premium, rewards claimed and deliveries in doubt; the detected framework and inventory, whether the Tebex key is set, the pass version and the configuration version, and the latest alerts.</p>
+<ul>
+<li><strong>Copy diagnostics:</strong> a text to paste when you ask for support. It carries no names or player data.</li>
+<li><strong>Copy configuration backup</strong> (admin level): the whole configuration as text, to keep it or to take it to another server. Private data, such as the Discord webhook address, is left out.</li>
+<li><strong>Import configuration</strong> (admin level): paste a backup, from this server or another. It goes to the draft: review it and press Save.</li>
+</ul>
+<h3 id="features">Features</h3>
+<div class="pics"><figure><a href="../../assets/img/10-panel-funciones.jpg"><img src="../../assets/img/10-panel-funciones.jpg" alt="Features" loading="lazy"></a><figcaption>Features</figcaption></figure></div>
+<p>Turn each part of the pass on or off. What is off disappears from the player&#39;s window.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Daily reward</td><td>One experience reward per day, claimed from the window.</td><td>On</td><td></td></tr>
+<tr><td>Streak of days in a row</td><td>Gives a bonus for claiming the daily reward several days in a row. Needs the daily reward.</td><td>On</td><td></td></tr>
+<tr><td>Playtime reward</td><td>A reward every so often while connected, banked until the player claims it.</td><td>On</td><td></td></tr>
+<tr><td>Daily missions</td><td>Missions that renew every day.</td><td>On</td><td></td></tr>
+<tr><td>Weekly missions</td><td>Missions that renew every week.</td><td>On</td><td></td></tr>
+<tr><td>Achievements</td><td>Goals reached once, which can give experience.</td><td>On</td><td></td></tr>
+<tr><td>Level purchase</td><td>Players can pay in-game money to gain a level.</td><td>Off</td><td></td></tr>
+<tr><td>Weekly ranking</td><td>Board with the players who played the most this week.</td><td>On</td><td></td></tr>
+<tr><td>Premium track</td><td>Second track of rewards. When off, the pass has only the free track.</td><td>On</td><td></td></tr>
+<tr><td>Titles</td><td>Title rewards. Other resources can read the player&#39;s title.</td><td>On</td><td></td></tr>
+<tr><td>Vehicle rewards</td><td>Off by default. Turn it on only after testing that the vehicle reaches your garage.</td><td>Off</td><td></td></tr>
+<tr><td>Notices outside the window</td><td>Short notices on level up or when something can be claimed.</td><td>On</td><td></td></tr>
+<tr><td>Experience from other resources</td><td>Lets jobs or events of your server give pass experience.</td><td>On</td><td></td></tr></tbody></table></div>
+<h3 id="seasons-and-rewards">Seasons and rewards</h3>
+<div class="pics"><figure><a href="../../assets/img/07-panel-editor-premio.jpg"><img src="../../assets/img/07-panel-editor-premio.jpg" alt="Editing a reward" loading="lazy"></a><figcaption>Editing a reward</figcaption></figure></div>
+<p>Here you build the seasons and their rewards. A season has:</p>
+<div class="table"><table><thead><tr><th>Field</th><th>What it is</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Name</td><td>In the three languages</td><td>Season 1</td><td>Up to 28 characters</td></tr>
+<tr><td>Starts</td><td>Date and time, in your time zone</td><td>The day you install</td><td>Up to the year 2099</td></tr>
+<tr><td>Length in days</td><td>How long it gives experience</td><td>30</td><td>7 – 120</td></tr>
+<tr><td>Extra days to claim</td><td>After the end, players can still claim what they earned</td><td>7</td><td>0 – 30</td></tr>
+<tr><td>Levels</td><td>How many levels the season has</td><td>36</td><td>5 – 100</td></tr>
+<tr><td>Experience per level</td><td>What the first level costs</td><td>130</td><td>10 – 10,000</td></tr>
+<tr><td>Increase per level</td><td>Each level costs this much more than the one before. At 0, all cost the same</td><td>0</td><td>0 – 1,000</td></tr></tbody></table></div>
+<p>The panel shows how much the last level and the whole pass cost.</p>
+<p><strong>Rewards.</strong> A grid with one cell per level, on the free track and on the premium track. Press a cell to set its reward:</p>
+<ul>
+<li><strong>Kind:</strong> money (bank or cash), item, vehicle, title or custom.</li>
+<li><strong>Item:</strong> type part of its name and choose it from the items of your server. Its picture is taken from your inventory when it has one. If you type a name that does not exist, the panel warns you; a player who claims it gets nothing, the reward stays ready to claim, and staff are alerted.</li>
+<li><strong>Vehicle:</strong> the model name in the game, for example <code>sultan</code>. Vehicle rewards must also be turned on in Features.</li>
+<li><strong>Title:</strong> one word to tell it apart, and the name the player sees.</li>
+<li><strong>Custom:</strong> an identifier that your own resource receives (see &quot;Connecting your other resources&quot;).</li>
+<li><strong>Amount, name</strong> (in the three languages), <strong>importance</strong> (common, rare, epic or legendary: the colour of its band), <strong>icon</strong> and, if you want, <strong>your own picture</strong> by link.</li>
+</ul>
+<p>You can move or copy a reward to another level or to the other track, fill a range of empty levels with it, or carry it with the mouse to another cell (if the target has a reward, they swap). <strong>Fill premium from free</strong> puts, on every level without a premium reward, the free money multiplied by the &quot;Premium cash multiplier&quot; (Premium section).</p>
+<p><strong>This season&#39;s own look.</strong> A season can have its own colours, logo and background picture while it lasts; when it ends, the pass goes back to the general look.</p>
+<p><strong>More seasons.</strong> <strong>New season</strong> adds one that starts when the last one&#39;s extra days to claim end, copying its rewards; you can also start from the factory template or empty. <strong>Copy this season</strong> gives it as text, and <strong>Paste a season</strong> adds a copied one at the end, from this server or another. Up to 12 seasons are kept, and they do not share days. When a season and its extra days to claim end, the next one starts by itself. Those extra days give players time to collect what they earned before the next season; if you prefer seasons back to back, set &quot;Extra days to claim&quot; to 0. The panel shows the dates of each season and reminds you when there is no next one.</p>
+<p><strong>Extend the running season.</strong> Adds 1 to 14 days to make up for server downtime, up to 120 days in total, and applies at once. Apply or discard your draft first. If you already planned the next season, move its start later first so the two do not overlap.</p>
+<h3 id="experience">Experience</h3>
+<p>How much experience each source gives and its daily cap.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Experience per minute played</td><td>Added every minute the player is connected with a character.</td><td>1 experience</td><td>0 – 20</td></tr>
+<tr><td>Daily cap for time played</td><td>Most that can be earned per day just for being connected. It is the brake against idling.</td><td>240 experience</td><td>0 – 2,000</td></tr>
+<tr><td>Daily reward experience</td><td>The first daily reward of each season always reaches level 1.<br><em>Only when &quot;Daily reward&quot; is on.</em></td><td>25 experience</td><td>0 – 1,000</td></tr>
+<tr><td>Days in the streak</td><td>Completing these days in a row pays the bonus and the streak starts over.<br><em>Only when &quot;Streak of days in a row&quot; is on.</em></td><td>7 days</td><td>2 – 14</td></tr>
+<tr><td>Bonus for completing the streak</td><td>Added to the daily reward on the last day of the streak.<br><em>Only when &quot;Streak of days in a row&quot; is on.</em></td><td>60 experience</td><td>0 – 2,000</td></tr>
+<tr><td>Playtime reward experience</td><td>What each playtime reward gives.<br><em>Only when &quot;Playtime reward&quot; is on.</em></td><td>15 experience</td><td>0 – 1,000</td></tr>
+<tr><td>Minutes for each reward</td><td>Connected time needed to earn one.<br><em>Only when &quot;Playtime reward&quot; is on.</em></td><td>60 minutes</td><td>15 – 240</td></tr>
+<tr><td>Playtime rewards per day</td><td>How many can be earned in a day.<br><em>Only when &quot;Playtime reward&quot; is on.</em></td><td>6</td><td>1 – 24</td></tr>
+<tr><td>Rewards that can be banked</td><td>How many can wait unclaimed. At the maximum no more are earned until they are claimed.<br><em>Only when &quot;Playtime reward&quot; is on.</em></td><td>3</td><td>1 – 12</td></tr>
+<tr><td>Maximum per grant from another resource</td><td>If a resource sends more than this at once, it is cut.<br><em>Only when &quot;Experience from other resources&quot; is on.</em></td><td>100 experience</td><td>1 – 5,000</td></tr>
+<tr><td>Daily cap from other resources</td><td>Most a player gets per day from all resources together.<br><em>Only when &quot;Experience from other resources&quot; is on.</em></td><td>300 experience</td><td>0 – 20,000</td></tr></tbody></table></div>
+<h3 id="schedule">Schedule</h3>
+<p>When the day and the week of the pass start. The daily reward, the daily missions and the daily caps renew at the start of the day; the weekly missions and the ranking, at the start of the week.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Time zone</td><td>Your country&#39;s time against universal time. Example: New York in winter is UTC-05:00. It does not change by itself for daylight saving.</td><td>UTC+00:00</td><td>UTC-12:00 – UTC+14:00</td></tr>
+<tr><td>Hour the day starts</td><td>At this hour the daily reward, daily missions and caps renew.</td><td>06:00</td><td>00:00 – 23:00</td></tr>
+<tr><td>Day the week starts</td><td>On that day weekly missions renew and the ranking closes.</td><td>Monday</td><td>Monday – Sunday</td></tr></tbody></table></div>
+<h3 id="missions">Missions</h3>
+<div class="pics"><figure><a href="../../assets/img/08-panel-misiones.jpg"><img src="../../assets/img/08-panel-misiones.jpg" alt="Missions in the panel" loading="lazy"></a><figcaption>Missions in the panel</figcaption></figure></div>
+<p>Two lists, daily and weekly, of up to 30 missions each. Every day and every week the pass takes, in order, the number of missions you choose to show; keep more missions active than the number shown so they vary.</p>
+<p>Each mission has a name and a description in the three languages, an icon, what must be done, how much, the experience it gives, whether it is for premium players only, and whether it is active. What can be asked:</p>
+<div class="table"><table><thead><tr><th>Goal</th><th>Counts</th></tr></thead><tbody><tr><td>Minutes played</td><td>Minutes connected with a character</td></tr>
+<tr><td>Daily rewards claimed</td><td>Daily rewards the player claims</td></tr>
+<tr><td>Levels gained</td><td>Pass levels gained</td></tr>
+<tr><td>Pass rewards claimed</td><td>Rewards of the tracks the player claims</td></tr>
+<tr><td>Counter from another resource</td><td>What your own resource adds (see &quot;Connecting your other resources&quot;)</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Daily missions shown</td><td>From the daily list, how many appear each day.<br><em>Only when &quot;Daily missions&quot; is on.</em></td><td>3</td><td>1 – 5</td></tr>
+<tr><td>Weekly missions shown</td><td>From the weekly list, how many appear each week.<br><em>Only when &quot;Weekly missions&quot; is on.</em></td><td>3</td><td>1 – 5</td></tr></tbody></table></div>
+<h3 id="achievements">Achievements</h3>
+<p>Goals completed once that can give experience, up to 40. Each one has a name and a description in the three languages, an icon, what must be reached, how much, the experience it gives, and whether it is earned <strong>once per season</strong> (it can be earned again in the next one) or <strong>only once, forever</strong>. What can be asked:</p>
+<div class="table"><table><thead><tr><th>Goal</th><th>Counts</th></tr></thead><tbody><tr><td>Level reached</td><td>The player&#39;s level in the pass</td></tr>
+<tr><td>Streak days</td><td>Days in a row claiming the daily reward</td></tr>
+<tr><td>Hours played</td><td>Hours connected with a character</td></tr>
+<tr><td>Pass rewards claimed</td><td>Rewards of the tracks the player claimed</td></tr>
+<tr><td>Missions completed</td><td>Daily and weekly missions completed</td></tr>
+<tr><td>Counter from another resource</td><td>What your own resource adds</td></tr></tbody></table></div>
+<p>Achievements are turned on and off in Features.</p>
+<h3 id="premium">Premium</h3>
+<div class="pics"><figure><a href="../../assets/img/11-panel-premium-tebex.jpg"><img src="../../assets/img/11-panel-premium-tebex.jpg" alt="Premium and Tebex options" loading="lazy"></a><figcaption>Premium and Tebex options</figcaption></figure></div>
+<p>How your players get premium. You can turn on one way or several; they are explained in &quot;How players get premium&quot;.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Premium cash multiplier</td><td>Used by the button that fills the premium track from the free one.<br><em>Only when &quot;Premium track&quot; is on.</em></td><td>3</td><td>1 – 10</td></tr>
+<tr><td>Purchase through Tebex</td><td>The player buys in your store and types the purchase number in the pass.</td><td>Off</td><td></td></tr>
+<tr><td>Tebex package number</td><td>Only purchases of this package are accepted. It is in the package address in your Tebex panel.<br><em>Only when &quot;Purchase through Tebex&quot; is on.</em></td><td>—</td><td></td></tr>
+<tr><td>Link to your store</td><td>Shown to the player to copy. It must start with https://<br><em>Only when &quot;Purchase through Tebex&quot; is on.</em></td><td>—</td><td></td></tr>
+<tr><td>Purchase with in-game money</td><td>Charge and delivery are immediate.</td><td>Off</td><td></td></tr>
+<tr><td>Price in in-game money</td><td>What the player is charged.<br><em>Only when &quot;Purchase with in-game money&quot; is on.</em></td><td>250,000</td><td>1 – 100,000,000</td></tr>
+<tr><td>Charged from</td><td>The character&#39;s bank or cash.<br><em>Only when &quot;Purchase with in-game money&quot; is on.</em></td><td>Bank</td><td>Bank, Cash</td></tr>
+<tr><td>How to get premium</td><td>Shows the player a text of yours and, if you want, a link: your Discord, a ticket or a page. Use it when staff hand out premium with a code or from the Players section.</td><td>On</td><td></td></tr>
+<tr><td>Link (optional)</td><td>Your Discord, a ticket or any page you want. It must start with https://<br><em>Only when &quot;How to get premium&quot; is on.</em></td><td>—</td><td></td></tr>
+<tr><td>Text for the player</td><td>What they have to do to get premium. It shows above the field to redeem a code.<br><em>Only when &quot;How to get premium&quot; is on.</em></td><td>To get premium, talk to the server staff.</td><td></td></tr>
+<tr><td>Redeem codes</td><td>Single-use codes you create in the Redeem codes section.</td><td>On</td><td></td></tr>
+<tr><td>Price shown</td><td>Free text, for example &quot;USD 5&quot;. It only informs; it charges nothing.</td><td>—</td><td></td></tr>
+<tr><td>Keep premium after a refund</td><td>When off, a Tebex refund removes premium. Rewards already claimed are never touched.</td><td>Off</td><td></td></tr></tbody></table></div>
+<h3 id="redeem-codes">Redeem codes</h3>
+<p>Single-use codes that give premium. Use them for gifts, giveaways or whatever staff decide.</p>
+<ul>
+<li>Create 1 to 100 at a time, with a note to remember who they are for and an optional expiry in days.</li>
+<li>The list shows each code as free, redeemed (by whom and when), expired or revoked. Tebex purchases appear there too.</li>
+<li>A free code can be revoked; a redeemed one cannot. <strong>Copy the unused codes</strong> gives every code that can still be redeemed, one per line.</li>
+<li>If a player who already has premium types a code, the code is not used up.</li>
+<li>Five wrong tries within ten minutes block redeeming for that account until ten minutes have passed since the first of them.</li>
+<li>Codes are redeemed only while a season is running.</li>
+<li>Unused codes are shown in full only to staff with the premium permission.</li>
+</ul>
+<h3 id="level-purchase">Level purchase</h3>
+<p>Lets players buy levels with in-game money while the season is running. It is off by default: a rich player could finish the pass without playing.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Price per level</td><td>In in-game money.<br><em>Only when &quot;Level purchase&quot; is on.</em></td><td>50,000</td><td>1 – 100,000,000</td></tr>
+<tr><td>Charged from</td><td>The character&#39;s bank or cash.<br><em>Only when &quot;Level purchase&quot; is on.</em></td><td>Bank</td><td>Bank, Cash</td></tr>
+<tr><td>Levels that can be bought per day</td><td>A low number stops someone from finishing the pass just by paying.<br><em>Only when &quot;Level purchase&quot; is on.</em></td><td>1</td><td>1 – 10</td></tr></tbody></table></div>
+<h3 id="ranking">Ranking</h3>
+<div class="pics"><figure><a href="../../assets/img/12-panel-ranking.jpg"><img src="../../assets/img/12-panel-ranking.jpg" alt="Ranking prizes" loading="lazy"></a><figcaption>Ranking prizes</figcaption></figure></div>
+<p>The weekly ranking by time played and its prizes.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Places with a prize</td><td>How many of the top get a prize when the week closes.<br><em>Only when &quot;Weekly ranking&quot; is on.</em></td><td>3</td><td>1 – 10</td></tr>
+<tr><td>Hours per day considered suspicious</td><td>If a winner went over these hours in a single day, the prize is held until you review it.<br><em>Only when &quot;Weekly ranking&quot; is on.</em></td><td>16 hours</td><td>4 – 24</td></tr>
+<tr><td>Staff are left out of the ranking</td><td>Whoever has permission on this panel does not show in the table and wins no prizes. Turn it off to see yourself in the ranking.</td><td>On</td><td></td></tr></tbody></table></div>
+<p><strong>Prizes per place:</strong> money or an item for each place with a prize. Factory prizes: 25,000, 15,000 and 8,000 in the bank.</p>
+<p><strong>Prizes of closed weeks:</strong> each prize shows its state: paid; paid when they connect; held for review; or cancelled. A held prize is released or cancelled from here; nobody can decide on their own prize. The ranking week closes at the start of the week of the pass, and prizes are handed out within the next 5 minutes.</p>
+<h3 id="look">Look</h3>
+<div class="pics grid"><figure><a href="../../assets/img/09-panel-aspecto.jpg"><img src="../../assets/img/09-panel-aspecto.jpg" alt="Look" loading="lazy"></a><figcaption>Look</figcaption></figure><figure><a href="../../assets/img/15-panel-selector-de-color.jpg"><img src="../../assets/img/15-panel-selector-de-color.jpg" alt="Colour picker" loading="lazy"></a><figcaption>Colour picker</figcaption></figure><figure><a href="../../assets/img/13-logo-y-fondo-propios.jpg"><img src="../../assets/img/13-logo-y-fondo-propios.jpg" alt="Your own logo and background" loading="lazy"></a><figcaption>Your own logo and background</figcaption></figure></div>
+<p>The colours and size of the pass. The panel warns when a colour makes a text hard to read.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Theme</td><td>A ready-made theme, or &quot;Custom&quot; to choose each colour.</td><td>Dusk</td><td>Dusk, Crimson, Ocean, Forest, Mono, Custom</td></tr>
+<tr><td>Main colour</td><td>Buttons, progress bar and level.</td><td><code>#FF7A1A</code></td><td></td></tr>
+<tr><td>Free track colour</td><td>Also marks what is already claimed.</td><td><code>#3DDC84</code></td><td></td></tr>
+<tr><td>Premium track colour</td><td>Premium buttons and marks.</td><td><code>#F2C94C</code></td><td></td></tr>
+<tr><td>Background</td><td>Window background.</td><td><code>#0C0C0F</code></td><td></td></tr>
+<tr><td>Card background</td><td>Bars and cards over the background.</td><td><code>#16161B</code></td><td></td></tr>
+<tr><td>Text</td><td>It must read well over both backgrounds.</td><td><code>#F4F4F6</code></td><td></td></tr>
+<tr><td>Common reward colour</td><td>Top band of common rewards.</td><td><code>#8D8D99</code></td><td></td></tr>
+<tr><td>Rare reward colour</td><td>Top band of rare rewards.</td><td><code>#4DA3FF</code></td><td></td></tr>
+<tr><td>Epic reward colour</td><td>Top band of epic rewards.</td><td><code>#B36BFF</code></td><td></td></tr>
+<tr><td>Legendary reward colour</td><td>Top band of legendary rewards.</td><td><code>#FFB020</code></td><td></td></tr>
+<tr><td>Logo (link)</td><td>An https link to your logo picture. It replaces the emblem of the pass. Empty: no logo.</td><td>—</td><td></td></tr>
+<tr><td>Background picture (link)</td><td>An https link to a picture. It is drawn behind the pass, darkened so the text stays readable. Empty: no picture.</td><td>—</td><td></td></tr>
+<tr><td>Notice position</td><td>Screen corner where they appear.</td><td>Top right</td><td>Top left, Top right, Bottom left, Bottom right</td></tr>
+<tr><td>Pass size</td><td>In percent. Grows or shrinks the whole window together.</td><td>100 %</td><td>90 – 130</td></tr>
+<tr><td>Reduce motion</td><td>Removes the transitions of the bars.</td><td>Off</td><td></td></tr></tbody></table></div>
+<h3 id="texts-and-language">Texts and language</h3>
+<p>The language players see by default and the main names of the pass.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Default language</td><td>The one a player sees until they choose another in the pass.</td><td>English</td><td>Spanish, English, Portuguese</td></tr>
+<tr><td>Pass name</td><td>Window title.</td><td>Battle Pass</td><td></td></tr>
+<tr><td>Free track name</td><td>Shown next to the rewards.</td><td>Free</td><td></td></tr>
+<tr><td>Premium track name</td><td>Shown next to the rewards and in the premium window.</td><td>Premium</td><td></td></tr></tbody></table></div>
+<p>Below, <strong>every text of the player&#39;s window</strong> can be changed, in the three languages; the ones you do not change keep the original. You can search a text or see only the ones you changed. Placeholders in braces, like <code>{n}</code>, are where the pass writes a number or a name: they must stay as they are.</p>
+<h3 id="controls">Controls</h3>
+<p>The command and the key to open the pass, and the command of this panel. A change here applies when the player reconnects. The key is only the starting one: a player who already changed it in the game settings keeps theirs.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Command to open the pass</td><td>Without the slash. Lowercase letters, numbers and underscore only.</td><td>battlepass</td><td></td></tr>
+<tr><td>Default key</td><td>In capitals, like F6 or HOME. Each player can change it in the game settings.</td><td>F6</td><td></td></tr>
+<tr><td>Command to open this panel</td><td>It only works for those with permission.</td><td>bpadmin</td><td></td></tr></tbody></table></div>
+<h3 id="players">Players</h3>
+<p>At the top, the most recent players of the season with their level, experience, time played, rewards, premium and last activity; search by name to find anyone else. Open a player to see their level, experience, streak (now and best), time played, every reward they claimed and their activity.</p>
+<p>Actions on a player (each one asks for a reason, asks to confirm and is logged with your name; nobody can act on their own account):</p>
+<ul>
+<li><strong>Give experience</strong> or <strong>Take experience</strong> (1 to 5,000). Needs the manage level.</li>
+<li><strong>Allow claiming again</strong> a reward whose delivery was in doubt. Needs the manage level.</li>
+<li><strong>Grant premium</strong> or <strong>Remove premium</strong>. Needs the premium permission.</li>
+</ul>
+<p>With the admin level, <strong>Give experience to everyone</strong> compensates every player of the season, connected or not, your own characters included.</p>
+<p>A delivery <strong>in doubt</strong> is a reward the server could not confirm, for example because of a crash at the moment of giving it. Check whether the player has it; if not, allow claiming it again.</p>
+<h3 id="connections">Connections</h3>
+<p>What the pass detected on your server, and Discord alerts.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Factory value</th><th>Allowed values</th></tr></thead><tbody><tr><td>Discord alerts</td><td>Sends important alerts to a channel: doubtful deliveries, refunds and held prizes.</td><td>Off</td><td></td></tr>
+<tr><td>Webhook address</td><td>It is private: never shown to players and left out of the backup.<br><em>Only when &quot;Discord alerts&quot; is on.</em></td><td>—</td><td></td></tr></tbody></table></div>
+<p><strong>Send a test alert</strong> sends a short message to the address you typed, to check that it arrives.</p>
+<h3 id="permissions-2">Permissions</h3>
+<p>Who gets into the panel and what they can do, with the exact <code>add_ace</code> lines for your server and the staff connected right now with access. The levels are explained in &quot;Permissions&quot;.</p>
+<h3 id="log">Log</h3>
+<p>Everything that happened in the pass: rewards given, premium granted or removed, experience given or taken, codes, ranking prizes, Tebex purchases and refunds, saved versions and problem alerts, each one with who did it and to whom. Filter it by player or admin name, by kind, only problem alerts, or by date. Entries older than 90 days are deleted by themselves.</p>
+<h3 id="versions">Versions</h3>
+<p>Every save is kept with its date and author: the version in use and the 30 before it are here. <strong>Bring into the draft</strong> loads a version so you can look at it, change it and save it again; nothing changes for players until you press Save. You can also bring the factory pass. What players already claimed is never lost.</p>
+<h2 id="how-players-get-premium"><span class="n">10.</span>How players get premium</h2>
+<p>Turn on, in the <strong>Premium</strong> section, the ways you want. They can be combined.</p>
+<div class="table"><table><thead><tr><th>Way</th><th>How it works</th></tr></thead><tbody><tr><td>From the panel</td><td>Staff with the premium permission give it in <strong>Players</strong>, with a reason that is logged</td></tr>
+<tr><td>Redeem codes</td><td>You create codes in <strong>Redeem codes</strong> and hand them out; the player types one in the premium window</td></tr>
+<tr><td>How to get premium</td><td>A text of yours, and an optional link (your Discord, a ticket or a page), telling the player what to do. It shows above the code field</td></tr>
+<tr><td>In-game money</td><td>The player pays with in-game money from the bank or cash; it is immediate</td></tr>
+<tr><td>Tebex</td><td>The player buys in your Tebex store and types the purchase number in the pass (see &quot;Selling premium with Tebex&quot;)</td></tr></tbody></table></div>
+<p>Premium lasts until the season ends and covers every character of the player&#39;s account. Codes, purchase numbers and in-game purchases work only while a season is running, not during the extra days to claim or between seasons.</p>
+<h2 id="selling-premium-with-tebex"><span class="n">11.</span>Selling premium with Tebex</h2>
+<ol>
+<li>In the panel, <strong>Premium</strong>, turn on &quot;Purchase through Tebex&quot; and type your package number and the link to your store.</li>
+<li>In Tebex, on that package, add these game server commands and set them to run even if the player is offline:</li>
+</ol>
+<div class="table"><table><thead><tr><th>Moment</th><th>Command</th></tr></thead><tbody><tr><td>Purchase</td><td><code>uga_bp_purchase {transaction} {packageId}</code></td></tr>
+<tr><td>Refund</td><td><code>uga_bp_refund {transaction}</code></td></tr>
+<tr><td>Chargeback</td><td><code>uga_bp_refund {transaction} chargeback</code></td></tr></tbody></table></div>
+<p>Last, your server must have the Tebex key set in <code>sv_tebexSecret</code>. <strong>Overview</strong> shows whether it is.</p>
+<p><strong>What the buyer does:</strong> pays in your store, opens the pass, presses <strong>Get premium</strong> and types their purchase number, the one that starts with <code>tbx-</code> on their Tebex receipt. Before giving premium, the pass asks Tebex whether that purchase is real and complete. Each purchase gives premium once.</p>
+<p><strong>If the number is not accepted at once:</strong> the number works only after Tebex has run the purchase command on your server, which can take a few minutes. A number typed before that counts as a wrong try, so tell your players to wait a few minutes after paying. Purchases of a package with a different number from the one in the panel are refused.</p>
+<p><strong>Refunds and chargebacks:</strong> premium is removed; rewards already claimed are not touched. To let players keep premium after a refund, turn on &quot;Keep premium after a refund&quot;.</p>
+<h2 id="connecting-your-other-resources"><span class="n">12.</span>Connecting your other resources</h2>
+<p>Your jobs, events or any resource can give experience and move missions and achievements forward. These calls are made from the <strong>server</strong> side.</p>
+<pre><code class="language-lua">-- Give experience. It is cut to the maximum per grant and to the daily cap
+-- of &quot;Experience&quot;. If it answers &#39;queued&#39;, the player is loading or busy: it
+-- was noted and is added by itself right after. Do not send it again.
+exports.uga_battlepass:AddXP(source, 50, &#39;my_job&#39;)
+
+-- Add to a counter. Every mission or achievement of kind &quot;Counter from another
+-- resource&quot; with the same counter name moves forward.
+exports.uga_battlepass:AddCounter(source, &#39;deliveries&#39;, 1)
+
+-- Queries
+local hasPremium = exports.uga_battlepass:HasPremium(source)   -- true or false
+local level = exports.uga_battlepass:GetLevel(source)          -- 0 if not loaded
+local title = exports.uga_battlepass:GetTitle(source)          -- nil if they have none
+</code></pre>
+<ul>
+<li><code>AddXP</code> answers <code>&#39;notReady&#39;</code> when the player is not on the server, and <code>&#39;queued&#39;</code> while they are loading or busy.</li>
+<li><code>AddCounter</code> answers <code>&#39;notReady&#39;</code> while the player is loading. It adds at most 1,000 per call. Counter names start with a letter and use only lowercase letters, numbers and underscore, up to 24 characters.</li>
+</ul>
+<p><strong>Full example.</strong> You want a mission &quot;Make 5 deliveries&quot;. In the panel, <strong>Missions</strong>, add a mission, choose &quot;Counter from another resource&quot;, type <code>deliveries</code> as the counter name and 5 as the amount, and save. In your delivery resource, when a delivery is finished, call <code>exports.uga_battlepass:AddCounter(source, &#39;deliveries&#39;, 1)</code>. The panel shows the exact line for each counter.</p>
+<p><strong>Custom reward.</strong> A reward of kind &quot;Custom&quot; fires this server event when the player claims it, so your resource gives whatever you want:</p>
+<pre><code class="language-lua">AddEventHandler(&#39;uga_battlepass:customReward&#39;, function(source, name, amount)
+    -- name is the identifier you typed on the reward; amount, its amount
+end)
+</code></pre>
+<p>The pass marks a custom reward as delivered as soon as it fires the event. If no resource of yours listens to it, the player gets nothing, so set up your resource before using custom rewards.</p>
+<h2 id="what-is-open-in-the-code"><span class="n">13.</span>What is open in the code</h2>
+<p>The pass is protected with Cfx.re Asset Escrow and runs on servers whose license key belongs to the Cfx.re account that bought it. These files stay open so you can read and adapt them:</p>
+<ul>
+<li><code>server/bridge.lua</code>: everything that talks to the framework, the inventory and the garages.</li>
+<li><code>sql/install.sql</code>: the tables, for reference (the pass creates them by itself).</li>
+<li><code>web/</code>: the screens of the pass and the panel.</li>
+</ul>
+<p>The rest (rules, permissions, codes, Tebex) is protected.</p>
+<h2 id="frequently-asked-questions"><span class="n">14.</span>Frequently asked questions</h2>
+<p><strong>Is anything random?</strong> No. Every level has its fixed reward. The pass has no boxes, wheels or chances.</p>
+<p><strong>The pass does not open.</strong> Check the server console at start: it must name the detected framework and say &quot;ready&quot;. If there is a red error, send it to support together with the diagnostics (<strong>Overview</strong>, &quot;Copy diagnostics&quot;).</p>
+<p><strong>I changed something and players do not see it.</strong> Changes reach players when you press <strong>Save</strong>. If the panel says &quot;Draft not applied&quot;, that step is missing.</p>
+<p><strong>I changed the command or the key and the old one still works.</strong> It applies when the player reconnects. Each player can also change the key in the game settings.</p>
+<p><strong>A player claimed and did not get the reward.</strong> Open them in <strong>Players</strong>. If the reward says &quot;Delivery in doubt&quot;, check whether they have it and, if not, use &quot;Allow claiming again&quot;.</p>
+<p><strong>A player&#39;s inventory is full.</strong> The reward stays ready to claim later. It is not lost.</p>
+<p><strong>A player paid for premium after the season ended.</strong> Codes, Tebex numbers and purchases work only while a season is running. They can redeem their number when the next season starts, or staff can grant premium from <strong>Players</strong> then.</p>
+<p><strong>My server was down for days.</strong> In <strong>Seasons and rewards</strong> extend the running season (1 to 14 days; if you already planned the next season, move its start later first). In <strong>Players</strong> you can also give experience to everyone as compensation.</p>
+<p><strong>I want to change a season that already started.</strong> You can change names, colours, days, and add levels or rewards. You cannot move its start, change its experience per level, or touch a reward someone already claimed.</p>
+<p><strong>Can I see myself in the ranking while I test?</strong> Staff are left out of the ranking by default. Turn off &quot;Staff are left out of the ranking&quot; in <strong>Ranking</strong>.</p>
+<p><strong>How do I try premium on my own account?</strong> You cannot give it to yourself. Ask another staff member with the premium permission, or use another account.</p>
+<p><strong>Can I move my configuration to another server?</strong> Yes: <strong>Overview</strong>, &quot;Copy configuration backup&quot;, and on the other server &quot;Import configuration&quot;.</p>
+<p><strong>Does it work with several characters per player?</strong> Yes. Experience and level are per character; premium, claimed rewards and titles are per account.</p>
+<p><strong>Will an update reset my players?</strong> No. Updates keep the configuration and all progress.</p>
+<p><strong>What happens on a Tebex refund?</strong> Premium is removed and claimed rewards are kept. You can choose that the player keeps premium.</p>
+<h2 id="support-and-refunds"><span class="n">15.</span>Support and refunds</h2>
+<ul>
+<li><strong>Discord:</strong> <a href="https://discord.gg/JHambSQ8Nm">https://discord.gg/JHambSQ8Nm</a> (a ticket in your language: English, Spanish or Portuguese).</li>
+<li><strong>Email:</strong> <a href="mailto:mayseckjyste@gmail.com">mayseckjyste@gmail.com</a></li>
+<li>We reply within 48 business hours. To help you faster, send the pass version, your framework and the diagnostics (<strong>Overview</strong>, &quot;Copy diagnostics&quot;).</li>
+<li>We will never ask for passwords or keys.</li>
+</ul>
+<p><strong>Updates:</strong> updates that fix something that fails or does not work as described are free. Custom changes are discussed through support.</p>
+<p><strong>Refunds:</strong> if the pass does not work on a supported framework and we do not fix it within 7 days, we refund your purchase through Tebex. Outside that case there are no refunds once it is downloaded.</p>
+<h2 id="changelog"><span class="n">16.</span>Changelog</h2>
+<h3 id="0-0">1.0.0</h3>
+<ul>
+<li>First release.</li>
+</ul>
+</main>
+</div>
+<footer class="foot"><span>uGa Productions</span><a href="https://discord.gg/JHambSQ8Nm">Support on Discord</a><span>uGa Battle Pass: documentation 1.0.0</span></footer>
+<a class="totop" href="#top">Back to top</a>
+<script>window.UI_COPY="Copy";window.UI_COPIED="Copied";</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

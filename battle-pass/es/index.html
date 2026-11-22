@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uGa Battle Pass: documentación · uGa Productions</title>
+<meta name="description" content="uGa Battle Pass: documentación 1.0.0 · ESX · QBCore · Qbox">
+<link rel="icon" href="../../assets/uga-icon.png">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" type="button">Contenido</button>
+  <a class="brand" href="../../index.html"><img src="../../assets/uga-icon.png" alt="uGa Productions"><span class="name">uGa Productions</span> <small>· Documentación</small></a>
+  <span class="sp"></span>
+  <nav class="langs" aria-label="Otros idiomas"><a href="../en/index.html" hreflang="en">EN</a><a href="../es/index.html" aria-current="page" hreflang="es">ES</a><a href="../pt/index.html" hreflang="pt-BR">PT</a></nav>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="En esta página"><h2>Contenido</h2><ol><li><a href="#que-ofrece-el-pase">1. Qué ofrece el pase</a></li><li><a href="#requisitos-y-compatibilidad">2. Requisitos y compatibilidad</a></li><li><a href="#rendimiento">3. Rendimiento</a></li><li><a href="#instalacion-actualizaciones-y-desinstalacion">4. Instalación, actualizaciones y desinstalación</a></li><li><a href="#primeros-pasos">5. Primeros pasos</a></li><li><a href="#el-pase-como-lo-ven-tus-jugadores">6. El pase, como lo ven tus jugadores</a></li><li><a href="#permisos">7. Permisos</a></li><li><a href="#el-panel-de-administracion-como-funciona">8. El panel de administración: cómo funciona</a></li><li><a href="#cada-seccion-del-panel">9. Cada sección del panel</a><ol><li><a href="#resumen">Resumen</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#temporadas-y-premios">Temporadas y premios</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#horarios">Horarios</a></li><li><a href="#misiones">Misiones</a></li><li><a href="#logros">Logros</a></li><li><a href="#premium">Premium</a></li><li><a href="#codigos-de-canje">Códigos de canje</a></li><li><a href="#compra-de-niveles">Compra de niveles</a></li><li><a href="#ranking">Ranking</a></li><li><a href="#aspecto">Aspecto</a></li><li><a href="#textos-e-idioma">Textos e idioma</a></li><li><a href="#controles">Controles</a></li><li><a href="#jugadores">Jugadores</a></li><li><a href="#conexiones">Conexiones</a></li><li><a href="#permisos-2">Permisos</a></li><li><a href="#registro">Registro</a></li><li><a href="#versiones">Versiones</a></li></ol></li><li><a href="#como-consiguen-premium-los-jugadores">10. Cómo consiguen premium los jugadores</a></li><li><a href="#vender-el-premium-con-tebex">11. Vender el premium con Tebex</a></li><li><a href="#conectar-tus-otros-recursos">12. Conectar tus otros recursos</a></li><li><a href="#que-queda-abierto-en-el-codigo">13. Qué queda abierto en el código</a></li><li><a href="#preguntas-frecuentes">14. Preguntas frecuentes</a></li><li><a href="#soporte-y-reembolsos">15. Soporte y reembolsos</a></li><li><a href="#historial-de-cambios">16. Historial de cambios</a><ol><li><a href="#0-0">1.0.0</a></li></ol></li></ol></nav>
+  <main id="top"><h1>uGa Battle Pass: documentación</h1>
+<p class="meta">Versión 1.0.0 · ESX · QBCore · Qbox · Español, inglés y portugués</p>
+<p class="lead">Un pase de temporada para tu servidor que funciona el mismo día que lo instalas y que se configura entero desde un panel de administración dentro del juego. No hay archivo de configuración que editar.</p>
+<h2 id="que-ofrece-el-pase"><span class="n">1.</span>Qué ofrece el pase</h2>
+<div class="pics"><figure><a href="../../assets/img/gif1-abrir-y-reclamar.gif"><img src="../../assets/img/gif1-abrir-y-reclamar.gif" alt="Abrir el pase y reclamar premios"></a><figcaption>Abrir el pase y reclamar premios</figcaption></figure></div>
+<p><strong>Para tus jugadores</strong></p>
+<ul>
+<li>Dos carriles de premios: el gratis, para todos, y el premium. Cada nivel tiene su premio fijo. Nada es al azar: sin cajas ni ruletas.</li>
+<li>Premios de cinco tipos: dinero (banco o efectivo), objetos, vehículos, títulos y premios personalizados que entrega tu propio recurso.</li>
+<li>Experiencia por tiempo jugado, un premio diario con bonificación por racha, un premio por tiempo jugado, misiones diarias y semanales, y logros.</li>
+<li>Un ranking semanal por tiempo jugado, con premios para los primeros puestos.</li>
+<li>&quot;Reclamar todo&quot; de una vez. Un premio que no cabe en el inventario espera: nunca se pierde.</li>
+<li>La ventana en español, inglés y portugués: cada jugador elige su idioma.</li>
+</ul>
+<p><strong>Para ti y tu equipo</strong></p>
+<ul>
+<li>Todo se configura dentro del juego con <code>/bpadmin</code>: temporadas, premios, experiencia, misiones, logros, premium, ranking, colores, cada texto, comando y tecla.</li>
+<li>Trabajas sobre un borrador: nada llega a los jugadores hasta que pulsas <strong>Guardar</strong>. Antes ves la lista de problemas y qué cambia para los jugadores.</li>
+<li>Una vista previa del pase con tus cambios, a pantalla completa o al lado del panel, que se actualiza mientras editas.</li>
+<li>Se guardan la versión en uso y las 30 anteriores, y puedes volver a cualquiera.</li>
+<li>Tres niveles de permiso más un permiso aparte para el premium, con los permisos de tu propio servidor.</li>
+<li>Un registro de todo lo entregado y de cada acción del equipo, con nombres, y una ficha por jugador.</li>
+<li>Tu propio aspecto: temas de color o tus colores, tu logo y una imagen de fondo, para todo el pase o para una temporada.</li>
+<li>Avisos a Discord opcionales cuando algo necesita que lo mires.</li>
+</ul>
+<p><strong>Listo el día que lo instalas:</strong> una temporada de 30 días con 36 niveles, 6 misiones diarias y 6 semanales, 8 logros y un ranking semanal con 3 premios. Los premios de fábrica son dinero y títulos, porque existen en cualquier servidor.</p>
+<h2 id="requisitos-y-compatibilidad"><span class="n">2.</span>Requisitos y compatibilidad</h2>
+<p><strong>Requisitos</strong></p>
+<ul>
+<li><code>oxmysql</code>, con MariaDB o MySQL 8.0.</li>
+<li>El ajuste <code>sv_enableNetEventReassembly</code> encendido. Viene encendido de fábrica; si tu servidor lo apagó, la consola lo avisa en rojo al iniciar.</li>
+<li>Para vender el premium con Tebex (opcional): una tienda de Tebex y su clave <code>sv_tebexSecret</code> en el servidor.</li>
+</ul>
+<p>No necesita <code>ox_lib</code>.</p>
+<p><strong>Sistemas base (frameworks).</strong> ESX, QBCore y Qbox, detectados solos. Para forzar uno: <code>setr uga_battlepass:framework &quot;esx&quot;</code> (o <code>qb</code> o <code>qbx</code>). Si no encuentra ninguno, el pase espera, lo dice en la consola cada 30 segundos y no reparte nada hasta saberlo. Sin sistema base solo funciona si lo pides con <code>setr uga_battlepass:framework &quot;standalone&quot;</code>; en ese modo los jugadores se reconocen por su licencia y los premios de dinero no funcionan.</p>
+<p><strong>Inventarios.</strong></p>
+<div class="table"><table><thead><tr><th></th><th style="text-align:center">ESX</th><th style="text-align:center">QBCore</th><th style="text-align:center">Qbox</th></tr></thead><tbody><tr><td>ox_inventory</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
+<tr><td>El inventario propio del sistema base</td><td style="text-align:center">✅</td><td style="text-align:center">✅ (qb-inventory)</td><td style="text-align:center">—</td></tr></tbody></table></div>
+<p>Qbox usa ox_inventory. Con el inventario propio de ESX las armas no son objetos, así que los premios de arma no se pueden entregar: el pase los rechaza, no los marca como reclamados y avisa al equipo. Otros inventarios (qs-inventory, ps-inventory, core_inventory y otros) no se probaron; todo lo que habla con el inventario está en el archivo abierto <code>server/bridge.lua</code>, que puedes adaptar.</p>
+<p><strong>Vehículos.</strong> Los premios de vehículo vienen apagados. En QBCore y Qbox el vehículo llega al garaje <code>pillboxgarage</code> del jugador; se cambia con <code>setr uga_battlepass:garage &quot;nombre&quot;</code>. En ESX se agrega a los vehículos del jugador (<code>owned_vehicles</code>) como guardado, sin nombre de garaje; ahí el ajuste de garaje no hace nada. Prueba en tu servidor que tu garaje lo muestre antes de encender los premios de vehículo.</p>
+<p><strong>Probado en el juego</strong> en ESX, QBCore y Qbox, con MariaDB y MySQL 8.0.</p>
+<h2 id="rendimiento"><span class="n">3.</span>Rendimiento</h2>
+<div class="pics grid"><figure><a href="../../assets/img/16-resmon-reposo.jpg"><img src="../../assets/img/16-resmon-reposo.jpg" alt="resmon con el pase cerrado" loading="lazy"></a><figcaption>resmon con el pase cerrado</figcaption></figure><figure><a href="../../assets/img/17-resmon-pase-abierto.jpg"><img src="../../assets/img/17-resmon-pase-abierto.jpg" alt="resmon con el pase abierto" loading="lazy"></a><figcaption>resmon con el pase abierto</figcaption></figure></div>
+<p>Medido con <code>resmon 1</code> sobre la copia cifrada que reciben los compradores:</p>
+<div class="table"><table><thead><tr><th>Estado</th><th>CPU del lado del jugador</th></tr></thead><tbody><tr><td>Pase cerrado</td><td>0.00 ms</td></tr>
+<tr><td>Pase abierto</td><td>0.00 ms</td></tr>
+<tr><td>Al reclamar un premio</td><td>0.01 – 0.03 ms, un instante</td></tr>
+<tr><td>Panel de administración abierto</td><td>0.00 ms</td></tr></tbody></table></div>
+<p>En el servidor, el pase trabaja cuando un jugador hace algo. En segundo plano se despierta cada 10 segundos para contar los minutos de cada jugador, y cada 5 minutos guarda el progreso, cierra la semana del ranking cuando corresponde y ordena el registro.</p>
+<h2 id="instalacion-actualizaciones-y-desinstalacion"><span class="n">4.</span>Instalación, actualizaciones y desinstalación</h2>
+<p><strong>Instalar</strong></p>
+<ol>
+<li><p>Copia la carpeta <code>uga_battlepass</code> a los recursos de tu servidor.</p>
+</li>
+<li><p>En <code>server.cfg</code>, después de <code>oxmysql</code> y de tu sistema base, agrega:</p>
+<pre><code>ensure uga_battlepass
+add_ace group.admin uga_battlepass.admin allow
+add_ace group.admin uga_battlepass.premium allow
+</code></pre>
+<p>En QBCore, en las dos líneas <code>add_ace</code> va <code>qbcore.admin</code> en vez de <code>group.admin</code>: ahí los administradores no están en <code>group.admin</code>.</p>
+<p>La segunda línea abre todo el panel a tus administradores. La tercera les deja dar premium y manejar los códigos de canje; si quieres ser el único que puede, dáselo solo a tu cuenta (ver &quot;Permisos&quot;).</p>
+</li>
+<li><p>Inicia el servidor. El pase crea sus propias tablas; no hay nada que importar.</p>
+</li>
+<li><p>Mira la consola. Debe mostrar el sistema base y el inventario detectados, por ejemplo <code>Framework: esx. Inventory: ox.</code>, y después la línea <code>Version 1.0.0 ready.</code></p>
+</li>
+</ol>
+<p><strong>Actualizar a una versión nueva</strong></p>
+<p>Reemplaza la carpeta <code>uga_battlepass</code> por la nueva y reinicia el servidor (o escribe <code>refresh</code> y después <code>restart uga_battlepass</code> en la consola). Tu configuración, tus temporadas y todo el progreso de los jugadores se conservan, y las tablas se actualizan solas.</p>
+<p><strong>Desinstalar</strong></p>
+<p>Quita la línea <code>ensure uga_battlepass</code> de <code>server.cfg</code>. Los datos quedan en la base de datos, en las tablas cuyo nombre empieza con <code>uga_bp_</code>; bórralas solo si no vas a volver a usar el pase.</p>
+<h2 id="primeros-pasos"><span class="n">5.</span>Primeros pasos</h2>
+<ol>
+<li>Entra a tu servidor y escribe <code>/bpadmin</code>. La primera vez se abre la guía <strong>Primeros pasos</strong>: muestra lo que detectó y, en cuatro pasos, configuras tu reloj (zona horaria y hora a la que empieza el día) y eliges un tema de color.</li>
+<li>Ve a <strong>Temporadas y premios</strong> y revisa la temporada: su nombre, sus fechas y el premio de cada nivel.</li>
+<li>Pulsa <strong>Guardar</strong>. Desde ese momento los jugadores ven tu pase.</li>
+</ol>
+<p>Los jugadores lo abren con la tecla <strong>F6</strong> o con <code>/battlepass</code>. Las dos cosas se cambian en <strong>Controles</strong>.</p>
+<p>Para dar objetos en vez de dinero, abre un nivel en <strong>Temporadas y premios</strong>, elige &quot;Objeto&quot; y búscalo en la lista de objetos de tu servidor.</p>
+<h2 id="el-pase-como-lo-ven-tus-jugadores"><span class="n">6.</span>El pase, como lo ven tus jugadores</h2>
+<div class="pics grid"><figure><a href="../../assets/img/premios-es.jpg"><img src="../../assets/img/premios-es.jpg" alt="Pestaña Premios: carril gratis y premium" loading="lazy"></a><figcaption>Pestaña Premios: carril gratis y premium</figcaption></figure><figure><a href="../../assets/img/02-misiones.jpg"><img src="../../assets/img/02-misiones.jpg" alt="Pestaña Misiones" loading="lazy"></a><figcaption>Pestaña Misiones</figcaption></figure><figure><a href="../../assets/img/03-logros.jpg"><img src="../../assets/img/03-logros.jpg" alt="Pestaña Logros" loading="lazy"></a><figcaption>Pestaña Logros</figcaption></figure><figure><a href="../../assets/img/04-ranking.jpg"><img src="../../assets/img/04-ranking.jpg" alt="Ranking semanal" loading="lazy"></a><figcaption>Ranking semanal</figcaption></figure><figure><a href="../../assets/img/05-premium.jpg"><img src="../../assets/img/05-premium.jpg" alt="Ventana del premium" loading="lazy"></a><figcaption>Ventana del premium</figcaption></figure></div>
+<p><strong>La ventana</strong> tiene cuatro pestañas: <strong>Premios</strong>, <strong>Misiones</strong>, <strong>Logros</strong> y <strong>Ranking</strong>. Una pestaña apagada en el panel no aparece.</p>
+<p><strong>Premios.</strong> Arriba, el nivel del jugador y una barra con su avance hasta el siguiente nivel. Abajo, la línea de niveles: los premios gratis en una fila y los premium en la otra. Cada premio muestra su tipo, la cantidad, la importancia (común, raro, épico o legendario) y adónde llega (&quot;Va directo a tu inventario&quot;, &quot;Llega a tu garaje&quot;…). Un premio se cobra con <strong>Reclamar</strong>. <strong>Reclamar todo</strong> reclama, en orden, todo lo que esté listo; si un premio no cabe en el inventario se detiene ahí, y ese premio y los siguientes quedan listos para reclamar.</p>
+<p><strong>Experiencia.</strong> El jugador gana experiencia mientras la temporada está en curso:</p>
+<ul>
+<li>por cada minuto conectado con un personaje, hasta un tope diario;</li>
+<li>con el <strong>premio diario</strong>, una vez por día. Reclamarlo varios días seguidos completa una racha que paga una bonificación;</li>
+<li>con el <strong>premio por tiempo jugado</strong>: uno cada tantos minutos conectado. Se acumulan hasta un máximo hasta que el jugador los reclama;</li>
+<li>con las <strong>misiones</strong> y los <strong>logros</strong>;</li>
+<li>desde otros recursos de tu servidor, si los conectas (ver &quot;Conectar tus otros recursos&quot;).</li>
+</ul>
+<p>Cada fuente tiene su propio tope, que se define en <strong>Experiencia</strong>.</p>
+<p><strong>Cuando termina la temporada</strong> empiezan los días extra para reclamar: los jugadores todavía pueden reclamar lo que ganaron, pero nadie gana experiencia, y no se puede comprar ni canjear premium ni comprar niveles hasta que empiece la siguiente temporada.</p>
+<p><strong>Misiones.</strong> Diarias y semanales. Cada jugador ve algunas misiones tomadas en orden de tus listas; se renuevan al empezar el día o la semana. Cuando completa una, reclama su experiencia.</p>
+<p><strong>Logros.</strong> Metas que se consiguen una vez: por temporada o para siempre. Se desbloquean solos al llegar a la meta.</p>
+<p><strong>Ranking.</strong> Los 10 jugadores con más tiempo jugado en la semana, el puesto del propio jugador y lo que falta para el cierre semanal. Cuando cierra la semana, los primeros puestos reciben su premio; quien no esté conectado lo recibe al entrar.</p>
+<p><strong>Premium.</strong> El botón <strong>Conseguir premium</strong> abre una ventana con las formas que encendiste: comprar con dinero del juego, comprar en tu tienda, tu texto que explica cómo conseguirlo, y un campo para escribir un código de canje o un número de compra de Tebex. El premium desbloquea el segundo carril, incluidos los premios premium de los niveles que el jugador ya alcanzó.</p>
+<p><strong>Avisos.</strong> Avisos cortos en pantalla cuando el jugador sube de nivel, completa una misión, desbloquea un logro o tiene algo listo para reclamar. Se pueden apagar.</p>
+<p><strong>Qué es del personaje y qué de la cuenta.</strong> La experiencia, el nivel, las misiones y los logros son de cada personaje. El premium, los premios reclamados y los títulos son de la cuenta del jugador y de la temporada: un jugador con varios personajes tiene premium en todos, y cada premio de la temporada se entrega una vez por cuenta.</p>
+<h2 id="permisos"><span class="n">7.</span>Permisos</h2>
+<p>El pase usa los permisos de tu propio servidor (líneas <code>add_ace</code> en <code>server.cfg</code>). Hay tres niveles; cada uno incluye al anterior:</p>
+<div class="table"><table><thead><tr><th>Permiso</th><th>Qué permite</th></tr></thead><tbody><tr><td><code>uga_battlepass.view</code></td><td>Mirar todas las secciones del panel, sin cambiar nada</td></tr>
+<tr><td><code>uga_battlepass.manage</code></td><td>Además: dar o quitar experiencia, permitir que una entrega en duda se reclame de nuevo y revisar los premios del ranking</td></tr>
+<tr><td><code>uga_battlepass.admin</code></td><td>Además: cambiar y guardar toda la configuración, y copiarla o importarla</td></tr></tbody></table></div>
+<p>Y uno más, aparte de los niveles:</p>
+<div class="table"><table><thead><tr><th>Permiso</th><th>Qué permite</th></tr></thead><tbody><tr><td><code>uga_battlepass.premium</code></td><td>Dar o quitar premium, y crear, ver o anular códigos de canje. Quien lo tenga necesita además uno de los tres niveles para abrir el panel</td></tr></tbody></table></div>
+<p>Para ser el único que puede dar premium, dáselo a tu cuenta en vez de a un grupo: <code>add_ace identifier.license:TU_LICENCIA uga_battlepass.premium allow</code>.</p>
+<p>Ejemplo para moderadores: <code>add_ace group.mod uga_battlepass.manage allow</code> (en QBCore: <code>add_ace qbcore.mod uga_battlepass.manage allow</code>). La sección <strong>Permisos</strong> del panel muestra las líneas exactas para tu servidor.</p>
+<p>Nadie puede dar premium ni experiencia a su propia cuenta, ni canjear un código que creó. La única excepción es <strong>Dar experiencia a todos</strong>, que también llega a los personajes del administrador que lo usa. Cada acción queda en el registro con el nombre de quien la hizo.</p>
+<h2 id="el-panel-de-administracion-como-funciona"><span class="n">8.</span>El panel de administración: cómo funciona</h2>
+<div class="pics grid"><figure><a href="../../assets/img/panel-es-lado-a-lado.jpg"><img src="../../assets/img/panel-es-lado-a-lado.jpg" alt="El panel con el pase al lado" loading="lazy"></a><figcaption>El panel con el pase al lado</figcaption></figure><figure><a href="../../assets/img/gif2-panel-color-en-vivo.gif"><img src="../../assets/img/gif2-panel-color-en-vivo.gif" alt="Cambiar un color y verlo en vivo" loading="lazy"></a><figcaption>Cambiar un color y verlo en vivo</figcaption></figure></div>
+<p>Ábrelo con <code>/bpadmin</code> (el comando se cambia en <strong>Controles</strong>). Las secciones están a la izquierda; la que abras se ve a la derecha.</p>
+<p><strong>Borrador y Guardar.</strong> Todo lo que cambias va a un borrador. Los jugadores no ven nada hasta que pulsas <strong>Guardar</strong>.</p>
+<ul>
+<li><strong>Guardar borrador</strong> conserva tu trabajo sin aplicarlo. Puedes cerrar el panel y seguir más tarde.</li>
+<li><strong>Guardar</strong> muestra primero qué cambia para los jugadores y la lista de problemas, y aplica los cambios cuando confirmas. Los jugadores los ven en el momento.</li>
+<li><strong>Descartar borrador</strong> tira lo que cambiaste y vuelve a lo que está aplicado.</li>
+</ul>
+<p><strong>Problemas.</strong> Los errores hay que corregirlos antes de guardar; las advertencias dejan guardar igual. Cada problema te lleva al campo exacto. Un campo con error queda marcado en rojo. El panel también avisa cuando un color hace difícil leer un texto, y cuando un premio nombra un objeto que no existe en tu servidor.</p>
+<p><strong>Vista previa.</strong> <strong>Vista previa</strong> muestra el pase con tu borrador y un jugador de ejemplo, a pantalla completa; nada de lo que hagas ahí es real. <strong>Ver al lado</strong> dibuja el pase junto al panel y lo actualiza con cada cambio. El idioma de la vista previa se elige aparte del tuyo.</p>
+<p><strong>Valor de fábrica.</strong> Cada opción que cambiaste muestra su valor original y un botón para volver a él. <strong>Restablecer la sección</strong> deja toda la sección como venía.</p>
+<p><strong>Búsqueda y ayuda.</strong> El buscador de arriba encuentra cualquier opción por una palabra, por ejemplo &quot;racha&quot; o &quot;color&quot;. El botón <strong>Ayuda</strong> de cada sección la explica en pocas líneas.</p>
+<p><strong>Un editor a la vez.</strong> Mientras un administrador edita, los demás ven el panel en modo lectura, con un aviso que dice quién está editando. Cuando ese administrador cierra el panel, otro administrador puede editar.</p>
+<p><strong>La temporada en curso está protegida.</strong> El panel no deja mover el inicio de una temporada que ya empezó, cambiar su experiencia por nivel, ni cambiar o quitar un premio que alguien ya reclamó.</p>
+<p><strong>Versiones.</strong> Cada vez que guardas queda una versión: la versión en uso y las 30 anteriores están en <strong>Versiones</strong>, desde donde puedes traer cualquiera al borrador.</p>
+<p><strong>Comodidad.</strong> Todo funciona con el teclado (Tab, Enter y Esc) y Ctrl+S guarda el borrador. <strong>Tamaño del texto</strong> agranda o reduce las letras del panel, solo para ti. El panel se muestra en el idioma que elegiste en tu propia ventana del pase, y puedes cambiarlo arriba con <strong>Idioma</strong>.</p>
+<h2 id="cada-seccion-del-panel"><span class="n">9.</span>Cada sección del panel</h2>
+<h3 id="resumen">Resumen</h3>
+<p>Cómo está el pase ahora mismo: la temporada en curso y su etapa, los jugadores conectados, los jugadores de la temporada, cuántos tienen premium, los premios reclamados y las entregas en duda; el sistema base y el inventario detectados, si la clave de Tebex está configurada, la versión del pase y la de la configuración, y los últimos avisos.</p>
+<ul>
+<li><strong>Copiar diagnóstico:</strong> un texto para pegar cuando pides soporte. No lleva nombres ni datos de jugadores.</li>
+<li><strong>Copiar respaldo de la configuración</strong> (nivel de administración): toda la configuración como texto, para guardarla o llevarla a otro servidor. Los datos privados, como la dirección del webhook de Discord, quedan fuera.</li>
+<li><strong>Importar configuración</strong> (nivel de administración): pega un respaldo, de este servidor o de otro. Va al borrador: revísalo y pulsa Guardar.</li>
+</ul>
+<h3 id="funciones">Funciones</h3>
+<div class="pics"><figure><a href="../../assets/img/10-panel-funciones.jpg"><img src="../../assets/img/10-panel-funciones.jpg" alt="Funciones" loading="lazy"></a><figcaption>Funciones</figcaption></figure></div>
+<p>Enciende o apaga cada parte del pase. Lo apagado desaparece de la ventana del jugador.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Premio diario</td><td>Un premio de experiencia por día, que el jugador reclama desde la ventana.</td><td>Encendido</td><td></td></tr>
+<tr><td>Racha de días seguidos</td><td>Da un extra al reclamar el premio diario varios días seguidos. Necesita el premio diario.</td><td>Encendido</td><td></td></tr>
+<tr><td>Premio por tiempo jugado</td><td>Un premio cada cierto tiempo conectado, que se acumula hasta que el jugador lo reclama.</td><td>Encendido</td><td></td></tr>
+<tr><td>Misiones diarias</td><td>Misiones que se renuevan cada día.</td><td>Encendido</td><td></td></tr>
+<tr><td>Misiones semanales</td><td>Misiones que se renuevan cada semana.</td><td>Encendido</td><td></td></tr>
+<tr><td>Logros</td><td>Metas que se consiguen una vez y pueden dar experiencia.</td><td>Encendido</td><td></td></tr>
+<tr><td>Compra de niveles</td><td>Los jugadores pueden pagar con dinero del juego para subir un nivel.</td><td>Apagado</td><td></td></tr>
+<tr><td>Ranking semanal</td><td>Tabla con los que más jugaron en la semana.</td><td>Encendido</td><td></td></tr>
+<tr><td>Carril premium</td><td>Segundo carril de premios. Apagado, el pase queda solo con el carril gratis.</td><td>Encendido</td><td></td></tr>
+<tr><td>Títulos</td><td>Premios de tipo título. Otros recursos pueden leer el título del jugador.</td><td>Encendido</td><td></td></tr>
+<tr><td>Premios de vehículo</td><td>Viene apagado. Enciéndelo solo después de probar que el vehículo llega a tu garaje.</td><td>Apagado</td><td></td></tr>
+<tr><td>Avisos fuera de la ventana</td><td>Avisos breves al subir de nivel o tener algo para reclamar.</td><td>Encendido</td><td></td></tr>
+<tr><td>Experiencia desde otros recursos</td><td>Permite que trabajos o eventos de tu servidor den experiencia del pase.</td><td>Encendido</td><td></td></tr></tbody></table></div>
+<h3 id="temporadas-y-premios">Temporadas y premios</h3>
+<div class="pics"><figure><a href="../../assets/img/07-panel-editor-premio.jpg"><img src="../../assets/img/07-panel-editor-premio.jpg" alt="Editar un premio" loading="lazy"></a><figcaption>Editar un premio</figcaption></figure></div>
+<p>Aquí se arman las temporadas y sus premios. Una temporada tiene:</p>
+<div class="table"><table><thead><tr><th>Campo</th><th>Qué es</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Nombre</td><td>En los tres idiomas</td><td>Temporada 1</td><td>Hasta 28 caracteres</td></tr>
+<tr><td>Empieza</td><td>Fecha y hora, en tu zona horaria</td><td>El día en que instalas</td><td>Hasta el año 2099</td></tr>
+<tr><td>Duración en días</td><td>Cuánto tiempo da experiencia</td><td>30</td><td>7 – 120</td></tr>
+<tr><td>Días extra para reclamar</td><td>Después del final, los jugadores todavía pueden reclamar lo que ganaron</td><td>7</td><td>0 – 30</td></tr>
+<tr><td>Niveles</td><td>Cuántos niveles tiene la temporada</td><td>36</td><td>5 – 100</td></tr>
+<tr><td>Experiencia por nivel</td><td>Lo que cuesta el primer nivel</td><td>130</td><td>10 – 10.000</td></tr>
+<tr><td>Aumento por nivel</td><td>Cada nivel cuesta esto más que el anterior. En 0, todos cuestan lo mismo</td><td>0</td><td>0 – 1.000</td></tr></tbody></table></div>
+<p>El panel muestra cuánto cuestan el último nivel y el pase completo.</p>
+<p><strong>Premios.</strong> Una cuadrícula con una casilla por nivel, en el carril gratis y en el premium. Pulsa una casilla para definir su premio:</p>
+<ul>
+<li><strong>Tipo:</strong> dinero (banco o efectivo), objeto, vehículo, título o personalizado.</li>
+<li><strong>Objeto:</strong> escribe parte de su nombre y elígelo entre los objetos de tu servidor. Su imagen se toma de tu inventario cuando tiene una. Si escribes un nombre que no existe, el panel te avisa; un jugador que lo reclame no recibe nada, el premio queda listo para reclamar y el equipo recibe un aviso.</li>
+<li><strong>Vehículo:</strong> el nombre del modelo en el juego, por ejemplo <code>sultan</code>. Los premios de vehículo también hay que encenderlos en Funciones.</li>
+<li><strong>Título:</strong> una palabra para distinguirlo, y el nombre que ve el jugador.</li>
+<li><strong>Personalizado:</strong> un identificador que recibe tu propio recurso (ver &quot;Conectar tus otros recursos&quot;).</li>
+<li><strong>Cantidad, nombre</strong> (en los tres idiomas), <strong>importancia</strong> (común, raro, épico o legendario: el color de su franja), <strong>ícono</strong> y, si quieres, <strong>tu propia imagen</strong> por enlace.</li>
+</ul>
+<p>Puedes mover o copiar un premio a otro nivel o al otro carril, rellenar con él un rango de niveles vacíos, o llevarlo con el mouse a otra casilla (si el destino tiene premio, se intercambian). <strong>Rellenar el premium desde el gratis</strong> pone, en cada nivel sin premio premium, el dinero del gratis multiplicado por el &quot;Multiplicador de dinero del premium&quot; (sección Premium).</p>
+<p><strong>Aspecto propio de esta temporada.</strong> Una temporada puede tener sus propios colores, logo e imagen de fondo mientras dura; al terminar, el pase vuelve al aspecto general.</p>
+<p><strong>Más temporadas.</strong> <strong>Nueva temporada</strong> agrega una que empieza cuando terminan los días extra para reclamar de la última, copiando sus premios; también puedes empezar desde la plantilla de fábrica o vacía. <strong>Copiar esta temporada</strong> la da como texto, y <strong>Pegar una temporada</strong> agrega al final una copiada, de este servidor o de otro. Se guardan hasta 12 temporadas, y no comparten días. Cuando terminan una temporada y sus días extra para reclamar, la siguiente empieza sola. Esos días extra les dan tiempo a los jugadores para cobrar lo que ganaron antes de la siguiente temporada; si prefieres temporadas seguidas, pon &quot;Días extra para reclamar&quot; en 0. El panel muestra las fechas de cada temporada y te recuerda cuando no hay una siguiente.</p>
+<p><strong>Extender la temporada en curso.</strong> Suma de 1 a 14 días para compensar un tiempo con el servidor caído, hasta 120 días en total, y se aplica en el momento. Antes aplica o descarta tu borrador. Si ya planificaste la temporada siguiente, primero mueve su inicio más adelante para que no se superpongan.</p>
+<h3 id="experiencia">Experiencia</h3>
+<p>Cuánta experiencia da cada fuente y su tope diario.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Experiencia por minuto jugado</td><td>Se suma cada minuto que el jugador está conectado con su personaje.</td><td>1 de experiencia</td><td>0 – 20</td></tr>
+<tr><td>Tope diario por tiempo jugado</td><td>Máximo que se gana por día solo por estar conectado. Es el freno contra quien se queda quieto.</td><td>240 de experiencia</td><td>0 – 2.000</td></tr>
+<tr><td>Experiencia del premio diario</td><td>El primer premio diario de cada temporada siempre lleva al nivel 1.<br><em>Solo con la opción &quot;Premio diario&quot; encendida.</em></td><td>25 de experiencia</td><td>0 – 1.000</td></tr>
+<tr><td>Días de la racha</td><td>Al completar estos días seguidos se paga el extra y la racha vuelve a empezar.<br><em>Solo con la opción &quot;Racha de días seguidos&quot; encendida.</em></td><td>7 días</td><td>2 – 14</td></tr>
+<tr><td>Extra por completar la racha</td><td>Se suma al premio diario del último día de la racha.<br><em>Solo con la opción &quot;Racha de días seguidos&quot; encendida.</em></td><td>60 de experiencia</td><td>0 – 2.000</td></tr>
+<tr><td>Experiencia del premio por tiempo</td><td>Lo que da cada premio por tiempo jugado.<br><em>Solo con la opción &quot;Premio por tiempo jugado&quot; encendida.</em></td><td>15 de experiencia</td><td>0 – 1.000</td></tr>
+<tr><td>Minutos para cada premio</td><td>Tiempo conectado que hace falta para ganar uno.<br><em>Solo con la opción &quot;Premio por tiempo jugado&quot; encendida.</em></td><td>60 minutos</td><td>15 – 240</td></tr>
+<tr><td>Premios por tiempo, por día</td><td>Cuántos se pueden ganar en un día.<br><em>Solo con la opción &quot;Premio por tiempo jugado&quot; encendida.</em></td><td>6</td><td>1 – 24</td></tr>
+<tr><td>Premios que se acumulan</td><td>Cuántos pueden esperar sin reclamar. Con el máximo acumulado no se ganan más hasta reclamar.<br><em>Solo con la opción &quot;Premio por tiempo jugado&quot; encendida.</em></td><td>3</td><td>1 – 12</td></tr>
+<tr><td>Máximo por cada entrega de otro recurso</td><td>Si un recurso manda más que esto de una vez, se recorta.<br><em>Solo con la opción &quot;Experiencia desde otros recursos&quot; encendida.</em></td><td>100 de experiencia</td><td>1 – 5.000</td></tr>
+<tr><td>Tope diario desde otros recursos</td><td>Máximo que un jugador recibe por día de todos los recursos juntos.<br><em>Solo con la opción &quot;Experiencia desde otros recursos&quot; encendida.</em></td><td>300 de experiencia</td><td>0 – 20.000</td></tr></tbody></table></div>
+<h3 id="horarios">Horarios</h3>
+<p>Cuándo empiezan el día y la semana del pase. El premio diario, las misiones diarias y los topes diarios se renuevan al empezar el día; las misiones semanales y el ranking, al empezar la semana.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Zona horaria</td><td>La hora de tu país respecto de la hora universal. Ejemplo: Argentina es UTC-03:00. No cambia sola con el horario de verano.</td><td>UTC+00:00</td><td>UTC-12:00 – UTC+14:00</td></tr>
+<tr><td>Hora en que empieza el día</td><td>A esta hora se renuevan el premio diario, las misiones diarias y los topes.</td><td>06:00</td><td>00:00 – 23:00</td></tr>
+<tr><td>Día en que empieza la semana</td><td>Ese día se renuevan las misiones semanales y cierra el ranking.</td><td>Lunes</td><td>Lunes – Domingo</td></tr></tbody></table></div>
+<h3 id="misiones">Misiones</h3>
+<div class="pics"><figure><a href="../../assets/img/08-panel-misiones.jpg"><img src="../../assets/img/08-panel-misiones.jpg" alt="Misiones en el panel" loading="lazy"></a><figcaption>Misiones en el panel</figcaption></figure></div>
+<p>Dos listas, diaria y semanal, de hasta 30 misiones cada una. Cada día y cada semana el pase toma, en orden, la cantidad de misiones que elijas mostrar; mantén más misiones activas que las que se muestran, para que vayan cambiando.</p>
+<p>Cada misión tiene nombre y descripción en los tres idiomas, ícono, qué hay que hacer, cuánto, la experiencia que da, si es solo para jugadores premium y si está activa. Lo que se puede pedir:</p>
+<div class="table"><table><thead><tr><th>Meta</th><th>Cuenta</th></tr></thead><tbody><tr><td>Minutos jugados</td><td>Minutos conectado con un personaje</td></tr>
+<tr><td>Premios diarios reclamados</td><td>Premios diarios que reclama el jugador</td></tr>
+<tr><td>Niveles subidos</td><td>Niveles del pase que sube</td></tr>
+<tr><td>Premios del pase reclamados</td><td>Premios de los carriles que reclama</td></tr>
+<tr><td>Contador de otro recurso</td><td>Lo que suma tu propio recurso (ver &quot;Conectar tus otros recursos&quot;)</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Misiones diarias que se muestran</td><td>De la lista de diarias, cuántas salen cada día.<br><em>Solo con la opción &quot;Misiones diarias&quot; encendida.</em></td><td>3</td><td>1 – 5</td></tr>
+<tr><td>Misiones semanales que se muestran</td><td>De la lista de semanales, cuántas salen cada semana.<br><em>Solo con la opción &quot;Misiones semanales&quot; encendida.</em></td><td>3</td><td>1 – 5</td></tr></tbody></table></div>
+<h3 id="logros">Logros</h3>
+<p>Metas que se completan una vez y pueden dar experiencia, hasta 40. Cada uno tiene nombre y descripción en los tres idiomas, ícono, qué hay que alcanzar, cuánto, la experiencia que da, y si se consigue <strong>una vez por temporada</strong> (se puede volver a conseguir en la siguiente) o <strong>una sola vez para siempre</strong>. Lo que se puede pedir:</p>
+<div class="table"><table><thead><tr><th>Meta</th><th>Cuenta</th></tr></thead><tbody><tr><td>Nivel alcanzado</td><td>El nivel del jugador en el pase</td></tr>
+<tr><td>Días de racha</td><td>Días seguidos reclamando el premio diario</td></tr>
+<tr><td>Horas jugadas</td><td>Horas conectado con un personaje</td></tr>
+<tr><td>Premios del pase reclamados</td><td>Premios de los carriles que reclamó</td></tr>
+<tr><td>Misiones completadas</td><td>Misiones diarias y semanales completadas</td></tr>
+<tr><td>Contador de otro recurso</td><td>Lo que suma tu propio recurso</td></tr></tbody></table></div>
+<p>Los logros se encienden y apagan en Funciones.</p>
+<h3 id="premium">Premium</h3>
+<div class="pics"><figure><a href="../../assets/img/11-panel-premium-tebex.jpg"><img src="../../assets/img/11-panel-premium-tebex.jpg" alt="Opciones de premium y Tebex" loading="lazy"></a><figcaption>Opciones de premium y Tebex</figcaption></figure></div>
+<p>Cómo consiguen premium tus jugadores. Puedes encender una forma o varias; se explican en &quot;Cómo consiguen premium los jugadores&quot;.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Multiplicador de dinero del premium</td><td>Lo usa el botón que rellena el carril premium a partir del gratis.<br><em>Solo con la opción &quot;Carril premium&quot; encendida.</em></td><td>3</td><td>1 – 10</td></tr>
+<tr><td>Compra por Tebex</td><td>El jugador compra en tu tienda y escribe el número de su compra en el pase.</td><td>Apagado</td><td></td></tr>
+<tr><td>Número del paquete de Tebex</td><td>Solo se aceptan compras de este paquete. Está en la dirección del paquete en tu panel de Tebex.<br><em>Solo con la opción &quot;Compra por Tebex&quot; encendida.</em></td><td>—</td><td></td></tr>
+<tr><td>Enlace a tu tienda</td><td>Se muestra al jugador para que lo copie. Debe empezar con https://<br><em>Solo con la opción &quot;Compra por Tebex&quot; encendida.</em></td><td>—</td><td></td></tr>
+<tr><td>Compra con dinero del juego</td><td>El cobro y la entrega son inmediatos.</td><td>Apagado</td><td></td></tr>
+<tr><td>Precio en dinero del juego</td><td>Lo que se le cobra al jugador.<br><em>Solo con la opción &quot;Compra con dinero del juego&quot; encendida.</em></td><td>250.000</td><td>1 – 100.000.000</td></tr>
+<tr><td>De dónde se cobra</td><td>Banco o efectivo del personaje.<br><em>Solo con la opción &quot;Compra con dinero del juego&quot; encendida.</em></td><td>Banco</td><td>Banco, Efectivo</td></tr>
+<tr><td>Cómo conseguir el premium</td><td>Le muestra al jugador un texto tuyo y, si quieres, un enlace: tu Discord, un ticket o una página. Úsalo cuando la administración entrega el premium con un código o desde la sección Jugadores.</td><td>Encendido</td><td></td></tr>
+<tr><td>Enlace (opcional)</td><td>Tu Discord, un ticket o la página que quieras. Debe empezar con https://<br><em>Solo con la opción &quot;Cómo conseguir el premium&quot; encendida.</em></td><td>—</td><td></td></tr>
+<tr><td>Texto para el jugador</td><td>Qué tiene que hacer para conseguir el premium. Se muestra arriba del campo para canjear un código.<br><em>Solo con la opción &quot;Cómo conseguir el premium&quot; encendida.</em></td><td>Para conseguir el premium, habla con la administración del servidor.</td><td></td></tr>
+<tr><td>Códigos de canje</td><td>Códigos de un solo uso que generas en la sección Códigos de canje.</td><td>Encendido</td><td></td></tr>
+<tr><td>Precio que se muestra</td><td>Texto libre, por ejemplo &quot;USD 5&quot;. Solo informa; no cobra nada.</td><td>—</td><td></td></tr>
+<tr><td>Conservar el premium ante una devolución</td><td>Apagado, una devolución en Tebex quita el premium. Los premios ya reclamados no se tocan nunca.</td><td>Apagado</td><td></td></tr></tbody></table></div>
+<h3 id="codigos-de-canje">Códigos de canje</h3>
+<p>Códigos de un solo uso que dan premium. Sirven para regalar, para sorteos o para lo que decida el equipo.</p>
+<ul>
+<li>Crea de 1 a 100 por vez, con una nota para recordar para quién son y un vencimiento opcional en días.</li>
+<li>La lista muestra cada código como libre, canjeado (por quién y cuándo), vencido o anulado. Las compras de Tebex también aparecen ahí.</li>
+<li>Un código libre se puede anular; uno canjeado, no. <strong>Copiar los códigos sin usar</strong> da todos los códigos que todavía se pueden canjear, uno por línea.</li>
+<li>Si un jugador que ya tiene premium escribe un código, el código no se gasta.</li>
+<li>Cinco intentos equivocados en diez minutos bloquean el canje para esa cuenta hasta que pasen diez minutos desde el primero.</li>
+<li>Los códigos se canjean solo mientras hay una temporada en curso.</li>
+<li>Los códigos sin usar se muestran completos solo a quien tiene el permiso de premium.</li>
+</ul>
+<h3 id="compra-de-niveles">Compra de niveles</h3>
+<p>Deja que los jugadores compren niveles con dinero del juego mientras la temporada está en curso. Viene apagada: un jugador con mucho dinero podría terminar el pase sin jugar.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Precio por nivel</td><td>En dinero del juego.<br><em>Solo con la opción &quot;Compra de niveles&quot; encendida.</em></td><td>50.000</td><td>1 – 100.000.000</td></tr>
+<tr><td>De dónde se cobra</td><td>Banco o efectivo del personaje.<br><em>Solo con la opción &quot;Compra de niveles&quot; encendida.</em></td><td>Banco</td><td>Banco, Efectivo</td></tr>
+<tr><td>Niveles que se pueden comprar por día</td><td>Un número bajo evita que alguien complete el pase solo pagando.<br><em>Solo con la opción &quot;Compra de niveles&quot; encendida.</em></td><td>1</td><td>1 – 10</td></tr></tbody></table></div>
+<h3 id="ranking">Ranking</h3>
+<div class="pics"><figure><a href="../../assets/img/12-panel-ranking.jpg"><img src="../../assets/img/12-panel-ranking.jpg" alt="Premios del ranking" loading="lazy"></a><figcaption>Premios del ranking</figcaption></figure></div>
+<p>El ranking semanal por tiempo jugado y sus premios.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Puestos con premio</td><td>Cuántos de los primeros reciben premio al cerrar la semana.<br><em>Solo con la opción &quot;Ranking semanal&quot; encendida.</em></td><td>3</td><td>1 – 10</td></tr>
+<tr><td>Horas por día que se consideran sospechosas</td><td>Si un ganador pasó de estas horas en un solo día, su premio queda retenido hasta que lo revises.<br><em>Solo con la opción &quot;Ranking semanal&quot; encendida.</em></td><td>16 horas</td><td>4 – 24</td></tr>
+<tr><td>La administración queda fuera del ranking</td><td>Quien tiene permiso sobre este panel no aparece en la tabla ni gana premios. Apágalo para verte en el ranking.</td><td>Encendido</td><td></td></tr></tbody></table></div>
+<p><strong>Premios por puesto:</strong> dinero o un objeto para cada puesto con premio. Premios de fábrica: 25.000, 15.000 y 8.000 en el banco.</p>
+<p><strong>Premios de semanas cerradas:</strong> cada premio muestra su estado: pagado; se paga cuando se conecte; retenido para revisar; o anulado. Un premio retenido se libera o se anula desde aquí; nadie puede decidir sobre su propio premio. La semana del ranking cierra al empezar la semana del pase, y los premios se reparten dentro de los 5 minutos siguientes.</p>
+<h3 id="aspecto">Aspecto</h3>
+<div class="pics grid"><figure><a href="../../assets/img/09-panel-aspecto.jpg"><img src="../../assets/img/09-panel-aspecto.jpg" alt="Aspecto" loading="lazy"></a><figcaption>Aspecto</figcaption></figure><figure><a href="../../assets/img/15-panel-selector-de-color.jpg"><img src="../../assets/img/15-panel-selector-de-color.jpg" alt="Selector de color" loading="lazy"></a><figcaption>Selector de color</figcaption></figure><figure><a href="../../assets/img/13-logo-y-fondo-propios.jpg"><img src="../../assets/img/13-logo-y-fondo-propios.jpg" alt="Tu logo y tu fondo" loading="lazy"></a><figcaption>Tu logo y tu fondo</figcaption></figure></div>
+<p>Los colores y el tamaño del pase. El panel avisa cuando un color hace difícil leer un texto.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Tema</td><td>Un tema ya preparado, o &quot;Personalizado&quot; para elegir cada color.</td><td>Atardecer</td><td>Atardecer, Carmesí, Océano, Bosque, Gris, Personalizado</td></tr>
+<tr><td>Color principal</td><td>Botones, barra de progreso y nivel.</td><td><code>#FF7A1A</code></td><td></td></tr>
+<tr><td>Color del carril gratis</td><td>También marca lo ya reclamado.</td><td><code>#3DDC84</code></td><td></td></tr>
+<tr><td>Color del carril premium</td><td>Botones y marcas del premium.</td><td><code>#F2C94C</code></td><td></td></tr>
+<tr><td>Fondo</td><td>Fondo de la ventana.</td><td><code>#0C0C0F</code></td><td></td></tr>
+<tr><td>Fondo de las tarjetas</td><td>Barras y tarjetas sobre el fondo.</td><td><code>#16161B</code></td><td></td></tr>
+<tr><td>Texto</td><td>Debe leerse bien sobre los dos fondos.</td><td><code>#F4F4F6</code></td><td></td></tr>
+<tr><td>Color de premio común</td><td>Banda superior de los premios comunes.</td><td><code>#8D8D99</code></td><td></td></tr>
+<tr><td>Color de premio raro</td><td>Banda superior de los premios raros.</td><td><code>#4DA3FF</code></td><td></td></tr>
+<tr><td>Color de premio épico</td><td>Banda superior de los premios épicos.</td><td><code>#B36BFF</code></td><td></td></tr>
+<tr><td>Color de premio legendario</td><td>Banda superior de los premios legendarios.</td><td><code>#FFB020</code></td><td></td></tr>
+<tr><td>Logo (enlace)</td><td>Enlace https a la imagen de tu logo. Reemplaza al emblema del pase. Vacío: sin logo.</td><td>—</td><td></td></tr>
+<tr><td>Imagen de fondo (enlace)</td><td>Enlace https a una imagen. Se dibuja detrás del pase, oscurecida para que el texto se lea. Vacío: sin imagen.</td><td>—</td><td></td></tr>
+<tr><td>Posición de los avisos</td><td>Esquina de la pantalla donde aparecen.</td><td>Arriba a la derecha</td><td>Arriba a la izquierda, Arriba a la derecha, Abajo a la izquierda, Abajo a la derecha</td></tr>
+<tr><td>Tamaño del pase</td><td>En porcentaje. Agranda o reduce toda la ventana junta.</td><td>100 %</td><td>90 – 130</td></tr>
+<tr><td>Reducir el movimiento</td><td>Quita las transiciones de las barras.</td><td>Apagado</td><td></td></tr></tbody></table></div>
+<h3 id="textos-e-idioma">Textos e idioma</h3>
+<p>El idioma que ven los jugadores de entrada y los nombres principales del pase.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Idioma por defecto</td><td>El que ve un jugador hasta que elige otro desde el pase.</td><td>Inglés</td><td>Español, Inglés, Portugués</td></tr>
+<tr><td>Nombre del pase</td><td>Título de la ventana.</td><td>Pase de batalla</td><td></td></tr>
+<tr><td>Nombre del carril gratis</td><td>Se muestra junto a los premios.</td><td>Gratis</td><td></td></tr>
+<tr><td>Nombre del carril premium</td><td>Se muestra junto a los premios y en la ventana del premium.</td><td>Premium</td><td></td></tr></tbody></table></div>
+<p>Abajo se puede cambiar <strong>cada texto de la ventana del jugador</strong>, en los tres idiomas; los que no cambies conservan el original. Puedes buscar un texto o ver solo los que cambiaste. Los marcadores entre llaves, como <code>{n}</code>, son donde el pase escribe un número o un nombre: tienen que quedar igual.</p>
+<h3 id="controles">Controles</h3>
+<p>El comando y la tecla para abrir el pase, y el comando de este panel. Un cambio aquí se aplica cuando el jugador vuelve a conectarse. La tecla es solo la inicial: un jugador que ya la cambió en los ajustes del juego conserva la suya.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Comando para abrir el pase</td><td>Sin la barra. Solo minúsculas, números y guion bajo.</td><td>battlepass</td><td></td></tr>
+<tr><td>Tecla por defecto</td><td>En mayúsculas, como F6 o HOME. Cada jugador puede cambiarla en los ajustes del juego.</td><td>F6</td><td></td></tr>
+<tr><td>Comando para abrir este panel</td><td>Solo funciona para quien tiene permiso.</td><td>bpadmin</td><td></td></tr></tbody></table></div>
+<h3 id="jugadores">Jugadores</h3>
+<p>Arriba, los jugadores más recientes de la temporada con su nivel, experiencia, tiempo jugado, premios, premium y última actividad; busca por nombre para encontrar a cualquier otro. Abre un jugador para ver su nivel, experiencia, racha (actual y mejor), tiempo jugado, cada premio que reclamó y su actividad.</p>
+<p>Acciones sobre un jugador (cada una pide un motivo, pide confirmar y queda en el registro con tu nombre; nadie puede actuar sobre su propia cuenta):</p>
+<ul>
+<li><strong>Dar experiencia</strong> o <strong>Quitar experiencia</strong> (de 1 a 5.000). Necesita el nivel de gestión.</li>
+<li><strong>Permitir reclamar de nuevo</strong> un premio cuya entrega quedó en duda. Necesita el nivel de gestión.</li>
+<li><strong>Dar premium</strong> o <strong>Quitar premium</strong>. Necesita el permiso de premium.</li>
+</ul>
+<p>Con el nivel de administración, <strong>Dar experiencia a todos</strong> compensa a todos los jugadores de la temporada, conectados o no, incluidos tus propios personajes.</p>
+<p>Una entrega <strong>en duda</strong> es un premio que el servidor no pudo confirmar, por ejemplo por un corte justo en el momento de darlo. Comprueba si el jugador lo tiene; si no, permite reclamarlo de nuevo.</p>
+<h3 id="conexiones">Conexiones</h3>
+<p>Lo que el pase detectó en tu servidor, y los avisos a Discord.</p>
+<div class="table"><table><thead><tr><th>Opción</th><th>Qué hace</th><th>De fábrica</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Avisos a Discord</td><td>Manda a un canal los avisos importantes: entregas dudosas, devoluciones y premios retenidos.</td><td>Apagado</td><td></td></tr>
+<tr><td>Dirección del webhook</td><td>Es privada: no se muestra a los jugadores ni sale en la copia de respaldo.<br><em>Solo con la opción &quot;Avisos a Discord&quot; encendida.</em></td><td>—</td><td></td></tr></tbody></table></div>
+<p><strong>Enviar un aviso de prueba</strong> manda un mensaje corto a la dirección que escribiste, para comprobar que llega.</p>
+<h3 id="permisos-2">Permisos</h3>
+<p>Quién entra al panel y qué puede hacer, con las líneas <code>add_ace</code> exactas para tu servidor y el equipo conectado ahora mismo con acceso. Los niveles se explican en &quot;Permisos&quot;.</p>
+<h3 id="registro">Registro</h3>
+<p>Todo lo que pasó en el pase: premios entregados, premium dado o quitado, experiencia dada o quitada, códigos, premios del ranking, compras y devoluciones de Tebex, versiones guardadas y avisos de problemas, cada uno con quién lo hizo y a quién. Fíltralo por nombre de jugador o administrador, por tipo, solo avisos de problemas, o por fecha. Las entradas de más de 90 días se borran solas.</p>
+<h3 id="versiones">Versiones</h3>
+<p>Cada vez que guardas queda la versión con su fecha y su autor: la versión en uso y las 30 anteriores están aquí. <strong>Traer al borrador</strong> carga una versión para que la mires, la cambies y la vuelvas a guardar; nada cambia para los jugadores hasta que pulsas Guardar. También puedes traer el pase de fábrica. Lo que los jugadores ya reclamaron nunca se pierde.</p>
+<h2 id="como-consiguen-premium-los-jugadores"><span class="n">10.</span>Cómo consiguen premium los jugadores</h2>
+<p>Enciende, en la sección <strong>Premium</strong>, las formas que quieras. Se pueden combinar.</p>
+<div class="table"><table><thead><tr><th>Forma</th><th>Cómo funciona</th></tr></thead><tbody><tr><td>Desde el panel</td><td>El equipo con el permiso de premium lo da en <strong>Jugadores</strong>, con un motivo que queda en el registro</td></tr>
+<tr><td>Códigos de canje</td><td>Creas códigos en <strong>Códigos de canje</strong> y los repartes; el jugador escribe uno en la ventana del premium</td></tr>
+<tr><td>Cómo conseguir el premium</td><td>Un texto tuyo, y un enlace opcional (tu Discord, un ticket o una página), que le dice al jugador qué hacer. Se muestra arriba del campo del código</td></tr>
+<tr><td>Dinero del juego</td><td>El jugador paga con dinero del juego del banco o del efectivo; es inmediato</td></tr>
+<tr><td>Tebex</td><td>El jugador compra en tu tienda de Tebex y escribe el número de compra en el pase (ver &quot;Vender el premium con Tebex&quot;)</td></tr></tbody></table></div>
+<p>El premium dura hasta que termina la temporada y vale para todos los personajes de la cuenta del jugador. Los códigos, los números de compra y la compra con dinero del juego funcionan solo mientras hay una temporada en curso, no durante los días extra para reclamar ni entre temporadas.</p>
+<h2 id="vender-el-premium-con-tebex"><span class="n">11.</span>Vender el premium con Tebex</h2>
+<ol>
+<li>En el panel, <strong>Premium</strong>, enciende &quot;Compra por Tebex&quot; y escribe el número de tu paquete y el enlace a tu tienda.</li>
+<li>En Tebex, en ese paquete, agrega estas órdenes del servidor de juego y marca que se ejecuten aunque el jugador esté desconectado:</li>
+</ol>
+<div class="table"><table><thead><tr><th>Momento</th><th>Orden</th></tr></thead><tbody><tr><td>Compra</td><td><code>uga_bp_purchase {transaction} {packageId}</code></td></tr>
+<tr><td>Devolución</td><td><code>uga_bp_refund {transaction}</code></td></tr>
+<tr><td>Contracargo</td><td><code>uga_bp_refund {transaction} chargeback</code></td></tr></tbody></table></div>
+<p>Por último, tu servidor debe tener la clave de Tebex en <code>sv_tebexSecret</code>. <strong>Resumen</strong> muestra si está configurada.</p>
+<p><strong>Qué hace el comprador:</strong> paga en tu tienda, abre el pase, pulsa <strong>Conseguir premium</strong> y escribe su número de compra, el que empieza con <code>tbx-</code> en su recibo de Tebex. Antes de dar el premium, el pase le pregunta a Tebex si esa compra es real y está completa. Cada compra da el premium una sola vez.</p>
+<p><strong>Si el número no se acepta enseguida:</strong> el número solo funciona después de que Tebex ejecuta la orden de compra en tu servidor, lo que puede tardar unos minutos. Un número escrito antes cuenta como un intento equivocado, así que diles a tus jugadores que esperen unos minutos después de pagar. Las compras de un paquete con un número distinto del que está en el panel se rechazan.</p>
+<p><strong>Devoluciones y contracargos:</strong> se quita el premium; los premios ya reclamados no se tocan. Para que los jugadores conserven el premium después de una devolución, enciende &quot;Conservar el premium ante una devolución&quot;.</p>
+<h2 id="conectar-tus-otros-recursos"><span class="n">12.</span>Conectar tus otros recursos</h2>
+<p>Tus trabajos, eventos o cualquier recurso pueden dar experiencia y hacer avanzar misiones y logros. Estas llamadas se hacen del lado del <strong>servidor</strong>.</p>
+<pre><code class="language-lua">-- Dar experiencia. Se recorta al máximo por entrega y al tope diario de
+-- &quot;Experiencia&quot;. Si responde &#39;queued&#39;, el jugador está cargando u ocupado:
+-- quedó anotada y se suma sola enseguida. No la mandes de nuevo.
+exports.uga_battlepass:AddXP(source, 50, &#39;mi_trabajo&#39;)
+
+-- Sumar a un contador. Avanza cada misión o logro de tipo &quot;Contador de otro
+-- recurso&quot; con el mismo nombre de contador.
+exports.uga_battlepass:AddCounter(source, &#39;entregas&#39;, 1)
+
+-- Consultas
+local tienePremium = exports.uga_battlepass:HasPremium(source)   -- true o false
+local nivel = exports.uga_battlepass:GetLevel(source)            -- 0 si no cargó
+local titulo = exports.uga_battlepass:GetTitle(source)           -- nil si no tiene
+</code></pre>
+<ul>
+<li><code>AddXP</code> responde <code>&#39;notReady&#39;</code> cuando el jugador no está en el servidor, y <code>&#39;queued&#39;</code> mientras está cargando u ocupado.</li>
+<li><code>AddCounter</code> responde <code>&#39;notReady&#39;</code> mientras el jugador está cargando. Suma como mucho 1.000 por llamada. Los nombres de contador empiezan con una letra y usan solo minúsculas, números y guion bajo, hasta 24 caracteres.</li>
+</ul>
+<p><strong>Ejemplo completo.</strong> Quieres una misión &quot;Haz 5 entregas&quot;. En el panel, <strong>Misiones</strong>, agrega una misión, elige &quot;Contador de otro recurso&quot;, escribe <code>entregas</code> como nombre del contador y 5 como cantidad, y guarda. En tu recurso de entregas, al terminar una entrega, llama a <code>exports.uga_battlepass:AddCounter(source, &#39;entregas&#39;, 1)</code>. El panel muestra la línea exacta de cada contador.</p>
+<p><strong>Premio personalizado.</strong> Un premio de tipo &quot;Personalizado&quot; dispara este evento en el servidor cuando el jugador lo reclama, para que tu recurso entregue lo que quieras:</p>
+<pre><code class="language-lua">AddEventHandler(&#39;uga_battlepass:customReward&#39;, function(source, nombre, cantidad)
+    -- nombre es el identificador que escribiste en el premio; cantidad, su cantidad
+end)
+</code></pre>
+<p>El pase da por entregado un premio personalizado en cuanto dispara el evento. Si ningún recurso tuyo lo escucha, el jugador no recibe nada, así que prepara tu recurso antes de usar premios personalizados.</p>
+<h2 id="que-queda-abierto-en-el-codigo"><span class="n">13.</span>Qué queda abierto en el código</h2>
+<p>El pase está protegido con Cfx.re Asset Escrow y funciona en servidores cuya clave de licencia es de la cuenta de Cfx.re que lo compró. Estos archivos quedan abiertos para que puedas leerlos y adaptarlos:</p>
+<ul>
+<li><code>server/bridge.lua</code>: todo lo que habla con el sistema base, el inventario y los garajes.</li>
+<li><code>sql/install.sql</code>: las tablas, como referencia (el pase las crea solo).</li>
+<li><code>web/</code>: las pantallas del pase y del panel.</li>
+</ul>
+<p>El resto (reglas, permisos, códigos, Tebex) está protegido.</p>
+<h2 id="preguntas-frecuentes"><span class="n">14.</span>Preguntas frecuentes</h2>
+<p><strong>¿Hay algo al azar?</strong> No. Cada nivel tiene su premio fijo. El pase no tiene cajas, ruletas ni probabilidades.</p>
+<p><strong>El pase no abre.</strong> Mira la consola del servidor al iniciar: debe nombrar el sistema base detectado y decir &quot;ready&quot;. Si hay un error en rojo, envíalo a soporte junto con el diagnóstico (<strong>Resumen</strong>, &quot;Copiar diagnóstico&quot;).</p>
+<p><strong>Cambié algo y los jugadores no lo ven.</strong> Los cambios llegan a los jugadores cuando pulsas <strong>Guardar</strong>. Si el panel dice &quot;Borrador sin aplicar&quot;, falta ese paso.</p>
+<p><strong>Cambié el comando o la tecla y sigue funcionando el anterior.</strong> Se aplica cuando el jugador vuelve a conectarse. Además, cada jugador puede cambiar la tecla en los ajustes del juego.</p>
+<p><strong>Un jugador reclamó y no recibió el premio.</strong> Ábrelo en <strong>Jugadores</strong>. Si el premio dice &quot;Entrega en duda&quot;, comprueba si lo tiene y, si no, usa &quot;Permitir reclamar de nuevo&quot;.</p>
+<p><strong>El inventario de un jugador está lleno.</strong> El premio queda listo para reclamarlo después. No se pierde.</p>
+<p><strong>Un jugador pagó el premium después de que terminó la temporada.</strong> Los códigos, los números de Tebex y las compras funcionan solo mientras hay una temporada en curso. Puede canjear su número cuando empiece la siguiente temporada, o el equipo puede darle el premium desde <strong>Jugadores</strong> en ese momento.</p>
+<p><strong>Mi servidor estuvo caído varios días.</strong> En <strong>Temporadas y premios</strong> extiende la temporada en curso (de 1 a 14 días; si ya planificaste la siguiente, primero mueve su inicio más adelante). En <strong>Jugadores</strong> también puedes dar experiencia a todos como compensación.</p>
+<p><strong>Quiero cambiar una temporada que ya empezó.</strong> Puedes cambiar nombres, colores, días, y agregar niveles o premios. No puedes mover su inicio, cambiar su experiencia por nivel ni tocar un premio que alguien ya reclamó.</p>
+<p><strong>¿Puedo verme en el ranking mientras pruebo?</strong> La administración queda fuera del ranking de fábrica. Apaga &quot;La administración queda fuera del ranking&quot; en <strong>Ranking</strong>.</p>
+<p><strong>¿Cómo pruebo el premium en mi propia cuenta?</strong> No puedes dártelo a ti mismo. Pídeselo a otra persona del equipo con el permiso de premium, o usa otra cuenta.</p>
+<p><strong>¿Puedo llevar mi configuración a otro servidor?</strong> Sí: <strong>Resumen</strong>, &quot;Copiar respaldo de la configuración&quot;, y en el otro servidor &quot;Importar configuración&quot;.</p>
+<p><strong>¿Funciona con varios personajes por jugador?</strong> Sí. La experiencia y el nivel son por personaje; el premium, los premios reclamados y los títulos son por cuenta.</p>
+<p><strong>¿Una actualización reinicia a mis jugadores?</strong> No. Las actualizaciones conservan la configuración y todo el progreso.</p>
+<p><strong>¿Qué pasa con una devolución en Tebex?</strong> Se quita el premium y los premios reclamados se conservan. Puedes elegir que el jugador conserve el premium.</p>
+<h2 id="soporte-y-reembolsos"><span class="n">15.</span>Soporte y reembolsos</h2>
+<ul>
+<li><strong>Discord:</strong> <a href="https://discord.gg/JHambSQ8Nm">https://discord.gg/JHambSQ8Nm</a> (un ticket en tu idioma: español, inglés o portugués).</li>
+<li><strong>Correo:</strong> <a href="mailto:mayseckjyste@gmail.com">mayseckjyste@gmail.com</a></li>
+<li>Respondemos dentro de las 48 horas hábiles. Para ayudarte más rápido, envía la versión del pase, tu sistema base y el diagnóstico (<strong>Resumen</strong>, &quot;Copiar diagnóstico&quot;).</li>
+<li>Nunca te pediremos contraseñas ni claves.</li>
+</ul>
+<p><strong>Actualizaciones:</strong> las actualizaciones que corrigen algo que falla o no funciona como se describe son gratis. Los cambios a medida se conversan por soporte.</p>
+<p><strong>Reembolsos:</strong> si el pase no funciona en un sistema base compatible y no lo arreglamos en 7 días, te devolvemos la compra por Tebex. Fuera de ese caso no hay reembolsos una vez descargado.</p>
+<h2 id="historial-de-cambios"><span class="n">16.</span>Historial de cambios</h2>
+<h3 id="0-0">1.0.0</h3>
+<ul>
+<li>Primera versión.</li>
+</ul>
+</main>
+</div>
+<footer class="foot"><span>uGa Productions</span><a href="https://discord.gg/JHambSQ8Nm">Soporte en Discord</a><span>uGa Battle Pass: documentación 1.0.0</span></footer>
+<a class="totop" href="#top">Volver arriba</a>
+<script>window.UI_COPY="Copiar";window.UI_COPIED="Copiado";</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
