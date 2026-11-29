@@ -24,6 +24,8 @@
 <p class="meta">Version 1.0.0 · ESX · QBCore · Qbox · English, Spanish and Portuguese</p>
 <p class="lead">A full Christmas for your server: snow, Christmas scenes around the map, lights, gifts that fall from the sky, snowballs and snowmen, and an advent calendar. It works the day you install it and is set up entirely from an in-game admin panel. There is no config file to edit.</p>
 <h2 id="what-uga-christmas-includes"><span class="n">1.</span>What uGa Christmas includes</h2>
+<div class="pics grid"><figure><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/y4QOeHmqAA0" title="Showcase (2:46)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><figcaption>Showcase (2:46)</figcaption></figure><figure><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/iPt_Afw3pDA" title="Panel walkthrough (5:03)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><figcaption>Panel walkthrough (5:03)</figcaption></figure></div>
+<div class="pics grid"><figure><a href="../../assets/img/nav-portada.png"><img src="../../assets/img/nav-portada.png" alt="Legion Square with Santa"></a><figcaption>Legion Square with Santa</figcaption></figure><figure><a href="../../assets/img/nav-gif-regalo-cae.gif"><img src="../../assets/img/nav-gif-regalo-cae.gif" alt="A gift falls with its parachute"></a><figcaption>A gift falls with its parachute</figcaption></figure></div>
 <p><strong>For your players</strong></p>
 <ul>
 <li>Snow on the ground, tracks, and four levels: snow on the ground, light snowfall, heavy snowfall and blizzard.</li>
@@ -53,6 +55,7 @@
 <li>the December calendar with 25 doors.</li>
 </ul>
 <p>The default prizes are money, because it exists on every server.</p>
+<p><strong>Videos:</strong> <a href="https://youtu.be/y4QOeHmqAA0">showcase (2:46)</a> · <a href="https://youtu.be/iPt_Afw3pDA">panel walkthrough (5:03)</a>.</p>
 <h2 id="requirements-and-compatibility"><span class="n">2.</span>Requirements and compatibility</h2>
 <p><strong>Requirements</strong></p>
 <ul>
@@ -103,6 +106,7 @@
 <p><strong>Uninstall</strong></p>
 <p>Remove the <code>ensure uga_christmas</code> line from <code>server.cfg</code>. The data stays in the database, in the tables whose names start with <code>uga_xmas_</code>. Delete them only if you will not use the resource again.</p>
 <h2 id="first-steps"><span class="n">5.</span>First steps</h2>
+<div class="pics"><figure><a href="../../assets/img/nav-panel-primeros-pasos.jpg"><img src="../../assets/img/nav-panel-primeros-pasos.jpg" alt="First steps" loading="lazy"></a><figcaption>First steps</figcaption></figure></div>
 <ol>
 <li>Join your server and type <code>/xmasadmin</code>. The first time, <strong>First steps</strong> opens: you pick the language and how much snow you want, and press <strong>Done, publish</strong>.</li>
 <li>Look at the <strong>Overview</strong>: it says whether anything needs checking, with a button to fix it, and which scenes and gift spots are near you.</li>
@@ -112,6 +116,7 @@
 <p>Players open their window with <code>/xmas</code>. The command is changed in <strong>Player window</strong>.</p>
 <p>To give items instead of money, in any prize choose &quot;Item&quot; and find it with <strong>Choose an item</strong> among your server&#39;s items.</p>
 <h2 id="christmas-as-your-players-see-it"><span class="n">6.</span>Christmas, as your players see it</h2>
+<div class="pics grid"><figure><a href="../../assets/img/nav-despues-prendida.png"><img src="../../assets/img/nav-despues-prendida.png" alt="Christmas switched on" loading="lazy"></a><figcaption>Christmas switched on</figcaption></figure><figure><a href="../../assets/img/nav-regalo-paracaidas.png"><img src="../../assets/img/nav-regalo-paracaidas.png" alt="A gift landing in town" loading="lazy"></a><figcaption>A gift landing in town</figcaption></figure><figure><a href="../../assets/img/nav-gif-calendario-puerta.gif"><img src="../../assets/img/nav-gif-calendario-puerta.gif" alt="Opening a calendar door" loading="lazy"></a><figcaption>Opening a calendar door</figcaption></figure><figure><a href="../../assets/img/nav-gif-auto-muneco.gif"><img src="../../assets/img/nav-gif-auto-muneco.gif" alt="A car breaks a snowman" loading="lazy"></a><figcaption>A car breaks a snowman</figcaption></figure></div>
 <p><strong>Language.</strong> Each player sees the texts in their game&#39;s language, if it is English, Spanish or Portuguese. If their game is in another language, they see the last one an Admin chose, in <strong>First steps</strong> or in <strong>Panel language</strong> (if nobody chose, English). The scene names on the map come in the language the admin picks for everyone.</p>
 <p><strong>Snow.</strong> The ground is covered in snow, and footsteps and wheels leave tracks. Depending on the level, it also snows. In the evening, from 20:30 to 00:00 game time, &quot;Light snowfall&quot; and &quot;Blizzard&quot; look like &quot;Heavy snowfall&quot;, because with the others the sky turns gray and the lights cannot be seen. With &quot;Light snowfall&quot; or &quot;Heavy snowfall&quot;, at dawn, from 06:30 to 07:25, no flakes fall (the ground stays white). With vSync these changes by the hour do not happen. With qb-weathersync or vSync, tracks only show with &quot;Heavy snowfall&quot;. Players cannot turn snow or decoration off themselves: the admin decides.</p>
 <p><strong>Scenes and lights.</strong> Each scene has its icon on the map. The lit decorations always show. By default, at night, from 19:00 to 07:00 game time, they also light up the ground and people near them (changed in <strong>Lights</strong>).</p>
@@ -207,6 +212,7 @@ add_ace group.mod uga_christmas.players allow
 </li>
 </ul>
 <h3 id="modules">Modules</h3>
+<div class="pics"><figure><a href="../../assets/img/nav-panel-modulos.jpg"><img src="../../assets/img/nav-panel-modulos.jpg" alt="Modules" loading="lazy"></a><figcaption>Modules</figcaption></figure></div>
 <p>Turn on only the parts you want. A part that is off disappears for players.</p>
 <div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Snow</td><td>Snow on the ground, footprints and snowfall.</td><td>On</td><td>On, Off</td></tr>
 <tr><td>Decorations</td><td>Christmas scenes and decorations around the map.</td><td>On</td><td>On, Off</td></tr>
@@ -226,6 +232,7 @@ add_ace group.mod uga_christmas.players allow
 <tr><td>Build with a key</td><td>Players hold the key, look at the place and let go. Off, they only build from the window.<br><em>Only with “Snowmen” on.</em></td><td>On</td><td>On, Off</td></tr>
 <tr><td>Key to build</td><td>A letter, a digit, F1 to F12, NUMPAD0 to 9, HOME, END, INSERT, DELETE, PAGEUP or PAGEDOWN. Each player can change it in FiveM&#39;s settings.<br><em>Only with “Snowmen” and “Build with a key” on.</em></td><td><code>O</code></td><td>Letters (except E and X), digits, F1 to F12, NUMPAD0 to NUMPAD9, HOME, END, INSERT, DELETE, PAGEUP, PAGEDOWN</td></tr></tbody></table></div>
 <h3 id="snow">Snow</h3>
+<div class="pics grid"><figure><a href="../../assets/img/nav-panel-nieve.jpg"><img src="../../assets/img/nav-panel-nieve.jpg" alt="Snow" loading="lazy"></a><figcaption>Snow</figcaption></figure><figure><a href="../../assets/img/nav-gif-tormenta.gif"><img src="../../assets/img/nav-gif-tormenta.gif" alt="Snowstorm" loading="lazy"></a><figcaption>Snowstorm</figcaption></figure></div>
 <div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>How much snow</td><td>Snow on the ground: no flakes fall and FPS barely drop. With snowfall, FPS drop more.<br><em>Costs FPS with: Light snowfall, Heavy snowfall, Blizzard.</em></td><td>Light snowfall</td><td>Snow on the ground, Light snowfall, Heavy snowfall, Blizzard</td></tr>
 <tr><td>Tracks in the snow</td><td>Footsteps and tires leave marks in the snow.</td><td>On</td><td>On, Off</td></tr>
 <tr><td>Slippery roads</td><td>How much cars slide. Only noticed with “Heavy snowfall”.</td><td>0 %</td><td>0 – 100 %</td></tr>
@@ -234,6 +241,7 @@ add_ace group.mod uga_christmas.players allow
 <tr><td>Restore normal weather</td><td>When Christmas is turned off, the weather goes back to what it was.<br><em>In “Advanced options”.</em></td><td>On</td><td>On, Off</td></tr></tbody></table></div>
 <p>With qb-weathersync or vSync, tracks only show with &quot;Heavy snowfall&quot;; the panel warns you.</p>
 <h3 id="decorations">Decorations</h3>
+<div class="pics grid"><figure><a href="../../assets/img/nav-panel-decoracion.jpg"><img src="../../assets/img/nav-panel-decoracion.jpg" alt="Decoration" loading="lazy"></a><figcaption>Decoration</figcaption></figure><figure><a href="../../assets/img/nav-gif-agregar-escena.gif"><img src="../../assets/img/nav-gif-agregar-escena.gif" alt="Adding a scene" loading="lazy"></a><figcaption>Adding a scene</figcaption></figure></div>
 <p>Christmas scenes and decorations around the map, always outdoors. The built-in scenes are:</p>
 <ul>
 <li><p>Christmas Legion Square</p>
@@ -290,6 +298,7 @@ add_ace group.mod uga_christmas.players allow
 <tr><td>Light range</td><td>How many meters the light reaches.<br><em>Only with “Light up the surroundings” on.</em></td><td>8 meters</td><td>2 – 25 meters</td></tr>
 <tr><td>Lights at once</td><td>How many shine near a player at the same time. More lights, fewer FPS.<br><em>Only with “Light up the surroundings” on. In “Advanced options”.</em></td><td>2 lights</td><td>1 – 8 lights</td></tr></tbody></table></div>
 <h3 id="snowballs-snowmen">Snowballs &amp; snowmen</h3>
+<div class="pics"><figure><a href="../../assets/img/nav-panel-bolas-munecos.jpg"><img src="../../assets/img/nav-panel-bolas-munecos.jpg" alt="Snowballs and snowmen" loading="lazy"></a><figcaption>Snowballs and snowmen</figcaption></figure></div>
 <p><strong>Snowballs</strong></p>
 <div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Balls each time</td><td>How many players pick up each time they crouch.</td><td>1 ball</td><td>1 – 10 balls</td></tr>
 <tr><td>Maximum carried</td><td>How many balls a player can carry.</td><td>6 balls</td><td>1 – 25 balls</td></tr>
@@ -307,6 +316,7 @@ add_ace group.mod uga_christmas.players allow
 <tr><td>Maximum on the server</td><td>How many snowmen all players together may have at once.<br><em>In “Advanced options”.</em></td><td>40 snowmen</td><td>10 – 100 snowmen</td></tr></tbody></table></div>
 <p><strong>Areas without snowballs</strong> and <strong>Areas without snowmen</strong> (in &quot;Advanced options&quot;): circles on the map where snow cannot be picked up or snowmen built. The player&#39;s game measures the distance to the road; the server checks the forbidden zones.</p>
 <h3 id="gifts">Gifts</h3>
+<div class="pics grid"><figure><a href="../../assets/img/nav-panel-regalos.jpg"><img src="../../assets/img/nav-panel-regalos.jpg" alt="Gifts" loading="lazy"></a><figcaption>Gifts</figcaption></figure><figure><a href="../../assets/img/nav-panel-elegir-premio.jpg"><img src="../../assets/img/nav-panel-elegir-premio.jpg" alt="Choosing a prize" loading="lazy"></a><figcaption>Choosing a prize</figcaption></figure></div>
 <p>Gifts that fall from the sky. Players look for them, open them and win a prize.</p>
 <p><strong>How they fall</strong></p>
 <div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Whose are they?</td><td>Whether each player has their own gifts or they are the same for everyone.</td><td>Everyone&#39;s</td><td>Each player&#39;s own, Everyone&#39;s</td></tr>
@@ -351,6 +361,7 @@ add_ace group.mod uga_christmas.players allow
 <p>The gifts&#39; day (the calendar has its own times) starts at the hour set in &quot;When the day starts&quot;, in your &quot;Time zone&quot;. The time zone is a fixed difference from UTC: it does not follow daylight saving on its own. The week starts on Monday.</p>
 <p><strong>Against cheating.</strong> The server checks that the player is near, on foot, and that the gift has already landed. It also checks that they do not open gifts faster than possible from one place to the next. If a player does 5 odd things in 10 minutes, it goes to the log and the server console; with &quot;Kick them&quot;, they are also dropped from the server.</p>
 <h3 id="advent-calendar">Advent calendar</h3>
+<div class="pics grid"><figure><a href="../../assets/img/nav-calendario-clasico.jpg"><img src="../../assets/img/nav-calendario-clasico.jpg" alt="Advent calendar, classic style" loading="lazy"></a><figcaption>Advent calendar, classic style</figcaption></figure><figure><a href="../../assets/img/nav-calendario-colores.jpg"><img src="../../assets/img/nav-calendario-colores.jpg" alt="Advent calendar with your own colours" loading="lazy"></a><figcaption>Advent calendar with your own colours</figcaption></figure></div>
 <p>One prize a day until Christmas. Players open it in the <strong>Calendar</strong> tab of their window.</p>
 <div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Month</td><td>The calendar&#39;s month. Factory: December.</td><td>12</td><td>1 – 12</td></tr>
 <tr><td>First day</td><td>The day of the month door 1 opens.</td><td>1</td><td>1 – 31</td></tr>
