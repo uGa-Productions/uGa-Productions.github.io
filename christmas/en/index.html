@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uGa Christmas: documentation · uGa Productions</title>
+<meta name="description" content="uGa Christmas: documentation 1.0.0 · ESX · QBCore · Qbox">
+<link rel="icon" href="../../assets/uga-icon.png">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" type="button">Contents</button>
+  <a class="brand" href="../../index.html"><img src="../../assets/uga-icon.png" alt="uGa Productions"><span class="name">uGa Productions</span> <small>· Documentation</small></a>
+  <span class="sp"></span>
+  <nav class="langs" aria-label="Other languages"><a href="../en/index.html" aria-current="page" hreflang="en">EN</a><a href="../es/index.html" hreflang="es">ES</a><a href="../pt/index.html" hreflang="pt-BR">PT</a></nav>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="On this page"><h2>Contents</h2><ol><li><a href="#what-uga-christmas-includes">1. What uGa Christmas includes</a></li><li><a href="#requirements-and-compatibility">2. Requirements and compatibility</a></li><li><a href="#performance">3. Performance</a></li><li><a href="#installing-updating-and-uninstalling">4. Installing, updating and uninstalling</a></li><li><a href="#first-steps">5. First steps</a></li><li><a href="#christmas-as-your-players-see-it">6. Christmas, as your players see it</a></li><li><a href="#permissions">7. Permissions</a></li><li><a href="#the-admin-panel-how-it-works">8. The admin panel: how it works</a></li><li><a href="#each-section-of-the-panel">9. Each section of the panel</a><ol><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#player-window">Player window</a></li><li><a href="#snow">Snow</a></li><li><a href="#decorations">Decorations</a></li><li><a href="#lights">Lights</a></li><li><a href="#snowballs-snowmen">Snowballs &amp; snowmen</a></li><li><a href="#gifts">Gifts</a></li><li><a href="#advent-calendar">Advent calendar</a></li><li><a href="#players">Players</a></li><li><a href="#administration">Administration</a></li><li><a href="#history">History</a></li></ol></li><li><a href="#placing-and-moving-things-in-the-world">10. Placing and moving things in the world</a></li><li><a href="#selling-the-golden-gift-through-your-store">11. Selling the golden gift through your store</a></li><li><a href="#connecting-your-other-resources">12. Connecting your other resources</a></li><li><a href="#what-stays-open-in-the-code">13. What stays open in the code</a></li><li><a href="#frequently-asked-questions">14. Frequently asked questions</a></li><li><a href="#support-and-refunds">15. Support and refunds</a></li><li><a href="#changelog">16. Changelog</a><ol><li><a href="#0-0">1.0.0</a></li></ol></li></ol></nav>
+  <main id="top"><h1>uGa Christmas: documentation</h1>
+<p class="meta">Version 1.0.0 · ESX · QBCore · Qbox · English, Spanish and Portuguese</p>
+<p class="lead">A full Christmas for your server: snow, Christmas scenes around the map, lights, gifts that fall from the sky, snowballs and snowmen, and an advent calendar. It works the day you install it and is set up entirely from an in-game admin panel. There is no config file to edit.</p>
+<h2 id="what-uga-christmas-includes"><span class="n">1.</span>What uGa Christmas includes</h2>
+<p><strong>For your players</strong></p>
+<ul>
+<li>Snow on the ground, tracks, and four levels: snow on the ground, light snowfall, heavy snowfall and blizzard.</li>
+<li>16 Christmas scenes around the map, with trees, Santa, markets, campfires and lights, each with its own map icon.</li>
+<li>Gifts that fall from the sky with a parachute and a red flare. Players look for them, open them and win a prize. They also win extra prizes for finding many, and there can be a goal for all players together.</li>
+<li>Snowballs to play with, which do not hurt, and snowmen that each player builds.</li>
+<li>An advent calendar: one door a day, with its gift. It can have a second row of gifts, the golden gift, for players with premium.</li>
+<li>Their own window with their collection, the ranking, their snowmen and the calendar.</li>
+<li>Everything in English, Spanish and Portuguese, following each player&#39;s game language.</li>
+</ul>
+<p><strong>For you and your team</strong></p>
+<ul>
+<li>Everything is set up in game with <code>/xmasadmin</code>: each part turns on or off, and every number, prize and place, the player window command and the snowball and snowman keys are changed there.</li>
+<li>You work on a draft: nothing reaches players until you press <strong>Publish</strong>. Before that, you see every change and the problems the panel found.</li>
+<li>While you edit, your own game shows the decoration and lights as they will look. Players see nothing until you publish.</li>
+<li>Tools to add, move and remove decoration, lights, scenes and gift spots while looking at the world.</li>
+<li>The last 30 published versions are kept, and you can go back to any of them.</li>
+<li>Three permission levels. Your framework&#39;s admins get in on their own, and you can give someone access from the panel without touching <code>server.cfg</code>.</li>
+<li>A log of every change and every bit of help given to a player, with names.</li>
+<li>A master switch: <strong>Christmas is on</strong> or <strong>Christmas is off</strong>, for the whole server at once.</li>
+</ul>
+<p><strong>Ready the day you install it:</strong></p>
+<ul>
+<li>16 scenes turned on and 20 built-in gift spots;</li>
+<li>a gift every 30 minutes;</li>
+<li>extra prizes at 5, 10, 25 and 50 gifts;</li>
+<li>the December calendar with 25 doors.</li>
+</ul>
+<p>The default prizes are money, because it exists on every server.</p>
+<h2 id="requirements-and-compatibility"><span class="n">2.</span>Requirements and compatibility</h2>
+<p><strong>Requirements</strong></p>
+<ul>
+<li><code>oxmysql</code>, with MariaDB or MySQL 8.0.</li>
+<li><code>ox_lib</code>.</li>
+<li>OneSync on. Without it, the resource does not start.</li>
+<li>A server build 12739 or newer. With an older one, the resource does not start.</li>
+<li>To see all the built-in decoration, the server&#39;s game build 3095 or newer (the &quot;Candy pile&quot;, which can be placed by hand, needs 3258) (<code>sv_enforceGameBuild 3095</code> or higher in <code>server.cfg</code>). With an older one, some decorations are swapped for similar ones and some do not appear; the panel&#39;s <strong>Overview</strong> says so.</li>
+</ul>
+<p><strong>Frameworks.</strong> Qbox, QBCore and ESX, detected on their own. To force one, add the line <code>set uga_christmas:framework &quot;esx&quot;</code> (or <code>&quot;qb&quot;</code> or <code>&quot;qbx&quot;</code>) to <code>server.cfg</code>. Without a framework, money cannot be given, and items only with ox_inventory.</p>
+<p><strong>Inventories.</strong></p>
+<div class="table"><table><thead><tr><th></th><th style="text-align:center">ESX</th><th style="text-align:center">QBCore</th><th style="text-align:center">Qbox</th></tr></thead><tbody><tr><td>ox_inventory</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
+<tr><td>The framework&#39;s own inventory</td><td style="text-align:center">✅</td><td style="text-align:center">✅ (qb-inventory)</td><td style="text-align:center">—</td></tr></tbody></table></div>
+<p>Qbox uses ox_inventory: without it, item prizes cannot be given. On QBCore with another inventory, item prizes work only if that inventory accepts QBCore&#39;s functions; if not, the <strong>Overview</strong> says so. Before giving an item, the resource asks whether the player can carry it. Item pictures come from your inventory (ox_inventory, qb-, ps-, lj- or qs-inventory, or ESX&#39;s). Everything that talks to the framework and the inventory is in the open file <code>server/bridge.lua</code>, which you can adapt.</p>
+<p><strong>Snowballs.</strong> With ox_inventory, snowballs are the inventory item <code>WEAPON_SNOWBALL</code>, and after each throw the player equips the ball again from the inventory (the game tells them once). With ESX without ox_inventory, they are an ESX weapon. On QBCore without ox_inventory the server gives them straight to the character, and some scripts that remove all weapons (for example on death) take them too.</p>
+<p><strong>Weather scripts.</strong> Renewed-Weathersync, cd_easytime, qb-weathersync, vSync and esx_weather, detected on their own. While there is snow, the resource asks your weather script for the snowfall. When snow or Christmas is turned off, the weather from before comes back. vSync does not let the previous weather be read, so turning off goes back to a clear day. If another script changes the weather more than 5 times in 10 minutes, the resource stops insisting and says so in the server console (with esx_weather or no weather script, in each player&#39;s F8 console). With Renewed-Weathersync or vSync this does not happen.</p>
+<p><strong>Tested in game:</strong> [MEDIR: which frameworks, inventories and databases the final version was tested on].</p>
+<h2 id="performance"><span class="n">3.</span>Performance</h2>
+<p>[MEDIR: <code>resmon 1</code> table with the encrypted copy: Christmas with nobody near, at a scene at night with the lights, with a gift falling, picking up snowballs, and with the panel open.]</p>
+<p>What the resource does, and when:</p>
+<ul>
+<li>It does no frame-by-frame work at rest. While it snows, it checks the weather every few seconds, a light check. Each scene, gift and snowman exists in a player&#39;s game only when it is near.</li>
+<li>The lights that light up their surroundings work only while they glow (by default, at night; with &quot;Always&quot;, in the day too), near one, and at most 2 at a time (changed in <strong>Lights</strong>).</li>
+<li>A falling gift is followed frame by frame only while it falls and near the player.</li>
+<li>Each player draws at most 80 decoration objects at a time around them.</li>
+<li>The panel works only while it is open.</li>
+</ul>
+<p><strong>Snow and FPS.</strong> &quot;Snow on the ground&quot; barely lowers FPS. With falling flakes (&quot;Light snowfall&quot;, &quot;Heavy snowfall&quot; or &quot;Blizzard&quot;) FPS drop more. The options that cost FPS say so in the panel and in the tables below.</p>
+<p><strong>Network.</strong> The full list of gifts and snowmen is sent once, on joining. After that only what changes is sent. Publishing prizes or limits sends nothing to players.</p>
+<h2 id="installing-updating-and-uninstalling"><span class="n">4.</span>Installing, updating and uninstalling</h2>
+<p><strong>Install</strong></p>
+<ol>
+<li><p>Copy the <code>uga_christmas</code> folder to your server&#39;s resources.</p>
+</li>
+<li><p>In <code>server.cfg</code>, after <code>oxmysql</code>, <code>ox_lib</code> and your framework, add:</p>
+<pre><code>ensure uga_christmas
+</code></pre>
+</li>
+<li><p>Start the server. The resource creates its own tables; there is nothing to import.</p>
+</li>
+<li><p>Check the console. It must say <code>[uga_christmas] Ready.</code>, with the framework and weather script it detected, and then <code>[uga_christmas] Advent calendar ready.</code></p>
+<p>The server console messages are in English for now, also when the panel and the players use Spanish or Portuguese.</p>
+</li>
+</ol>
+<p>Your framework&#39;s admins can already open the panel (see &quot;Permissions&quot;).</p>
+<p><strong>Update to a new version</strong></p>
+<p>Replace the <code>uga_christmas</code> folder with the new one and restart the server (or type <code>refresh</code> and then <code>restart uga_christmas</code> in the console). Your configuration and your players&#39; progress are kept, and the tables update on their own.</p>
+<p><strong>Uninstall</strong></p>
+<p>Remove the <code>ensure uga_christmas</code> line from <code>server.cfg</code>. The data stays in the database, in the tables whose names start with <code>uga_xmas_</code>. Delete them only if you will not use the resource again.</p>
+<h2 id="first-steps"><span class="n">5.</span>First steps</h2>
+<ol>
+<li>Join your server and type <code>/xmasadmin</code>. The first time, <strong>First steps</strong> opens: you pick the language and how much snow you want, and press <strong>Done, publish</strong>.</li>
+<li>Look at the <strong>Overview</strong>: it says whether anything needs checking, with a button to fix it, and which scenes and gift spots are near you.</li>
+<li>Check <strong>Gifts</strong> and <strong>Advent calendar</strong>, above all the prizes. By default they give money.</li>
+<li>Press <strong>Publish</strong>. From that moment players see your changes.</li>
+</ol>
+<p>Players open their window with <code>/xmas</code>. The command is changed in <strong>Player window</strong>.</p>
+<p>To give items instead of money, in any prize choose &quot;Item&quot; and find it with <strong>Choose an item</strong> among your server&#39;s items.</p>
+<h2 id="christmas-as-your-players-see-it"><span class="n">6.</span>Christmas, as your players see it</h2>
+<p><strong>Language.</strong> Each player sees the texts in their game&#39;s language, if it is English, Spanish or Portuguese. If their game is in another language, they see the last one an Admin chose, in <strong>First steps</strong> or in <strong>Panel language</strong> (if nobody chose, English). The scene names on the map come in the language the admin picks for everyone.</p>
+<p><strong>Snow.</strong> The ground is covered in snow, and footsteps and wheels leave tracks. Depending on the level, it also snows. In the evening, from 20:30 to 00:00 game time, &quot;Light snowfall&quot; and &quot;Blizzard&quot; look like &quot;Heavy snowfall&quot;, because with the others the sky turns gray and the lights cannot be seen. With &quot;Light snowfall&quot; or &quot;Heavy snowfall&quot;, at dawn, from 06:30 to 07:25, no flakes fall (the ground stays white). With vSync these changes by the hour do not happen. With qb-weathersync or vSync, tracks only show with &quot;Heavy snowfall&quot;. Players cannot turn snow or decoration off themselves: the admin decides.</p>
+<p><strong>Scenes and lights.</strong> Each scene has its icon on the map. The lit decorations always show. By default, at night, from 19:00 to 07:00 game time, they also light up the ground and people near them (changed in <strong>Lights</strong>).</p>
+<p><strong>Gifts.</strong></p>
+<ul>
+<li>One falls every so often, with a parachute and a red flare, until the maximum number of gifts at once is reached. The first one falls as soon as Christmas is turned on.</li>
+<li>While falling it can be seen from very far; it cannot be opened until it touches the ground.</li>
+<li>To open it, the player walks up on foot and presses <strong>E</strong>, or uses ox_target or qb-target if they are on. A 2.5-second bar, kneeling, which X cancels.</li>
+<li>They get their prize and a notice with how many they have found. At certain counts they also win an extra prize.</li>
+<li>&quot;Everyone&#39;s&quot;: the gifts are the same for everyone and the first to arrive takes it. &quot;Each player&#39;s own&quot;: everyone has their own.</li>
+<li>If the prize does not fit, depending on what you choose, the gift stays where it is or the prize waits for them in their window (without the <strong>Gifts</strong> tab, it is given to them on their own the next time they join).</li>
+</ul>
+<p><strong>Snowballs.</strong> The player crouches to pick up snow with the <strong>G</strong> key: on foot, not running or aiming, out of the water, outdoors, where there is snow and outside forbidden zones. Snowballs are thrown like a throwable weapon and hurt nobody while snowballs are on in <strong>Modules</strong>.</p>
+<p><strong>Snowmen.</strong></p>
+<ul>
+<li>The player holds the <strong>O</strong> key: a see-through snowman appears where they look, green if it can be built there and red if not. Releasing the key builds it there. <strong>X</strong> cancels.</li>
+<li>It can also be built from their window, in front of the player.</li>
+<li>It can only be built where there is snow and outdoors. Not allowed near the road, in a forbidden zone or where there are already many.</li>
+<li>After a while it melts on its own. A car that drives through it breaks it for everyone; on foot it does not break.</li>
+</ul>
+<p><strong>Their window (<code>/xmas</code>).</strong> It has up to four tabs. The ones you turn off do not appear:</p>
+<ul>
+<li><strong>Gifts:</strong> how many they opened in total, today and this week, the next extra prize, the server goal and their <strong>Prizes to collect</strong>, with the <strong>Collect</strong> button.</li>
+<li><strong>Ranking:</strong> the 10 who opened the most gifts this season and their own place.</li>
+<li><strong>Snowmen:</strong> their snowmen, how long each has left and the button to build another one.</li>
+<li><strong>Calendar:</strong> the advent calendar.</li>
+</ul>
+<p><strong>The advent calendar.</strong></p>
+<ul>
+<li>Each day a new door opens and the player opens it with <strong>Open the door</strong>.</li>
+<li>The server&#39;s clock decides the day: changing their PC&#39;s time does not move anything forward.</li>
+<li>Past doors can be recovered until the last day, for free or for a fee, depending on what you choose; or they are lost.</li>
+<li>With the golden gift on, each door has a second row for players with premium. Whoever gets it mid-month also receives the golden gift of the doors they already opened, with the <strong>Receive</strong> button on each one.</li>
+<li>If the inventory is full, the door does not open and nothing is charged.</li>
+<li>Every year the calendar starts again.</li>
+</ul>
+<p><strong>What belongs to the account.</strong> Everything belongs to the player&#39;s account (their license), not to each character: the gift collection and its limits, the extra prizes, the goal, the prizes to collect, the calendar and the golden gift. A player with several characters does not collect twice. The prize goes to the character they are playing.</p>
+<h2 id="permissions"><span class="n">7.</span>Permissions</h2>
+<p>There are three levels; each one includes the one before:</p>
+<div class="table"><table><thead><tr><th>Level</th><th>What it allows</th></tr></thead><tbody><tr><td>Look only (<code>uga_christmas.view</code>)</td><td>Look at the panel without changing anything (premium codes are not shown)</td></tr>
+<tr><td>Moderator (<code>uga_christmas.players</code>)</td><td>Also: help players in <strong>Players</strong> (correct their count without paying extra prizes, remove a prize to collect, remove snowmen)</td></tr>
+<tr><td>Admin (<code>uga_christmas.admin</code>)</td><td>Also: change and publish the configuration, place and move things, give prizes again, give or take the golden gift, reopen calendar doors, reset everyone to zero, turn Christmas on or off and give access</td></tr></tbody></table></div>
+<p><strong>They get in on their own, as Admin, without touching <code>server.cfg</code>:</strong></p>
+<ul>
+<li>on ESX, the groups <code>superadmin</code>, <code>admin</code> and <code>owner</code>;</li>
+<li>on QBCore, the permissions <code>god</code> and <code>admin</code>;</li>
+<li>on Qbox, whoever has the <code>admin</code> permission or the <code>admin</code> group (<code>group.admin</code>).</li>
+</ul>
+<p><strong>From the panel.</strong> In <strong>Administration</strong>, an Admin picks an online player and their level. The access is kept even when they disconnect. Only an Admin who gets in through the framework or <code>server.cfg</code> can give or remove access; someone who got access from the panel cannot.</p>
+<p><strong>With <code>server.cfg</code></strong>, to give access to a whole group:</p>
+<pre><code>add_ace group.admin uga_christmas.admin allow
+add_ace group.mod uga_christmas.players allow
+</code></pre>
+<p>On QBCore use <code>qbcore.admin</code> and <code>qbcore.mod</code> instead of <code>group.admin</code> and <code>group.mod</code>. On ESX, groups work this way only if <code>server.cfg</code> also has <code>add_ace resource.es_extended command.add_principal allow</code>. The <strong>Administration</strong> section shows the lines for your server, ready to copy.</p>
+<p>A regular player never opens the panel. Nobody can help themselves in <strong>Players</strong> or change their own access. Every action is logged with the name of whoever did it.</p>
+<h2 id="the-admin-panel-how-it-works"><span class="n">8.</span>The admin panel: how it works</h2>
+<p>Open it with <code>/xmasadmin</code>. The sections are on the left, in four groups: General, Ambience, Events and Server.</p>
+<p><strong>Draft and Publish.</strong> Everything you change goes into a draft. Players see nothing until you publish. The buttons are at the bottom:</p>
+<ul>
+<li><strong>Undo</strong> (Ctrl+Z) undoes the last change.</li>
+<li><strong>Save</strong> (Ctrl+S) saves the draft without publishing it. You can close the panel and carry on later.</li>
+<li><strong>Publish</strong> first shows every change (before and after) and how many warnings there are. <strong>Leave out</strong> puts that change back to what is published, in the draft too. On confirming, players see it at once.</li>
+<li><strong>Discard</strong> throws the draft away and goes back to what is published.</li>
+</ul>
+<p>The bottom also shows the state: &quot;Unsaved changes&quot;, &quot;Draft saved, not live yet&quot; or &quot;Everything is live&quot;. With changes, the <strong>See N changes</strong> button shows the list and lets you undo each one.</p>
+<p><strong>Problems.</strong> An error must be fixed before saving or publishing. A warning still lets you publish.</p>
+<ul>
+<li>Errors, for example: two options with the same key; gifts without a prize; prizes that do not add up to 100 %; more than 50 gift spots in use.</li>
+<li>Warnings, for example: a calendar door without a gift of the day; more gifts at once than spots.</li>
+</ul>
+<p><strong>You see it in your game.</strong> While you edit, the draft&#39;s decoration and lights appear in your game, with a notice at the top. The other players keep seeing what is published.</p>
+<p><strong>One editor at a time.</strong> While one admin edits, the others see the panel in view-only mode, with a notice saying who is editing. When the other admin closes the panel, or after 2 minutes without a signal from their panel, <strong>Let me edit</strong> gives the turn; the other admin&#39;s saved changes are not lost. If someone saved or published when you take the turn, the latest is loaded and what you had not saved is lost. If someone published after you started your draft, that draft can no longer be published: the panel offers to start from what is published or to discard it.</p>
+<p><strong>Default value.</strong> Each option you changed shows <strong>Reset to default</strong>. <strong>Reset section</strong> puts every option of the section back as it came; lists, such as the spots or the doors, are not touched.</p>
+<p><strong>Search and help.</strong> The search box at the top finds any option by a word, even without accents. Each &quot;?&quot; explains the option, with an example, its limits and its default value.</p>
+<p><strong>Convenience.</strong> Everything works with the keyboard (Tab, Enter and Esc). <strong>Text size</strong> makes the panel&#39;s text bigger or smaller, only on your PC. <strong>Panel language</strong> changes the panel&#39;s language. If you are an Admin, it also changes the map names for everyone and the language of players whose game is not in English, Spanish or Portuguese.</p>
+<p><strong>Turning Christmas on and off.</strong> At the top, the <strong>Christmas is on</strong> / <strong>Christmas is off</strong> switch, for Admins only. Turning it off removes snow, decoration, lights, gifts and snowmen; snowballs cannot be picked up, and the calendar and the player window close. The configuration and the players&#39; progress are kept, and turning it on brings everything back. Turning off asks you to confirm. The state is kept even when you restart the server.</p>
+<h2 id="each-section-of-the-panel"><span class="n">9.</span>Each section of the panel</h2>
+<p>Each part works only with its switch on in <strong>Modules</strong>. In the tables, &quot;Advanced options&quot; are the ones inside that drop-down of their section.</p>
+<h3 id="overview">Overview</h3>
+<p>What is worth checking and what is near you:</p>
+<ul>
+<li><p><strong>To check:</strong></p>
+<ul>
+<li>the draft&#39;s problems;</li>
+<li>prizes with items your server does not have;</li>
+<li>what is missing on your server (framework, inventory, OneSync, an old game build).</li>
+</ul>
+<p>Almost every line has a button to fix it or to go to the place.</p>
+</li>
+<li><p><strong>Calendar:</strong> how much each player receives in total with the current doors and, separately, with the golden gift.</p>
+</li>
+<li><p><strong>Nearest scenes</strong> and <strong>Nearest gifts</strong>, with the distance and which way they are. When you stand next to a scene, its objects appear too.</p>
+</li>
+</ul>
+<h3 id="modules">Modules</h3>
+<p>Turn on only the parts you want. A part that is off disappears for players.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Snow</td><td>Snow on the ground, footprints and snowfall.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Decorations</td><td>Christmas scenes and decorations around the map.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Lights</td><td>Lights and glowing decorations.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Gifts</td><td>Gifts that fall from the sky, with a prize.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Snowballs</td><td>Players pick up snow and throw it. It doesn&#39;t hurt.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Snowmen</td><td>Each player can build their snowmen.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Advent calendar</td><td>One prize a day until Christmas.</td><td>On</td><td>On, Off</td></tr></tbody></table></div>
+<h3 id="player-window">Player window</h3>
+<p>What each player sees when typing the command, and the key to build snowmen. A new command works at once.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Player window</td><td>The window the command opens. Off, the command says it isn&#39;t available.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Window command</td><td>What players type in the chat to open it, without the slash.<br><em>Only with “Player window” on.</em></td><td><code>xmas</code></td><td>Starts with a letter; then lowercase letters, digits and _, up to 16</td></tr>
+<tr><td>Gifts tab</td><td>How many gifts they opened, the extra prizes and the prizes to collect.<br><em>Only with “Player window” and “Gifts” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Ranking tab</td><td>The 10 who opened the most gifts and each player&#39;s own place.<br><em>Only with “Player window” and “Gifts” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Snowmen tab</td><td>Their snowmen, the time they have left and the button to build one.<br><em>Only with “Player window” and “Snowmen” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Calendar tab</td><td>The advent calendar: one door a day, with its gift.<br><em>Only with “Player window” and “Advent calendar” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Build with a key</td><td>Players hold the key, look at the place and let go. Off, they only build from the window.<br><em>Only with “Snowmen” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Key to build</td><td>A letter, a digit, F1 to F12, NUMPAD0 to 9, HOME, END, INSERT, DELETE, PAGEUP or PAGEDOWN. Each player can change it in FiveM&#39;s settings.<br><em>Only with “Snowmen” and “Build with a key” on.</em></td><td><code>O</code></td><td>Letters (except E and X), digits, F1 to F12, NUMPAD0 to NUMPAD9, HOME, END, INSERT, DELETE, PAGEUP, PAGEDOWN</td></tr></tbody></table></div>
+<h3 id="snow">Snow</h3>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>How much snow</td><td>Snow on the ground: no flakes fall and FPS barely drop. With snowfall, FPS drop more.<br><em>Costs FPS with: Light snowfall, Heavy snowfall, Blizzard.</em></td><td>Light snowfall</td><td>Snow on the ground, Light snowfall, Heavy snowfall, Blizzard</td></tr>
+<tr><td>Tracks in the snow</td><td>Footsteps and tires leave marks in the snow.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Slippery roads</td><td>How much cars slide. Only noticed with “Heavy snowfall”.</td><td>0 %</td><td>0 – 100 %</td></tr>
+<tr><td>Weather script</td><td>The one that runs your server&#39;s weather. “Automatic” finds it; change it if it gets it wrong.<br><em>In “Advanced options”.</em></td><td>Automatic</td><td>Automatic, qb-weathersync, Renewed, cd_easytime, vSync, esx_weather, None</td></tr>
+<tr><td>Frozen Alamo lake</td><td>Players can walk on the lake. Needs the free map nve_iced_alamo.<br><em>In “Advanced options”.</em></td><td>Off</td><td>On, Off</td></tr>
+<tr><td>Restore normal weather</td><td>When Christmas is turned off, the weather goes back to what it was.<br><em>In “Advanced options”.</em></td><td>On</td><td>On, Off</td></tr></tbody></table></div>
+<p>With qb-weathersync or vSync, tracks only show with &quot;Heavy snowfall&quot;; the panel warns you.</p>
+<h3 id="decorations">Decorations</h3>
+<p>Christmas scenes and decorations around the map, always outdoors. The built-in scenes are:</p>
+<ul>
+<li><p>Christmas Legion Square</p>
+</li>
+<li><p>Christmas Vinewood</p>
+</li>
+<li><p>Christmas Del Perro</p>
+</li>
+<li><p>Christmas Vespucci</p>
+</li>
+<li><p>Christmas Mirror Park</p>
+</li>
+<li><p>Christmas Rockford Hills</p>
+</li>
+<li><p>Christmas Vespucci Beach</p>
+</li>
+<li><p>Christmas Sandy Shores</p>
+</li>
+<li><p>Christmas Paleto Bay</p>
+</li>
+<li><p>Christmas Grapeseed</p>
+</li>
+<li><p>Christmas Harmony</p>
+</li>
+<li><p>Christmas Chumash</p>
+</li>
+<li><p>Christmas Observatory</p>
+</li>
+<li><p>Christmas Pillbox Hill</p>
+</li>
+<li><p>Christmas Vinewood Lake</p>
+</li>
+<li><p>Christmas Great Chaparral</p>
+</li>
+<li><p><strong>Scenes.</strong> Each scene is several objects in one place. You can rename it, turn it off, take its map icon away, move it whole or edit it object by object (see &quot;Placing and moving things in the world&quot;). <strong>Add a scene</strong> places a new one made from one of the templates, up to 30 scenes. Built-in scenes can be turned off, but not deleted.</p>
+</li>
+<li><p><strong>Single decorations.</strong> Objects you place yourself, one by one.</p>
+</li>
+<li><p><strong>Areas without decorations</strong> (in &quot;Advanced options&quot;). Circles on the map where no decoration appears.</p>
+</li>
+</ul>
+<p>If the map already has the giant Christmas tree in the same place, ours does not appear, so there are never two.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Icons on the map</td><td>Players see the scenes on the map. Off hides them all; on, you choose in each scene.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Maximum objects</td><td>How many objects the whole map may have. Past it, the rest don&#39;t show.<br><em>In “Advanced options”.</em></td><td>600 objects</td><td>10 – 2,000 objects</td></tr>
+<tr><td>Fix heights up to</td><td>If a decoration sits a bit too low or high, it is put on the ground by itself.<br><em>In “Advanced options”.</em></td><td>3 meters</td><td>1.5 – 8 meters</td></tr></tbody></table></div>
+<h3 id="lights">Lights</h3>
+<p>Decorations that glow and lights that really light up. The built-in lights are inside the scenes; <strong>Lights on the map</strong> are the ones you place. A built-in light you removed or moved goes back in place from its scene&#39;s <strong>Edit</strong>.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>When they glow</td><td>Whether the decorations light up their surroundings always or only at night. The decorations always show.<br><em>Only with “Light up the surroundings” on.</em></td><td>Only at night</td><td>Always, Only at night</td></tr>
+<tr><td>Night starts</td><td>Game time when they start lighting up.<br><em>Only with “Light up the surroundings” on.</em></td><td><code>19:00</code></td><td>HH:MM, 00:00 to 23:59</td></tr>
+<tr><td>Night ends</td><td>Game time when they stop lighting up.<br><em>Only with “Light up the surroundings” on.</em></td><td><code>07:00</code></td><td>HH:MM, 00:00 to 23:59</td></tr>
+<tr><td>Light up the surroundings</td><td>At night, decorations light up the ground and people. Lowers FPS near them.<br><em>Costs FPS.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Light color</td><td>The color they shine in.<br><em>Only with “Light up the surroundings” on.</em></td><td><code>#FFD58A</code></td><td>Any color</td></tr>
+<tr><td>Brightness</td><td>How bright they shine.<br><em>Only with “Light up the surroundings” on.</em></td><td>40</td><td>1 – 100</td></tr>
+<tr><td>Light range</td><td>How many meters the light reaches.<br><em>Only with “Light up the surroundings” on.</em></td><td>8 meters</td><td>2 – 25 meters</td></tr>
+<tr><td>Lights at once</td><td>How many shine near a player at the same time. More lights, fewer FPS.<br><em>Only with “Light up the surroundings” on. In “Advanced options”.</em></td><td>2 lights</td><td>1 – 8 lights</td></tr></tbody></table></div>
+<h3 id="snowballs-snowmen">Snowballs &amp; snowmen</h3>
+<p><strong>Snowballs</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Balls each time</td><td>How many players pick up each time they crouch.</td><td>1 ball</td><td>1 – 10 balls</td></tr>
+<tr><td>Maximum carried</td><td>How many balls a player can carry.</td><td>6 balls</td><td>1 – 25 balls</td></tr>
+<tr><td>Wait to pick up again</td><td>How long players wait before picking up again.</td><td>3 seconds</td><td>0 – 30 seconds</td></tr>
+<tr><td>Key to pick up</td><td>A letter, a digit, F1 to F12, NUMPAD0 to 9, HOME, END, INSERT, DELETE, PAGEUP or PAGEDOWN. Each player can change it in FiveM&#39;s settings.</td><td><code>G</code></td><td>Letters (except E and X), digits, F1 to F12, NUMPAD0 to NUMPAD9, HOME, END, INSERT, DELETE, PAGEUP, PAGEDOWN</td></tr></tbody></table></div>
+<p><strong>Snowmen</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Maximum per player</td><td>How many snowmen each player can have at once.</td><td>1 snowman</td><td>1 – 20 snowmen</td></tr>
+<tr><td>Maximum in one area</td><td>How many snowmen, of any player, may be close together. Stops people filling a place.</td><td>3 snowmen</td><td>1 – 50 snowmen</td></tr>
+<tr><td>Size of the area</td><td>How many meters around count towards the maximum.</td><td>30 meters</td><td>10 – 200 meters</td></tr>
+<tr><td>How long they last</td><td>After this time the snowman melts by itself.</td><td>10 minutes</td><td>5 – 240 minutes</td></tr>
+<tr><td>Time to build it</td><td>How long a player takes to build one. X cancels it.</td><td>8 seconds</td><td>2 – 20 seconds</td></tr>
+<tr><td>Wait to build another</td><td>How long players wait after building one or cancelling.</td><td>60 seconds</td><td>0 – 120 seconds</td></tr></tbody></table></div>
+<p><strong>Advanced options</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Distance from the road</td><td>How many meters from the road, at least, one can be built.<br><em>In “Advanced options”.</em></td><td>10 meters</td><td>0 – 50 meters</td></tr>
+<tr><td>Maximum on the server</td><td>How many snowmen all players together may have at once.<br><em>In “Advanced options”.</em></td><td>40 snowmen</td><td>10 – 100 snowmen</td></tr></tbody></table></div>
+<p><strong>Areas without snowballs</strong> and <strong>Areas without snowmen</strong> (in &quot;Advanced options&quot;): circles on the map where snow cannot be picked up or snowmen built. The player&#39;s game measures the distance to the road; the server checks the forbidden zones.</p>
+<h3 id="gifts">Gifts</h3>
+<p>Gifts that fall from the sky. Players look for them, open them and win a prize.</p>
+<p><strong>How they fall</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Whose are they?</td><td>Whether each player has their own gifts or they are the same for everyone.</td><td>Everyone&#39;s</td><td>Each player&#39;s own, Everyone&#39;s</td></tr>
+<tr><td>One falls every</td><td>How often a gift falls by parachute. The first one falls as soon as Christmas is turned on.</td><td>30 minutes</td><td>1 – 240 minutes</td></tr>
+<tr><td>How many at once</td><td>At this number no more fall until someone opens one. With “Each player&#39;s own”, it counts for each player.</td><td>2 gifts</td><td>1 – 50 gifts</td></tr>
+<tr><td>Open with target</td><td>Besides the E key, the gift opens with ox_target or qb-target.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Flare on the ground</td><td>It falls with a red flare seen from far away. Choose how long it stays lit on the ground. No lag or network data: each player draws it in their own game.</td><td>Until opened</td><td>20 s, 10 min, 30 min, 1 h, 3 h, Until opened</td></tr>
+<tr><td>Use the built-in spots</td><td>The spots the script comes with. Off, gifts only fall on the ones you added.</td><td>On</td><td>On, Off</td></tr></tbody></table></div>
+<p><strong>Where they fall.</strong> Each gift falls on one of these spots, at random. There are the 20 built-in ones and the ones you add with <strong>Add a gift</strong>. Up to 50 can be in use; the top says how many there are. A built-in spot can be turned off, moved or given its own prizes; <strong>Bring back the built-in ones</strong> puts them back as they came. A gift never falls less than 10 meters from another.</p>
+<p><strong>Prizes</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Maximum per day</td><td>How many gifts each player can open per day. 0 = no limit.</td><td>5 per player</td><td>0 – 100 per player</td></tr>
+<tr><td>Maximum per week</td><td>How many gifts each player can open per week, Monday to Sunday. 0 = no limit.</td><td>0 per player</td><td>0 – 500 per player</td></tr>
+<tr><td>If the prize doesn&#39;t fit</td><td>What happens when the player&#39;s inventory is full.</td><td>The gift waits</td><td>The gift waits, The prize waits</td></tr></tbody></table></div>
+<ul>
+<li><strong>General prizes:</strong> a list of packs. Each gift gives one pack, 1 to 5 things together, by its %. The % must add up to 100. <strong>Split evenly</strong> and <strong>Make it 100%</strong> help you.</li>
+<li>Each thing is money (cash or bank) or an item, with its amount.</li>
+<li>A spot can have <strong>Own prizes</strong>: there they replace the general ones, never mixed.</li>
+<li>By default: $500 in cash (100 %).</li>
+</ul>
+<p><strong>Extra prizes and server goal</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Extra prizes</td><td>Players win something more when they reach a number of gifts.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Server goal</td><td>If everyone together opens enough gifts, those who helped win a prize.</td><td>Off</td><td>On, Off</td></tr>
+<tr><td>Gifts needed in total</td><td>How many gifts have to be opened, counting every player.<br><em>Only with “Server goal” on.</em></td><td>500 gifts</td><td>10 – 1,000,000 gifts</td></tr>
+<tr><td>Minimum to win it</td><td>Whoever opened at least this many wins the prize.<br><em>Only with “Server goal” on.</em></td><td>3 gifts</td><td>1 – 50 gifts</td></tr></tbody></table></div>
+<ul>
+<li><strong>Extra prizes:</strong> what a player wins on reaching a certain number of gifts, once each. By default: 5 → $1,000 in cash · 10 → $2,500 in cash · 25 → $5,000 in cash · 50 → $10,000 in cash. If you add a new one, whoever already passed that number gets it with their next gift.</li>
+<li><strong>Server goal:</strong> when everyone together opens the chosen number, once per season, each player who opened at least the minimum receives the <strong>Goal prize</strong>. Whoever was not online gets it on joining, and whoever reaches the minimum later gets it with their next gift. By default: $2,000 in cash.</li>
+</ul>
+<p><strong>Notices</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Message when opening one</td><td>Players see how many they have each time they open a gift.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Message when the goal is met</td><td>Every player sees the notice.<br><em>Only with “Server goal” on.</em></td><td>On</td><td>On, Off</td></tr></tbody></table></div>
+<p><strong>Advanced options</strong></p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Visible from</td><td>From how many meters a gift on the ground shows. While it falls it is seen from much farther.<br><em>In “Advanced options”.</em></td><td>40 meters</td><td>0 – 200 meters</td></tr>
+<tr><td>Space between gifts</td><td>Two gifts never fall closer than this. At 0 it is 10 meters.<br><em>In “Advanced options”.</em></td><td>30 meters</td><td>0 – 2,000 meters</td></tr>
+<tr><td>Time zone</td><td>Says what time it is in your country, so the daily and weekly limits start over at your time.<br><em>In “Advanced options”.</em></td><td>-180 minutes (UTC−03:00)</td><td>-720 – 840 minutes, in steps of 15</td></tr>
+<tr><td>When the day starts</td><td>The daily count starts over at this time.<br><em>In “Advanced options”.</em></td><td>6 h</td><td>0 – 23 h</td></tr>
+<tr><td>Maximum in total</td><td>How many gifts each player can open in total. 0 = no limit.<br><em>In “Advanced options”.</em></td><td>0 per player</td><td>0 – 10,000 per player</td></tr>
+<tr><td>Wait between gifts</td><td>How long a player waits to open another one.<br><em>In “Advanced options”.</em></td><td>60 seconds</td><td>0 – 3,600 seconds</td></tr>
+<tr><td>Opening distance</td><td>How close to the gift a player must be to open it.<br><em>In “Advanced options”.</em></td><td>4 meters</td><td>1 – 10 meters</td></tr>
+<tr><td>If someone cheats</td><td>What to do if a player tries to open gifts from afar or too fast.<br><em>In “Advanced options”.</em></td><td>Just log it</td><td>Just log it, Kick them</td></tr></tbody></table></div>
+<p><strong>Gift boxes</strong> (in &quot;Advanced options&quot;): which box falls. If you add several, one falls at random.</p>
+<p>The gifts&#39; day (the calendar has its own times) starts at the hour set in &quot;When the day starts&quot;, in your &quot;Time zone&quot;. The time zone is a fixed difference from UTC: it does not follow daylight saving on its own. The week starts on Monday.</p>
+<p><strong>Against cheating.</strong> The server checks that the player is near, on foot, and that the gift has already landed. It also checks that they do not open gifts faster than possible from one place to the next. If a player does 5 odd things in 10 minutes, it goes to the log and the server console; with &quot;Kick them&quot;, they are also dropped from the server.</p>
+<h3 id="advent-calendar">Advent calendar</h3>
+<p>One prize a day until Christmas. Players open it in the <strong>Calendar</strong> tab of their window.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th><th>Default</th><th>Allowed values</th></tr></thead><tbody><tr><td>Month</td><td>The calendar&#39;s month. Factory: December.</td><td>12</td><td>1 – 12</td></tr>
+<tr><td>First day</td><td>The day of the month door 1 opens.</td><td>1</td><td>1 – 31</td></tr>
+<tr><td>Hour the day changes</td><td>At this hour the next door opens (0 = midnight).</td><td>0 h</td><td>0 – 23 h</td></tr>
+<tr><td>Time zone (UTC)</td><td>Difference from UTC, in minutes. New York in winter is -300; London, 0.</td><td>-180 minutes (UTC−03:00)</td><td>-720 – 840 minutes, in steps of 15</td></tr>
+<tr><td>Surprise door 25</td><td>Adds door 25, the big present in the middle.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Shuffle the doors</td><td>The doors appear out of order, like a real calendar. The order is the same for everyone.</td><td>Off</td><td>On, Off</td></tr>
+<tr><td>Can be recovered</td><td>Past doors open later, until the last day. Off: a day not opened is missed.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Recovering costs money</td><td>Opening a past door costs in-game money.<br><em>Only with “Can be recovered” on.</em></td><td>Off</td><td>On, Off</td></tr>
+<tr><td>Cost per door</td><td>What recovering each past door costs.<br><em>Only with “Recovering costs money” on.</em></td><td>500</td><td>1 – 10,000,000</td></tr>
+<tr><td>Charged from</td><td>Where the money for recovering comes from.<br><em>Only with “Recovering costs money” on.</em></td><td>Bank</td><td>Cash, Bank</td></tr>
+<tr><td>Golden gift</td><td>Turns on the second row of gifts for those with premium.</td><td>Off</td><td>On, Off</td></tr>
+<tr><td>With in-game money</td><td>The player buys it from the calendar window.<br><em>Only with “Golden gift” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>Price</td><td>What premium costs per season, in in-game money.<br><em>Only with “With in-game money” on.</em></td><td>25,000</td><td>1 – 100,000,000</td></tr>
+<tr><td>Charged from</td><td>Where the money for premium comes from.<br><em>Only with “With in-game money” on.</em></td><td>Bank</td><td>Cash, Bank</td></tr>
+<tr><td>With a code</td><td>The player types a code in the window. Codes are listed below.<br><em>Only with “Golden gift” on.</em></td><td>On</td><td>On, Off</td></tr>
+<tr><td>With the server&#39;s store</td><td>Shows your store address. The store gives premium with: <code>uga_advent_premium {sid}</code>.<br><em>Only with “Golden gift” on.</em></td><td>Off</td><td>On, Off</td></tr>
+<tr><td>Store address</td><td>The page where premium is bought.<br><em>Only with “With the server&#39;s store” on.</em></td><td>—</td><td>An https:// address</td></tr>
+<tr><td>Style</td><td>A ready Christmas style, with its colors and its wrapping paper.</td><td>Classic Christmas</td><td>Classic Christmas, Snow, Christmas night, Village</td></tr>
+<tr><td>Letters</td><td>The typeface of titles and numbers.</td><td>Festive</td><td>Festive, Elegant, Rounded, Very clear</td></tr>
+<tr><td>Use my colors</td><td>Replaces the style&#39;s colors with the ones you pick below.</td><td>Off</td><td>On, Off</td></tr>
+<tr><td>Main color</td><td>The header and half of the doors.<br><em>Only with “Use my colors” on.</em></td><td><code>#A3192D</code></td><td>Any color</td></tr>
+<tr><td>Second color</td><td>The other half of the doors and the tabs.<br><em>Only with “Use my colors” on.</em></td><td><code>#17633D</code></td><td>Any color</td></tr>
+<tr><td>Detail color</td><td>Ribbons, highlighted numbers and buttons.<br><em>Only with “Use my colors” on.</em></td><td><code>#F2C75C</code></td><td>Any color</td></tr>
+<tr><td>Background color</td><td>The window&#39;s background.<br><em>Only with “Use my colors” on.</em></td><td><code>#0C2619</code></td><td>Any color</td></tr>
+<tr><td>Lights</td><td>The garland of lights on top of the window.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Falling snow</td><td>Flakes and sparkles falling behind the content.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Ornaments</td><td>The hanging baubles and the holly in the corners.</td><td>On</td><td>On, Off</td></tr>
+<tr><td>Today&#39;s door glows</td><td>The door of the day glows so it is seen at once.</td><td>On</td><td>On, Off</td></tr></tbody></table></div>
+<p><strong>Doors.</strong> Each door has the <strong>gift of the day</strong>, for everyone, and the <strong>golden gift</strong>, for players with premium. Each is money or an item, up to 5 things, with nothing random.</p>
+<ul>
+<li>By default the 25 doors come with money: in total, $35,000 in cash per player. The default golden gift adds $70,000 in the bank.</li>
+<li><strong>Create the N missing</strong>, <strong>Copy to next</strong> and <strong>Copy to empty ones</strong> help you fill them quickly.</li>
+<li>The <strong>Overview</strong> says how much each player receives with the current doors.</li>
+</ul>
+<p><strong>Missed days.</strong></p>
+<ul>
+<li>With &quot;Can be recovered&quot; off, a day that was not opened is lost.</li>
+<li>With it on, past doors open until the last day.</li>
+<li>With &quot;Recovering costs money&quot;, each past door is paid for. If the gift cannot be given, the money is refunded; if it cannot be refunded either, it waits in <strong>Prizes to collect</strong>, which also show in the <strong>Calendar</strong> tab.</li>
+</ul>
+<p><strong>Golden gift (premium).</strong> When off, it leaves no trace in the player&#39;s window. There are three ways to get it, which can be combined:</p>
+<ul>
+<li><strong>With in-game money</strong>, from the calendar window.</li>
+<li><strong>With a code.</strong> You load them in <strong>Premium codes</strong>, each with its <strong>uses</strong> (how many people can redeem it). Each person uses a code only once. Only the Admin level sees the codes. With 5 wrong codes in 10 minutes, that account cannot try again until 10 minutes have passed since the first one.</li>
+<li><strong>With the server&#39;s store:</strong> the window shows your store&#39;s address (see &quot;Selling the golden gift through your store&quot;).</li>
+</ul>
+<p>What is paid for always gives the doors&#39; fixed gifts: nothing random. Once the calendar has ended, the window no longer offers the golden gift; whoever already has it can still receive it on the doors they opened, until the end of the year (if the calendar ends in January, until the next one starts).</p>
+<h3 id="players">Players</h3>
+<p>Search for a player by name (FiveM&#39;s or their character&#39;s) or by ID. Their card shows:</p>
+<ul>
+<li>whether they are online;</li>
+<li>how many gifts they opened, today and this week;</li>
+<li>their last gift and the extra prizes they received;</li>
+<li>the goal prize and their prizes to collect;</li>
+<li>their snowmen;</li>
+<li>their calendar: the doors they opened and whether they have the golden gift.</li>
+</ul>
+<p>Each action on the card asks for a reason and is logged with your name:</p>
+<div class="table"><table><thead><tr><th>Action</th><th>Level</th></tr></thead><tbody><tr><td><strong>Correct their count.</strong> It does not give the extra prizes in between or the goal prize, and never goes past the total limit. Only for players who are online or already opened a gift this season</td><td>Moderator</td></tr>
+<tr><td><strong>Remove</strong> a prize to collect</td><td>Moderator</td></tr>
+<tr><td>Remove one of their snowmen</td><td>Moderator</td></tr>
+<tr><td><strong>Give a prize again.</strong> Online, they get it now; if not, they collect it later in their window. Each prize, once every 24 hours per player</td><td>Admin</td></tr>
+<tr><td>Give or take the golden gift, and <strong>Reopen</strong> a calendar door: it is closed again and the player can always open it again, for free, even a past day that cannot be recovered or that costs money to recover. Their calendar shows it as <strong>Reopened</strong></td><td>Admin</td></tr></tbody></table></div>
+<p>From <strong>Snowballs &amp; snowmen</strong>, a Moderator can also remove the snowmen near them, or all of them within 30 meters: it asks for no reason, only a confirmation, and it is logged.</p>
+<p><strong>Reset everyone to zero</strong> (Admin) starts a new gift season, for example next year. Everyone goes back to zero and the old data is kept. It asks you to type a word to confirm.</p>
+<h3 id="administration">Administration</h3>
+<p>Who can open this panel:</p>
+<ul>
+<li><strong>Give access</strong> to an online player, with their level: Admin, Moderator or Look only. Only an Admin from the framework or <code>server.cfg</code> gives or removes access; someone who got it from the panel cannot.</li>
+<li><strong>Who has access:</strong> the ones who got it from the panel can be removed here. The ones from the framework or <code>server.cfg</code> are changed there.</li>
+<li><strong>What each one can do.</strong></li>
+<li><strong>Advanced: server.cfg:</strong> the lines to give access by group, ready to copy.</li>
+</ul>
+<p>The levels are explained in &quot;Permissions&quot;.</p>
+<h3 id="history">History</h3>
+<ul>
+<li><strong>Published versions:</strong> every time you publish, the version is kept with its date and author: the last 30, counting the published one. <strong>Go back to this one</strong> brings it into the draft so you can check it and publish it, with the premium codes that are published now (the ones you added only in the draft are lost). What players already won is not touched.</li>
+<li><strong>Reset everything</strong> builds a draft with the default configuration, for you to check and publish, with the premium codes that are published (the ones you added only in the draft are lost).</li>
+<li><strong>Log:</strong> every publish, every change in the world, every gift opened, every bit of help given to a player and every possible cheat, with who did it and to whom. Filter it by type and by name. It shows the last 50 lines, and <strong>Show older</strong> brings the 50 before them. It keeps the last 90 days: anything older is deleted by itself.</li>
+</ul>
+<h2 id="placing-and-moving-things-in-the-world"><span class="n">10.</span>Placing and moving things in the world</h2>
+<p>With the panel open, near what you want to change.</p>
+<p><strong>Placing something new.</strong> <strong>Add a gift</strong>, <strong>Add decoration</strong>, <strong>Add a light</strong> or <strong>Add a scene</strong>. The panel hides and you see the object in front of you:</p>
+<div class="table"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td>Mouse wheel</td><td>Turn by 15°</td></tr>
+<tr><td>Left and right arrows</td><td>Turn finely</td></tr>
+<tr><td>Up and down arrows</td><td>Closer or farther</td></tr>
+<tr><td>Page Up and Page Down</td><td>Raise and lower (not for a whole scene)</td></tr>
+<tr><td>G</td><td>Put it back on the ground</td></tr>
+<tr><td>Enter</td><td>Place it here</td></tr>
+<tr><td>Backspace or Esc</td><td>Cancel</td></tr></tbody></table></div>
+<p>What you place goes into the draft: players see it when you publish.</p>
+<p><strong>Moving, removing and editing.</strong> Each row of a list has <strong>Go</strong> (takes you there), <strong>Move</strong> and remove. All of this is for Admins only, and moving or removing needs the editing turn. In a scene, <strong>Edit</strong> shows its objects one by one: you can move, remove, <strong>Place another one</strong>, put back in place or <strong>Add an object</strong>, up to 25 added objects per scene. When you hover over a row, a gold marker appears over that thing in the world.</p>
+<p><strong>Select in the world.</strong> Aim at an object and press <strong>E</strong> to edit it. Backspace or Esc cancels.</p>
+<p><strong>Admin mode.</strong> In game you see the name and distance of what you can edit near you. It stays on when you close the panel; it is also turned on and off with <code>/xmasadmin edit</code>.</p>
+<p><strong>Near you.</strong> The <strong>Overview</strong> shows what is nearest to you, with the meters and which way it is.</p>
+<h2 id="selling-the-golden-gift-through-your-store"><span class="n">11.</span>Selling the golden gift through your store</h2>
+<ol>
+<li><p>In the panel, <strong>Advent calendar</strong>, turn on &quot;Golden gift&quot; and &quot;With the server&#39;s store&quot;, and type the <strong>Store address</strong>.</p>
+</li>
+<li><p>In your store (for example, Tebex), in the golden gift package, add this command for the game server:</p>
+<pre><code>uga_advent_premium {sid}
+</code></pre>
+<p>On Tebex, <code>{sid}</code> is the player&#39;s number on the server: set the command to run &quot;only when the player is online&quot;. Do not use <code>{id}</code>: on Tebex it is the buyer&#39;s Cfx.re account, not their in-game number. Another store can send the player&#39;s license instead of the number (<code>license:...</code>; on Qbox, <code>license2:...</code>), and with the license it works even when they are offline.</p>
+</li>
+</ol>
+<p>The command only works from the server console. If the server is starting, the command waits on its own until the calendar is ready, up to 10 minutes. If it cannot give the golden gift, the console shows an <code>ERROR</code> line, so you can give it by hand from <strong>Players</strong>. If the purchase arrives after the calendar has ended, it counts for the next calendar, and the console says which one.</p>
+<p>What is sold is access to the golden gift, with its fixed gifts: nothing random.</p>
+<h2 id="connecting-your-other-resources"><span class="n">12.</span>Connecting your other resources</h2>
+<p>Your other resources can read the state of Christmas and find out what happens. These calls are made on the server side. None of this gives prizes, adds to a collection or turns Christmas on or off.</p>
+<pre><code class="language-lua">local on = exports.uga_christmas:isOn()                         -- true or false
+local snow = exports.uga_christmas:getSnowLevel()               -- &#39;ground&#39;, &#39;light&#39;, &#39;heavy&#39;, &#39;storm&#39; or false
+local gifts = exports.uga_christmas:getPlayerGiftCount(source)  -- gifts this season, or nil
+
+AddEventHandler(&#39;uga_christmas:switched&#39;, function(on) end)                           -- Christmas on or off
+AddEventHandler(&#39;uga_christmas:giftFound&#39;, function(src, account, count, prizes) end) -- opened a gift (prizes: what they won)
+AddEventHandler(&#39;uga_christmas:milestone&#39;, function(src, account, count) end)         -- won an extra prize
+AddEventHandler(&#39;uga_christmas:goalReached&#39;, function(found) end)                     -- the server goal was reached
+</code></pre>
+<p><code>getPlayerGiftCount</code> takes the player&#39;s number or their license as the resource stores it (<code>license:...</code>; on Qbox, <code>license2:...</code>, in lowercase); with a license it does not know, it returns 0. On the client side, <code>GlobalState[&#39;uga_xmas:on&#39;]</code> says whether Christmas is on.</p>
+<p>These events only come out of the server. Listen to them with <code>AddEventHandler</code>, never with <code>RegisterNetEvent</code>: otherwise a player&#39;s game could send them and your resource would believe them.</p>
+<h2 id="what-stays-open-in-the-code"><span class="n">13.</span>What stays open in the code</h2>
+<p>The resource is protected with Cfx.re Asset Escrow and works on servers whose license key belongs to the Cfx.re account that bought it. These files stay open so you can read and adapt them:</p>
+<ul>
+<li><code>server/bridge.lua</code>: everything that talks to the framework, the inventory and permissions.</li>
+<li><code>server/weather.lua</code>: how it talks to each weather script.</li>
+<li><code>shared/schema.lua</code>: the list of every option.</li>
+<li><code>shared/world.lua</code>: the templates and places of the built-in scenes, and how a gift falls.</li>
+<li><code>shared/spots.lua</code>: the built-in gift spots.</li>
+<li><code>client/items.lua</code>: where the item pictures come from.</li>
+<li><code>sql/install.sql</code>: the tables. The resource reads it on start to create them: do not delete it or remove parts of it. The calendar&#39;s tables are in the code.</li>
+<li><code>web/</code> and the language files: the panel&#39;s and the player&#39;s screens.</li>
+</ul>
+<p>The rest is protected.</p>
+<h2 id="frequently-asked-questions"><span class="n">14.</span>Frequently asked questions</h2>
+<p><strong>Is anything random?</strong> A gift&#39;s prize can come from a list with odds, because the gift is free. If you leave a single pack at 100 %, as it comes by default, nothing is random. What is paid for, the calendar&#39;s golden gift, always gives fixed gifts.</p>
+<p><strong>I see nothing on the map.</strong> Check that the top of the panel says <strong>Christmas is on</strong> and that the part is on in <strong>Modules</strong>. Then look at the <strong>Overview</strong>: it says whether something is missing, for example a newer game build.</p>
+<p><strong>I changed something and players do not see it.</strong> Changes reach players when you press <strong>Publish</strong>. If the bottom says &quot;Draft saved, not live yet&quot;, that step is missing.</p>
+<p><strong>No gift falls.</strong> Check that there are spots in use (<strong>Gifts</strong>, &quot;Where they fall&quot;) and that &quot;How many at once&quot; is not already full. The first gift falls as soon as Christmas is turned on; the next ones, every &quot;One falls every&quot;.</p>
+<p><strong>A player opened a gift and did not get the prize.</strong> If it did not fit, the gift stayed in place or the prize waits in their window, depending on &quot;If the prize doesn&#39;t fit&quot;. In <strong>Players</strong> you see their prizes to collect and you can give them a prize again.</p>
+<p><strong>A player&#39;s inventory is full at the calendar.</strong> The door does not open and nothing is charged. Once they make room, they can open it.</p>
+<p><strong>I changed the key and a player still uses the old one.</strong> The old key stops doing anything and each player gets the new one. If a player had changed the key in FiveM&#39;s settings, they can pick another one for the new key there.</p>
+<p><strong>Can I test it myself?</strong> While you edit, your game shows the draft; players see what is published. To try the gifts or the calendar as a player, just play with your character: nobody can help themselves in <strong>Players</strong>, but you can still play.</p>
+<p><strong>Next year, do I start from zero?</strong> The calendar starts again on its own every year. For the gifts, use <strong>Reset everyone to zero</strong> in <strong>Players</strong>: the old data is kept.</p>
+<p><strong>Does an update reset my players?</strong> No. Updates keep the configuration and all progress.</p>
+<p><strong>Does it work with several characters per player?</strong> Yes. Everything belongs to the account: a player with several characters does not collect twice.</p>
+<h2 id="support-and-refunds"><span class="n">15.</span>Support and refunds</h2>
+<ul>
+<li><strong>Discord:</strong> <a href="https://discord.gg/JHambSQ8Nm">https://discord.gg/JHambSQ8Nm</a> (a ticket in your language: English, Spanish or Portuguese).</li>
+<li>We answer within 48 business hours. To help you faster, send the resource version, your framework and a screenshot of the panel&#39;s <strong>Overview</strong>.</li>
+<li>We will never ask you for passwords or keys.</li>
+</ul>
+<p><strong>Updates:</strong> updates that fix something that fails or does not work as described are free. Custom changes are discussed through support.</p>
+<p><strong>Refunds:</strong> if the resource does not work on a supported framework and we do not fix it within 7 days, we refund the purchase through Tebex. Outside that case there are no refunds once downloaded.</p>
+<h2 id="changelog"><span class="n">16.</span>Changelog</h2>
+<h3 id="0-0">1.0.0</h3>
+<ul>
+<li>First version.</li>
+</ul>
+</main>
+</div>
+<footer class="foot"><span>uGa Productions</span><a href="https://discord.gg/JHambSQ8Nm">Support on Discord</a><span>uGa Christmas: documentation 1.0.0</span></footer>
+<a class="totop" href="#top">Back to top</a>
+<script>window.UI_COPY="Copy";window.UI_COPIED="Copied";</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

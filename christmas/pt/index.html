@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uGa Christmas: documentação · uGa Productions</title>
+<meta name="description" content="uGa Christmas: documentação 1.0.0 · ESX · QBCore · Qbox">
+<link rel="icon" href="../../assets/uga-icon.png">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" type="button">Conteúdo</button>
+  <a class="brand" href="../../index.html"><img src="../../assets/uga-icon.png" alt="uGa Productions"><span class="name">uGa Productions</span> <small>· Documentação</small></a>
+  <span class="sp"></span>
+  <nav class="langs" aria-label="Outros idiomas"><a href="../en/index.html" hreflang="en">EN</a><a href="../es/index.html" hreflang="es">ES</a><a href="../pt/index.html" aria-current="page" hreflang="pt-BR">PT</a></nav>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="Nesta página"><h2>Conteúdo</h2><ol><li><a href="#o-que-o-uga-christmas-traz">1. O que o uGa Christmas traz</a></li><li><a href="#requisitos-e-compatibilidade">2. Requisitos e compatibilidade</a></li><li><a href="#desempenho">3. Desempenho</a></li><li><a href="#instalacao-atualizacoes-e-desinstalacao">4. Instalação, atualizações e desinstalação</a></li><li><a href="#primeiros-passos">5. Primeiros passos</a></li><li><a href="#o-natal-como-os-seus-jogadores-o-veem">6. O Natal, como os seus jogadores o veem</a></li><li><a href="#permissoes">7. Permissões</a></li><li><a href="#o-painel-de-administracao-como-funciona">8. O painel de administração: como funciona</a></li><li><a href="#cada-secao-do-painel">9. Cada seção do painel</a><ol><li><a href="#resumo">Resumo</a></li><li><a href="#modulos">Módulos</a></li><li><a href="#janela-do-jogador">Janela do jogador</a></li><li><a href="#neve">Neve</a></li><li><a href="#decoracao">Decoração</a></li><li><a href="#luzes">Luzes</a></li><li><a href="#bolas-e-bonecos">Bolas e bonecos</a></li><li><a href="#presentes">Presentes</a></li><li><a href="#calendario-do-advento">Calendário do Advento</a></li><li><a href="#jogadores">Jogadores</a></li><li><a href="#administracao">Administração</a></li><li><a href="#historico">Histórico</a></li></ol></li><li><a href="#colocar-e-mover-coisas-no-mundo">10. Colocar e mover coisas no mundo</a></li><li><a href="#vender-o-presente-dourado-na-sua-loja">11. Vender o presente dourado na sua loja</a></li><li><a href="#conectar-os-seus-outros-recursos">12. Conectar os seus outros recursos</a></li><li><a href="#o-que-fica-aberto-no-codigo">13. O que fica aberto no código</a></li><li><a href="#perguntas-frequentes">14. Perguntas frequentes</a></li><li><a href="#suporte-e-reembolsos">15. Suporte e reembolsos</a></li><li><a href="#historico-de-mudancas">16. Histórico de mudanças</a><ol><li><a href="#0-0">1.0.0</a></li></ol></li></ol></nav>
+  <main id="top"><h1>uGa Christmas: documentação</h1>
+<p class="meta">Versão 1.0.0 · ESX · QBCore · Qbox · Português, inglês e espanhol</p>
+<p class="lead">Um Natal completo para o seu servidor: neve, cenas natalinas pelo mapa, luzes, presentes que caem do céu, bolas e bonecos de neve e um calendário do Advento. Funciona no mesmo dia em que você instala e é configurado inteiro num painel dentro do jogo. Não há arquivo de configuração para editar.</p>
+<h2 id="o-que-o-uga-christmas-traz"><span class="n">1.</span>O que o uGa Christmas traz</h2>
+<p><strong>Para os seus jogadores</strong></p>
+<ul>
+<li>Neve no chão, pegadas e quatro níveis: neve no chão, nevada leve, nevada forte e nevasca.</li>
+<li>16 cenas natalinas pelo mapa, com árvores, Papai Noel, mercados, fogueiras e luzes, cada uma com o seu ícone no mapa.</li>
+<li>Presentes que caem do céu com paraquedas e um sinalizador vermelho. O jogador procura, abre e ganha um prêmio. Também ganha prêmios extras por juntar muitos, e pode haver uma meta entre todos os jogadores.</li>
+<li>Bolas de neve para brincar, que não machucam, e bonecos de neve que cada jogador monta.</li>
+<li>Um calendário do Advento: uma porta por dia, com o seu presente. Pode ter uma segunda fileira de presentes, o presente dourado, para quem tem premium.</li>
+<li>Uma janela própria com a sua coleção, o ranking, os seus bonecos e o calendário.</li>
+<li>Tudo em português, inglês e espanhol, conforme o idioma do jogo de cada jogador.</li>
+</ul>
+<p><strong>Para você e a sua equipe</strong></p>
+<ul>
+<li>Tudo é configurado dentro do jogo com <code>/xmasadmin</code>: cada parte liga ou desliga, e cada número, prêmio e lugar, o comando da janela do jogador e as teclas das bolas e dos bonecos são alterados ali.</li>
+<li>Você trabalha num rascunho: nada chega aos jogadores até você clicar em <strong>Publicar</strong>. Antes você vê cada mudança e os problemas que o painel encontrou.</li>
+<li>Enquanto edita, no seu jogo você vê a decoração e as luzes como vão ficar. Os jogadores não veem nada até você publicar.</li>
+<li>Ferramentas para pôr, mover e tirar decoração, luzes, cenas e lugares de presentes, olhando o mundo.</li>
+<li>Ficam guardadas as últimas 30 versões publicadas, e você pode voltar a qualquer uma.</li>
+<li>Três níveis de permissão. Os administradores do seu sistema base entram sozinhos, e você pode dar acesso a alguém pelo painel, sem mexer no <code>server.cfg</code>.</li>
+<li>Um registro de cada mudança e de cada ajuda a um jogador, com nomes.</li>
+<li>Um interruptor geral: <strong>Natal ligado</strong> ou <strong>Natal desligado</strong>, para o servidor inteiro de uma vez.</li>
+</ul>
+<p><strong>Pronto no dia em que você instala:</strong></p>
+<ul>
+<li>16 cenas ligadas e 20 lugares de fábrica para os presentes;</li>
+<li>um presente a cada 30 minutos;</li>
+<li>prêmios extras aos 5, 10, 25 e 50 presentes;</li>
+<li>o calendário de dezembro com 25 portas.</li>
+</ul>
+<p>Os prêmios de fábrica são dinheiro, porque existe em qualquer servidor.</p>
+<h2 id="requisitos-e-compatibilidade"><span class="n">2.</span>Requisitos e compatibilidade</h2>
+<p><strong>Requisitos</strong></p>
+<ul>
+<li><code>oxmysql</code>, com MariaDB ou MySQL 8.0.</li>
+<li><code>ox_lib</code>.</li>
+<li>OneSync ligado. Sem ele, o recurso não inicia.</li>
+<li>Um servidor da versão 12739 ou mais nova. Com uma mais antiga, o recurso não inicia.</li>
+<li>Para ver toda a decoração de fábrica, o jogo do servidor na versão 3095 ou mais nova (o &quot;Monte de doces&quot;, que pode ser colocado à mão, precisa da 3258) (<code>sv_enforceGameBuild 3095</code> ou mais no <code>server.cfg</code>). Com uma mais antiga, alguns enfeites são trocados por outros parecidos e alguns não aparecem; o <strong>Resumo</strong> do painel avisa.</li>
+</ul>
+<p><strong>Sistemas base (frameworks).</strong> Qbox, QBCore e ESX, detectados sozinhos. Para forçar um, adicione no <code>server.cfg</code> a linha <code>set uga_christmas:framework &quot;esx&quot;</code> (ou <code>&quot;qb&quot;</code> ou <code>&quot;qbx&quot;</code>). Sem sistema base não dá para entregar dinheiro, e os itens só com o ox_inventory.</p>
+<p><strong>Inventários.</strong></p>
+<div class="table"><table><thead><tr><th></th><th style="text-align:center">ESX</th><th style="text-align:center">QBCore</th><th style="text-align:center">Qbox</th></tr></thead><tbody><tr><td>ox_inventory</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
+<tr><td>O inventário próprio do sistema base</td><td style="text-align:center">✅</td><td style="text-align:center">✅ (qb-inventory)</td><td style="text-align:center">—</td></tr></tbody></table></div>
+<p>O Qbox usa o ox_inventory: sem ele, os prêmios de item não podem ser entregues. No QBCore com outro inventário, os prêmios de item funcionam só se esse inventário aceitar as funções do QBCore; se não, o <strong>Resumo</strong> avisa. Antes de dar um item, o recurso confere se o item cabe no inventário do jogador. As imagens dos itens vêm do seu inventário (ox_inventory, qb-, ps-, lj- ou qs-inventory, ou o do ESX). Tudo o que fala com o sistema base e o inventário está no arquivo aberto <code>server/bridge.lua</code>, que você pode adaptar.</p>
+<p><strong>Bolas de neve.</strong> Com o ox_inventory, as bolas são o item <code>WEAPON_SNOWBALL</code> do inventário, e depois de cada arremesso o jogador equipa a bola de novo pelo inventário (o jogo avisa uma vez). Com ESX sem ox_inventory, são uma arma do ESX. No QBCore sem ox_inventory o servidor as entrega direto ao personagem, e alguns scripts que tiram todas as armas (por exemplo ao morrer) também as levam.</p>
+<p><strong>Scripts de clima.</strong> Renewed-Weathersync, cd_easytime, qb-weathersync, vSync e esx_weather, detectados sozinhos. Enquanto há neve, o recurso pede a nevada ao seu script de clima. Ao desligar a neve ou o Natal, volta o clima que havia antes. Com o vSync o clima de antes não pode ser lido, então ao desligar volta para um dia limpo. Se outro script mudar o clima mais de 5 vezes em 10 minutos, o recurso para de insistir e avisa no console do servidor (com esx_weather ou sem script de clima, no console F8 de cada jogador). Com o Renewed-Weathersync ou o vSync isso não acontece.</p>
+<p><strong>Testado no jogo:</strong> [MEDIR: em quais sistemas base, inventários e bancos de dados a versão final foi testada].</p>
+<h2 id="desempenho"><span class="n">3.</span>Desempenho</h2>
+<p>[MEDIR: tabela de <code>resmon 1</code> com a cópia criptografada: Natal sem ninguém perto, numa cena à noite com as luzes, com um presente caindo, juntando bolas, e com o painel aberto.]</p>
+<p>O que o recurso faz, e quando:</p>
+<ul>
+<li>Não trabalha quadro a quadro em repouso. Enquanto neva, confere o clima a cada poucos segundos, uma verificação leve. Cada cena, presente e boneco existe no jogo do jogador só quando está perto.</li>
+<li>As luzes que iluminam funcionam só enquanto brilham (de fábrica, à noite; com &quot;Sempre&quot;, também de dia), perto de uma, e no máximo 2 de cada vez (dá para mudar em <strong>Luzes</strong>).</li>
+<li>Um presente que cai é acompanhado quadro a quadro só enquanto cai e perto do jogador.</li>
+<li>Cada jogador desenha no máximo 80 objetos de decoração de cada vez ao seu redor.</li>
+<li>O painel funciona só enquanto está aberto.</li>
+</ul>
+<p><strong>Neve e FPS.</strong> &quot;Neve no chão&quot; quase não baixa os FPS. Com flocos caindo (&quot;Nevada leve&quot;, &quot;Nevada forte&quot; ou &quot;Nevasca&quot;) os FPS caem mais. As opções que custam FPS dizem isso no painel e nas tabelas abaixo.</p>
+<p><strong>Rede.</strong> A lista completa de presentes e de bonecos é enviada uma vez, ao entrar. Depois só se envia o que muda. Publicar prêmios ou limites não envia nada aos jogadores.</p>
+<h2 id="instalacao-atualizacoes-e-desinstalacao"><span class="n">4.</span>Instalação, atualizações e desinstalação</h2>
+<p><strong>Instalar</strong></p>
+<ol>
+<li><p>Copie a pasta <code>uga_christmas</code> para os recursos do seu servidor.</p>
+</li>
+<li><p>No <code>server.cfg</code>, depois do <code>oxmysql</code>, do <code>ox_lib</code> e do seu sistema base, adicione:</p>
+<pre><code>ensure uga_christmas
+</code></pre>
+</li>
+<li><p>Inicie o servidor. O recurso cria as próprias tabelas; não há nada para importar.</p>
+</li>
+<li><p>Olhe o console. Deve dizer <code>[uga_christmas] Ready.</code>, com o sistema base e o script de clima que detectou, e depois <code>[uga_christmas] Advent calendar ready.</code></p>
+<p>As mensagens do console do servidor estão em inglês por enquanto, mesmo com o painel e os jogadores em português ou espanhol.</p>
+</li>
+</ol>
+<p>Os administradores do seu sistema base já podem abrir o painel (veja &quot;Permissões&quot;).</p>
+<p><strong>Atualizar para uma versão nova</strong></p>
+<p>Substitua a pasta <code>uga_christmas</code> pela nova e reinicie o servidor (ou digite <code>refresh</code> e depois <code>restart uga_christmas</code> no console). A sua configuração e o progresso dos jogadores são mantidos, e as tabelas se atualizam sozinhas.</p>
+<p><strong>Desinstalar</strong></p>
+<p>Tire a linha <code>ensure uga_christmas</code> do <code>server.cfg</code>. Os dados ficam no banco de dados, nas tabelas cujo nome começa com <code>uga_xmas_</code>. Apague-as só se não for usar o recurso de novo.</p>
+<h2 id="primeiros-passos"><span class="n">5.</span>Primeiros passos</h2>
+<ol>
+<li>Entre no seu servidor e digite <code>/xmasadmin</code>. Na primeira vez abre <strong>Primeiros passos</strong>: você escolhe o idioma e quanta neve quer, e clica em <strong>Pronto, publicar</strong>.</li>
+<li>Olhe o <strong>Resumo</strong>: diz se há algo para revisar, com um botão para arrumar, e quais cenas e lugares de presentes você tem perto.</li>
+<li>Revise <strong>Presentes</strong> e <strong>Calendário do Advento</strong>, principalmente os prêmios. De fábrica dão dinheiro.</li>
+<li>Clique em <strong>Publicar</strong>. A partir desse momento os jogadores veem as suas mudanças.</li>
+</ol>
+<p>Os jogadores abrem a janela deles com <code>/xmas</code>. O comando pode ser mudado em <strong>Janela do jogador</strong>.</p>
+<p>Para dar itens em vez de dinheiro, em qualquer prêmio escolha &quot;Item&quot; e procure com <strong>Escolher item</strong> entre os itens do seu servidor.</p>
+<h2 id="o-natal-como-os-seus-jogadores-o-veem"><span class="n">6.</span>O Natal, como os seus jogadores o veem</h2>
+<p><strong>O idioma.</strong> Cada jogador vê os textos no idioma do seu jogo, se for português, inglês ou espanhol. Se o jogo dele estiver em outro idioma, vê o último que um Admin escolheu, em <strong>Primeiros passos</strong> ou em <strong>Idioma do painel</strong> (se ninguém escolheu, inglês). Os nomes das cenas no mapa aparecem no idioma que o administrador escolhe para todos.</p>
+<p><strong>Neve.</strong> O chão fica coberto de neve, e os passos e as rodas deixam pegadas. Conforme o nível, também neva. No começo da noite, das 20:30 às 00:00 do jogo, &quot;Nevada leve&quot; e &quot;Nevasca&quot; parecem &quot;Nevada forte&quot;, porque com as outras o céu fica cinza e as luzes não aparecem. Com &quot;Nevada leve&quot; ou &quot;Nevada forte&quot;, ao amanhecer, das 06:30 às 07:25, não caem flocos (o chão continua branco). Com o vSync essas mudanças por hora não acontecem. Com qb-weathersync ou vSync, as pegadas só aparecem com &quot;Nevada forte&quot;. Os jogadores não podem desligar a neve nem a decoração por conta própria: quem decide é o administrador.</p>
+<p><strong>Cenas e luzes.</strong> Cada cena tem o seu ícone no mapa. Os enfeites com luzes aparecem sempre. De fábrica, à noite, das 19:00 às 07:00 do jogo, eles também iluminam o chão e as pessoas por perto (dá para mudar em <strong>Luzes</strong>).</p>
+<p><strong>Presentes.</strong></p>
+<ul>
+<li>Cai um de tempos em tempos, com paraquedas e um sinalizador vermelho, até chegar ao máximo de presentes de uma vez. O primeiro cai assim que o Natal é ligado.</li>
+<li>Enquanto cai é visto de muito longe; não pode ser aberto até tocar o chão.</li>
+<li>Para abrir, o jogador chega a pé e aperta <strong>E</strong>, ou usa o ox_target ou o qb-target se estiverem ligados. Uma barra de 2,5 segundos, ajoelhado, que se cancela com X.</li>
+<li>Recebe o prêmio e um aviso com quantos já tem. Ao chegar a certas quantidades ganha também um prêmio extra.</li>
+<li>&quot;De todos&quot;: os presentes são os mesmos para todos e o primeiro que chega leva. &quot;De cada jogador&quot;: cada um tem os seus.</li>
+<li>Se o prêmio não couber, conforme o que você escolher, o presente fica onde está ou o prêmio espera na janela dele (sem a aba <strong>Presentes</strong>, ele recebe sozinho na próxima vez que entrar).</li>
+</ul>
+<p><strong>Bolas de neve.</strong> O jogador se agacha para juntar neve com a tecla <strong>G</strong>: a pé, sem correr nem mirar, fora da água, ao ar livre, onde há neve e fora das zonas proibidas. As bolas são jogadas como uma arma de arremesso e não machucam ninguém enquanto as bolas de neve estiverem ligadas em <strong>Módulos</strong>.</p>
+<p><strong>Bonecos de neve.</strong></p>
+<ul>
+<li>O jogador segura a tecla <strong>O</strong>: aparece um boneco transparente onde ele olha, verde se dá para montar ali e vermelho se não dá. Ao soltar a tecla, monta ali. <strong>X</strong> cancela.</li>
+<li>Também se monta pela janela dele, na frente do jogador.</li>
+<li>Só se monta onde há neve e ao ar livre. Não dá perto da rua, numa zona proibida nem onde já há muitos.</li>
+<li>Depois de um tempo derrete sozinho. Um carro que passa por ele o quebra para todos; a pé não quebra.</li>
+</ul>
+<p><strong>A janela dele (<code>/xmas</code>).</strong> Tem até quatro abas. As que você desligar não aparecem:</p>
+<ul>
+<li><strong>Presentes:</strong> quantos abriu no total, hoje e na semana, o próximo prêmio extra, a meta do servidor e os seus <strong>Prêmios para pegar</strong>, com o botão <strong>Pegar</strong>.</li>
+<li><strong>Ranking:</strong> os 10 que mais abriram presentes na temporada e a posição dele.</li>
+<li><strong>Bonecos:</strong> os bonecos dele, quanto tempo resta para cada um e o botão para montar outro.</li>
+<li><strong>Calendário:</strong> o calendário do Advento.</li>
+</ul>
+<p><strong>O calendário do Advento.</strong></p>
+<ul>
+<li>A cada dia abre uma porta nova e o jogador a abre com <strong>Abrir a porta</strong>.</li>
+<li>O dia é decidido pelo relógio do servidor: mudar a hora do PC não adianta nada.</li>
+<li>As portas passadas podem ser recuperadas até o último dia, de graça ou pagando, conforme o que você escolher; ou se perdem.</li>
+<li>Com o presente dourado ligado, cada porta tem uma segunda fileira para quem tem premium. Quem o consegue no meio do mês recebe também o presente dourado das portas que já abriu, com o botão <strong>Receber</strong> em cada uma.</li>
+<li>Se o inventário estiver cheio, a porta não abre e nada é cobrado.</li>
+<li>Todo ano o calendário começa de novo.</li>
+</ul>
+<p><strong>O que é da conta.</strong> Tudo é da conta do jogador (a licença dele), não de cada personagem: a coleção de presentes e os seus limites, os prêmios extras, a meta, os prêmios para pegar, o calendário e o presente dourado. Um jogador com vários personagens não junta o dobro. O prêmio chega ao personagem com que ele estiver conectado.</p>
+<h2 id="permissoes"><span class="n">7.</span>Permissões</h2>
+<p>Há três níveis; cada um inclui o anterior:</p>
+<div class="table"><table><thead><tr><th>Nível</th><th>O que permite</th></tr></thead><tbody><tr><td>Só ver (<code>uga_christmas.view</code>)</td><td>Olhar o painel, sem mudar nada (os códigos de premium não aparecem)</td></tr>
+<tr><td>Moderador (<code>uga_christmas.players</code>)</td><td>Além disso: ajudar os jogadores em <strong>Jogadores</strong> (corrigir a contagem sem pagar prêmios extras, remover um prêmio para pegar, tirar bonecos)</td></tr>
+<tr><td>Admin (<code>uga_christmas.admin</code>)</td><td>Além disso: mudar e publicar a configuração, colocar e mover coisas, dar prêmios de novo, dar ou tirar o presente dourado, repor portas do calendário, zerar todos, ligar ou desligar o Natal e dar acesso</td></tr></tbody></table></div>
+<p><strong>Entram sozinhos, como Admin, sem mexer no <code>server.cfg</code>:</strong></p>
+<ul>
+<li>no ESX, os grupos <code>superadmin</code>, <code>admin</code> e <code>owner</code>;</li>
+<li>no QBCore, as permissões <code>god</code> e <code>admin</code>;</li>
+<li>no Qbox, quem tem a permissão <code>admin</code> ou o grupo <code>admin</code> (<code>group.admin</code>).</li>
+</ul>
+<p><strong>Pelo painel.</strong> Em <strong>Administração</strong>, um Admin escolhe um jogador conectado e o nível dele. O acesso fica guardado mesmo que ele desconecte. Só um Admin que entra pelo sistema base ou pelo <code>server.cfg</code> pode dar ou tirar acessos; quem recebeu o acesso pelo painel, não.</p>
+<p><strong>Com o <code>server.cfg</code></strong>, para dar acesso a um grupo inteiro:</p>
+<pre><code>add_ace group.admin uga_christmas.admin allow
+add_ace group.mod uga_christmas.players allow
+</code></pre>
+<p>No QBCore vai <code>qbcore.admin</code> e <code>qbcore.mod</code> em vez de <code>group.admin</code> e <code>group.mod</code>. No ESX, os grupos funcionam assim só se o <code>server.cfg</code> também tiver <code>add_ace resource.es_extended command.add_principal allow</code>. A seção <strong>Administração</strong> mostra as linhas para o seu servidor, prontas para copiar.</p>
+<p>Um jogador comum nunca abre o painel. Ninguém pode ajudar a si mesmo em <strong>Jogadores</strong> nem mudar o próprio acesso. Cada ação fica no registro com o nome de quem a fez.</p>
+<h2 id="o-painel-de-administracao-como-funciona"><span class="n">8.</span>O painel de administração: como funciona</h2>
+<p>Abra com <code>/xmasadmin</code>. As seções ficam à esquerda, em quatro grupos: Geral, Ambientação, Eventos e Servidor.</p>
+<p><strong>Rascunho e Publicar.</strong> Tudo o que você muda vai para um rascunho. Os jogadores não veem nada até você publicar. Embaixo estão os botões:</p>
+<ul>
+<li><strong>Desfazer</strong> (Ctrl+Z) desfaz a última mudança.</li>
+<li><strong>Salvar</strong> (Ctrl+S) salva o rascunho sem publicar. Você pode fechar o painel e continuar depois.</li>
+<li><strong>Publicar</strong> mostra primeiro cada mudança (antes e depois) e quantos avisos há. <strong>Não publicar</strong> devolve essa mudança ao publicado, também no rascunho. Ao confirmar, os jogadores veem na hora.</li>
+<li><strong>Descartar</strong> joga fora o rascunho e volta ao publicado.</li>
+</ul>
+<p>Embaixo também aparece o estado: &quot;Mudanças não salvas&quot;, &quot;Rascunho salvo, sem publicar&quot; ou &quot;Tudo está publicado&quot;. Com mudanças, o botão <strong>Ver N mudanças</strong> mostra a lista e deixa desfazer cada uma.</p>
+<p><strong>Problemas.</strong> Um erro precisa ser corrigido antes de salvar ou publicar. Um aviso deixa publicar mesmo assim.</p>
+<ul>
+<li>Erros, por exemplo: duas opções com a mesma tecla; presentes sem prêmio; prêmios que não somam 100 %; mais de 50 lugares de presentes em uso.</li>
+<li>Avisos, por exemplo: uma porta do calendário sem o presente do dia; mais presentes de uma vez do que lugares.</li>
+</ul>
+<p><strong>Você vê no seu jogo.</strong> Enquanto edita, no seu jogo aparecem a decoração e as luzes do rascunho, com um aviso no alto. Os outros jogadores continuam vendo o publicado.</p>
+<p><strong>Um editor de cada vez.</strong> Enquanto um administrador edita, os outros veem o painel só para olhar, com um aviso que diz quem está editando. Quando o outro fecha o painel, ou passam 2 minutos sem sinal do painel dele, <strong>Eu edito</strong> dá a vez; as mudanças salvas do outro não se perdem. Se alguém tinha salvado ou publicado quando você pega a vez, carrega-se o mais recente, e o que você não salvou se perde. Se alguém publicou depois que você começou o seu rascunho, esse rascunho não pode mais ser publicado: o painel oferece começar do publicado ou descartá-lo.</p>
+<p><strong>Valor de fábrica.</strong> Cada opção que você mudou mostra <strong>Voltar ao padrão</strong>. <strong>Valores padrão</strong> deixa as opções da seção inteira como vieram; as listas, como os lugares ou as portas, não são tocadas.</p>
+<p><strong>Busca e ajuda.</strong> A busca no alto encontra qualquer opção por uma palavra, mesmo sem acento. Cada &quot;?&quot; explica a opção, com um exemplo, os seus limites e o seu valor de fábrica.</p>
+<p><strong>Conforto.</strong> Tudo funciona pelo teclado (Tab, Enter e Esc). <strong>Tamanho do texto</strong> aumenta ou diminui as letras do painel, só no seu PC. <strong>Idioma do painel</strong> muda o idioma do painel. Se você for Admin, muda também os nomes do mapa para todos e o idioma dos jogadores cujo jogo não está em português, inglês nem espanhol.</p>
+<p><strong>Ligar e desligar o Natal.</strong> No alto, o interruptor <strong>Natal ligado</strong> / <strong>Natal desligado</strong>, só para Admin. Ao desligar saem a neve, a decoração, as luzes, os presentes e os bonecos; não se juntam bolas, e o calendário e a janela do jogador se fecham. A configuração e o progresso dos jogadores são mantidos, e ao ligar tudo volta. Desligar pede confirmação. O estado fica guardado mesmo que você reinicie o servidor.</p>
+<h2 id="cada-secao-do-painel"><span class="n">9.</span>Cada seção do painel</h2>
+<p>Cada parte funciona só com o seu interruptor ligado em <strong>Módulos</strong>. Nas tabelas, &quot;Opções avançadas&quot; são as que ficam dentro desse menu da sua seção.</p>
+<h3 id="resumo">Resumo</h3>
+<p>O que convém revisar e o que você tem perto:</p>
+<ul>
+<li><p><strong>Para revisar:</strong></p>
+<ul>
+<li>os problemas do rascunho;</li>
+<li>prêmios com itens que o seu servidor não tem;</li>
+<li>o que falta no seu servidor (sistema base, inventário, OneSync, uma versão do jogo antiga).</li>
+</ul>
+<p>Quase todas as linhas têm um botão para arrumar ou para ir ao lugar.</p>
+</li>
+<li><p><strong>Calendário:</strong> quanto cada jogador recebe no total com as portas de agora e, à parte, com o presente dourado.</p>
+</li>
+<li><p><strong>Cenas mais próximas</strong> e <strong>Presentes mais próximos</strong>, com a distância e para que lado estão. Quando você está ao lado de uma cena, aparecem também os objetos dela.</p>
+</li>
+</ul>
+<h3 id="modulos">Módulos</h3>
+<p>Ligue só as partes que quiser. Uma parte desligada some para os jogadores.</p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Neve</td><td>Neve no chão, pegadas e nevadas.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Decoração</td><td>Cenas de Natal e enfeites pelo mapa.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Luzes</td><td>Luzes e enfeites que brilham.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Presentes</td><td>Presentes que caem do céu, com prêmio.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Bolas de neve</td><td>Os jogadores pegam neve e arremessam. Não machuca.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Bonecos de neve</td><td>Cada jogador pode montar seus bonecos de neve.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Calendário do Advento</td><td>Um prêmio por dia até o Natal.</td><td>Ligado</td><td>Ligado, Desligado</td></tr></tbody></table></div>
+<h3 id="janela-do-jogador">Janela do jogador</h3>
+<p>O que cada jogador vê ao digitar o comando, e a tecla para montar bonecos. O comando novo funciona na hora.</p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Janela do jogador</td><td>A janela que o comando abre. Desligada, o comando diz que não está disponível.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Comando da janela</td><td>O que o jogador digita no chat para abri-la, sem a barra.<br><em>Só com “Janela do jogador” ligado.</em></td><td><code>xmas</code></td><td>Começa com uma letra; depois minúsculas, números e _, até 16</td></tr>
+<tr><td>Aba Presentes</td><td>Quantos presentes abriu, os prêmios extras e os prêmios para pegar.<br><em>Só com “Janela do jogador” e “Presentes” ligados.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Aba Ranking</td><td>Os 10 que mais abriram presentes e o lugar de cada jogador.<br><em>Só com “Janela do jogador” e “Presentes” ligados.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Aba Bonecos</td><td>Seus bonecos, quanto tempo resta e o botão para montar outro.<br><em>Só com “Janela do jogador” e “Bonecos de neve” ligados.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Aba Calendário</td><td>O calendário do Advento: uma porta por dia, com o seu presente.<br><em>Só com “Janela do jogador” e “Calendário do Advento” ligados.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Montar com uma tecla</td><td>O jogador segura a tecla, escolhe o lugar com o olhar e solta. Desligado, só se monta pela janela.<br><em>Só com “Bonecos de neve” ligado.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Tecla para montar</td><td>Uma letra, um número, F1 a F12, NUMPAD0 a 9, HOME, END, INSERT, DELETE, PAGEUP ou PAGEDOWN. Cada jogador pode mudar nos ajustes do FiveM.<br><em>Só com “Bonecos de neve” e “Montar com uma tecla” ligados.</em></td><td><code>O</code></td><td>Letras (exceto E e X), números, F1 a F12, NUMPAD0 a NUMPAD9, HOME, END, INSERT, DELETE, PAGEUP, PAGEDOWN</td></tr></tbody></table></div>
+<h3 id="neve">Neve</h3>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Quanta neve</td><td>Neve no chão: não caem flocos e quase não reduz o FPS. Com nevada, o FPS cai mais.<br><em>Custa FPS com: Nevada leve, Nevada forte, Nevasca.</em></td><td>Nevada leve</td><td>Neve no chão, Nevada leve, Nevada forte, Nevasca</td></tr>
+<tr><td>Marcas na neve</td><td>Os passos e as rodas deixam marca na neve.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Pista escorregadia</td><td>Quanto os carros escorregam. Só dá para notar com “Nevada forte”.</td><td>0 %</td><td>0 – 100 %</td></tr>
+<tr><td>Script de clima</td><td>O que controla o clima do seu servidor. “Automático” acha sozinho; mude se ele errar.<br><em>Em “Opções avançadas”.</em></td><td>Automático</td><td>Automático, qb-weathersync, Renewed, cd_easytime, vSync, esx_weather, Nenhum</td></tr>
+<tr><td>Lago Alamo congelado</td><td>Os jogadores podem andar sobre o lago. Precisa do mapa gratuito nve_iced_alamo.<br><em>Em “Opções avançadas”.</em></td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Voltar ao clima normal</td><td>Ao desligar o Natal, volta o clima que havia antes.<br><em>Em “Opções avançadas”.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr></tbody></table></div>
+<p>Com qb-weathersync ou vSync, as pegadas só aparecem com &quot;Nevada forte&quot;; o painel avisa.</p>
+<h3 id="decoracao">Decoração</h3>
+<p>Cenas natalinas e enfeites pelo mapa, sempre ao ar livre. As cenas de fábrica são:</p>
+<ul>
+<li><p>Natal Legion Square</p>
+</li>
+<li><p>Natal Vinewood</p>
+</li>
+<li><p>Natal Del Perro</p>
+</li>
+<li><p>Natal Vespucci</p>
+</li>
+<li><p>Natal Mirror Park</p>
+</li>
+<li><p>Natal Rockford Hills</p>
+</li>
+<li><p>Natal Praia Vespucci</p>
+</li>
+<li><p>Natal Sandy Shores</p>
+</li>
+<li><p>Natal Paleto Bay</p>
+</li>
+<li><p>Natal Grapeseed</p>
+</li>
+<li><p>Natal Harmony</p>
+</li>
+<li><p>Natal Chumash</p>
+</li>
+<li><p>Natal Observatório</p>
+</li>
+<li><p>Natal Pillbox Hill</p>
+</li>
+<li><p>Natal Lago Vinewood</p>
+</li>
+<li><p>Natal Great Chaparral</p>
+</li>
+<li><p><strong>Cenas.</strong> Cada cena é formada por vários objetos num lugar. Você pode renomear, desligar, tirar o ícone do mapa, mover inteira ou editar objeto por objeto (veja &quot;Colocar e mover coisas no mundo&quot;). <strong>Adicionar cena</strong> põe uma nova feita com um dos modelos, até 30 cenas. As de fábrica se desligam, não se apagam.</p>
+</li>
+<li><p><strong>Decoração avulsa.</strong> Objetos que você põe, um por um.</p>
+</li>
+<li><p><strong>Áreas sem decoração</strong> (em &quot;Opções avançadas&quot;). Círculos do mapa onde não aparece nenhum enfeite.</p>
+</li>
+</ul>
+<p>Se o mapa já tiver a árvore de Natal gigante no mesmo lugar, a nossa não aparece, para nunca haver duas.</p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Ícones no mapa</td><td>Os jogadores veem as cenas no mapa. Desligado, nenhum aparece; ligado, você escolhe em cada cena.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Máximo de objetos</td><td>Quantos objetos pode haver no mapa todo. Ao chegar, os que sobram não aparecem.<br><em>Em “Opções avançadas”.</em></td><td>600 objetos</td><td>10 – 2.000 objetos</td></tr>
+<tr><td>Corrigir a altura até</td><td>Se um enfeite ficou um pouco afundado ou no ar, ele é apoiado no chão sozinho.<br><em>Em “Opções avançadas”.</em></td><td>3 metros</td><td>1,5 – 8 metros</td></tr></tbody></table></div>
+<h3 id="luzes">Luzes</h3>
+<p>Enfeites que brilham e luzes que iluminam de verdade. As luzes de fábrica ficam dentro das cenas; <strong>Luzes no mapa</strong> são as que você põe. Uma luz de fábrica que você tirou ou moveu volta ao lugar pelo <strong>Editar</strong> da cena dela.</p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Quando brilham</td><td>Se os enfeites iluminam ao redor sempre ou só à noite. Os enfeites aparecem sempre.<br><em>Só com “Iluminar em volta” ligado.</em></td><td>Só à noite</td><td>Sempre, Só à noite</td></tr>
+<tr><td>Começa a noite</td><td>Hora do jogo em que começam a iluminar.<br><em>Só com “Iluminar em volta” ligado.</em></td><td><code>19:00</code></td><td>HH:MM, de 00:00 a 23:59</td></tr>
+<tr><td>Termina a noite</td><td>Hora do jogo em que param de iluminar.<br><em>Só com “Iluminar em volta” ligado.</em></td><td><code>07:00</code></td><td>HH:MM, de 00:00 a 23:59</td></tr>
+<tr><td>Iluminar em volta</td><td>À noite, os enfeites iluminam o chão e as pessoas. Reduz o FPS perto deles.<br><em>Custa FPS.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Cor da luz</td><td>A cor com que iluminam.<br><em>Só com “Iluminar em volta” ligado.</em></td><td><code>#FFD58A</code></td><td>Qualquer cor</td></tr>
+<tr><td>Força da luz</td><td>Com que força iluminam.<br><em>Só com “Iluminar em volta” ligado.</em></td><td>40</td><td>1 – 100</td></tr>
+<tr><td>Alcance da luz</td><td>Até quantos metros a luz chega.<br><em>Só com “Iluminar em volta” ligado.</em></td><td>8 metros</td><td>2 – 25 metros</td></tr>
+<tr><td>Luzes ao mesmo tempo</td><td>Quantas iluminam perto de um jogador ao mesmo tempo. Mais luzes, menos FPS.<br><em>Só com “Iluminar em volta” ligado. Em “Opções avançadas”.</em></td><td>2 luzes</td><td>1 – 8 luzes</td></tr></tbody></table></div>
+<h3 id="bolas-e-bonecos">Bolas e bonecos</h3>
+<p><strong>Bolas de neve</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Bolas por vez</td><td>Quantas o jogador pega cada vez que se abaixa.</td><td>1 bola</td><td>1 – 10 bolas</td></tr>
+<tr><td>Máximo que pode levar</td><td>Quantas bolas um jogador pode levar.</td><td>6 bolas</td><td>1 – 25 bolas</td></tr>
+<tr><td>Espera para pegar</td><td>Quanto o jogador espera para pegar de novo.</td><td>3 segundos</td><td>0 – 30 segundos</td></tr>
+<tr><td>Tecla para pegar</td><td>Uma letra, um número, F1 a F12, NUMPAD0 a 9, HOME, END, INSERT, DELETE, PAGEUP ou PAGEDOWN. Cada jogador pode mudar nos ajustes do FiveM.</td><td><code>G</code></td><td>Letras (exceto E e X), números, F1 a F12, NUMPAD0 a NUMPAD9, HOME, END, INSERT, DELETE, PAGEUP, PAGEDOWN</td></tr></tbody></table></div>
+<p><strong>Bonecos de neve</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Máximo por jogador</td><td>Quantos bonecos cada jogador pode ter ao mesmo tempo.</td><td>1 boneco</td><td>1 – 20 bonecos</td></tr>
+<tr><td>Máximo em uma área</td><td>Quantos bonecos, de qualquer jogador, podem ficar juntos. Evita que encham um lugar.</td><td>3 bonecos</td><td>1 – 50 bonecos</td></tr>
+<tr><td>Tamanho da área</td><td>Até quantos metros em volta contam para o máximo em uma área.</td><td>30 metros</td><td>10 – 200 metros</td></tr>
+<tr><td>Quanto duram</td><td>Depois desse tempo o boneco derrete sozinho.</td><td>10 minutos</td><td>5 – 240 minutos</td></tr>
+<tr><td>Tempo para montar</td><td>Quanto o jogador leva para montar um. Pode cancelar com X.</td><td>8 segundos</td><td>2 – 20 segundos</td></tr>
+<tr><td>Espera para montar outro</td><td>Quanto o jogador espera depois de montar um ou cancelar.</td><td>60 segundos</td><td>0 – 120 segundos</td></tr></tbody></table></div>
+<p><strong>Opções avançadas</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Distância da rua</td><td>A quantos metros da rua, no mínimo, dá para montar um.<br><em>Em “Opções avançadas”.</em></td><td>10 metros</td><td>0 – 50 metros</td></tr>
+<tr><td>Máximo no servidor</td><td>Quantos bonecos pode haver ao mesmo tempo somando todos os jogadores.<br><em>Em “Opções avançadas”.</em></td><td>40 bonecos</td><td>10 – 100 bonecos</td></tr></tbody></table></div>
+<p><strong>Áreas sem bolas de neve</strong> e <strong>Áreas sem bonecos</strong> (em &quot;Opções avançadas&quot;): círculos do mapa onde não se pode juntar neve ou montar bonecos. A distância até a rua é medida pelo jogo do jogador; as zonas proibidas são controladas pelo servidor.</p>
+<h3 id="presentes">Presentes</h3>
+<p>Presentes que caem do céu. O jogador procura, abre e ganha um prêmio.</p>
+<p><strong>Como caem</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>De quem são?</td><td>Se cada jogador tem seus próprios presentes ou se são os mesmos para todos.</td><td>De todos</td><td>De cada jogador, De todos</td></tr>
+<tr><td>Cai um a cada</td><td>De quanto em quanto tempo cai um presente de paraquedas. O primeiro cai assim que o Natal é ligado.</td><td>30 minutos</td><td>1 – 240 minutos</td></tr>
+<tr><td>Quantos ao mesmo tempo</td><td>Ao chegar a esse número, não caem mais até alguém abrir um. Com “De cada jogador”, conta para cada um.</td><td>2 presentes</td><td>1 – 50 presentes</td></tr>
+<tr><td>Abrir com target</td><td>Além da tecla E, o presente abre com ox_target ou qb-target.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Sinalizador no chão</td><td>Cai com um sinalizador vermelho visto de longe. Escolha quanto tempo fica aceso no chão. Sem lag nem dados de rede: cada jogador o desenha no próprio jogo.</td><td>Até abrir</td><td>20 s, 10 min, 30 min, 1 h, 3 h, Até abrir</td></tr>
+<tr><td>Usar os lugares de fábrica</td><td>Os lugares que o script já traz. Desligado, só caem nos que você adicionou.</td><td>Ligado</td><td>Ligado, Desligado</td></tr></tbody></table></div>
+<p><strong>Lugares onde caem.</strong> Cada presente cai num destes lugares, ao acaso. Há os 20 de fábrica e os que você adiciona com <strong>Adicionar presente</strong>. Pode haver até 50 em uso; no alto diz quantos há. Um lugar de fábrica pode ser desligado, movido ou receber prêmios próprios; <strong>Recuperar os de fábrica</strong> os devolve como vieram. Um presente nunca cai a menos de 10 metros de outro.</p>
+<p><strong>Prêmios</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Máximo por dia</td><td>Quantos presentes cada jogador pode abrir por dia. 0 = sem limite.</td><td>5 por jogador</td><td>0 – 100 por jogador</td></tr>
+<tr><td>Máximo por semana</td><td>Quantos presentes cada jogador pode abrir por semana, de segunda a domingo. 0 = sem limite.</td><td>0 por jogador</td><td>0 – 500 por jogador</td></tr>
+<tr><td>Se o prêmio não couber</td><td>O que acontece quando o inventário do jogador está cheio.</td><td>O presente espera</td><td>O presente espera, O prêmio espera</td></tr></tbody></table></div>
+<ul>
+<li><strong>Prêmios gerais:</strong> uma lista de pacotes. Cada presente dá um pacote, de 1 a 5 coisas juntas, conforme o seu %. Os % precisam somar 100. <strong>Dividir igual</strong> e <strong>Ajustar para 100%</strong> ajudam você.</li>
+<li>Cada coisa é dinheiro (dinheiro vivo ou banco) ou um item, com a sua quantidade.</li>
+<li>Um lugar pode ter <strong>prêmios próprios</strong>: ali eles substituem os gerais, nunca se misturam.</li>
+<li>De fábrica: $500 em dinheiro (100 %).</li>
+</ul>
+<p><strong>Prêmios extras e meta do servidor</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Prêmios extras</td><td>O jogador ganha algo a mais ao chegar a certa quantidade de presentes.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Meta do servidor</td><td>Se todos juntos abrirem certa quantidade de presentes, há um prêmio para quem ajudou.</td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Presentes somando todos</td><td>Quantos presentes é preciso abrir somando todos os jogadores.<br><em>Só com “Meta do servidor” ligado.</em></td><td>500 presentes</td><td>10 – 1.000.000 presentes</td></tr>
+<tr><td>Mínimo para ganhar</td><td>Ganha o prêmio quem abriu pelo menos essa quantidade.<br><em>Só com “Meta do servidor” ligado.</em></td><td>3 presentes</td><td>1 – 50 presentes</td></tr></tbody></table></div>
+<ul>
+<li><strong>Prêmios extras:</strong> o que o jogador ganha ao chegar a certa quantidade de presentes, uma vez cada um. De fábrica: 5 → $1.000 em dinheiro · 10 → $2.500 em dinheiro · 25 → $5.000 em dinheiro · 50 → $10.000 em dinheiro. Se você adicionar um novo, quem já passou dessa quantidade o recebe com o próximo presente.</li>
+<li><strong>Meta do servidor:</strong> quando todos juntos abrem a quantidade escolhida, uma vez por temporada, cada jogador que abriu pelo menos o mínimo recebe o <strong>Prêmio da meta</strong>. Quem não estava conectado recebe ao entrar, e quem chega ao mínimo depois recebe com o presente seguinte. De fábrica: $2.000 em dinheiro.</li>
+</ul>
+<p><strong>Avisos</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Avisar ao abrir um</td><td>O jogador vê quantos tem cada vez que abre um presente.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Avisar ao bater a meta</td><td>Todos os jogadores veem o aviso.<br><em>Só com “Meta do servidor” ligado.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr></tbody></table></div>
+<p><strong>Opções avançadas</strong></p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>De onde se vê</td><td>A quantos metros começa a aparecer um presente que já está no chão. Enquanto cai, dá para ver de muito mais longe.<br><em>Em “Opções avançadas”.</em></td><td>40 metros</td><td>0 – 200 metros</td></tr>
+<tr><td>Distância entre presentes</td><td>Dois presentes nunca caem mais perto que isso. Com 0 são 10 metros.<br><em>Em “Opções avançadas”.</em></td><td>30 metros</td><td>0 – 2.000 metros</td></tr>
+<tr><td>Fuso horário</td><td>Diz que horas são no seu país, para o máximo por dia e por semana voltar a zero na sua hora.<br><em>Em “Opções avançadas”.</em></td><td>-180 minutos (UTC−03:00)</td><td>-720 – 840 minutos, de 15 em 15</td></tr>
+<tr><td>A que horas começa o dia</td><td>A essa hora a contagem do dia volta a zero.<br><em>Em “Opções avançadas”.</em></td><td>6 h</td><td>0 – 23 h</td></tr>
+<tr><td>Máximo no total</td><td>Quantos presentes cada jogador pode abrir no total. 0 = sem limite.<br><em>Em “Opções avançadas”.</em></td><td>0 por jogador</td><td>0 – 10.000 por jogador</td></tr>
+<tr><td>Espera entre presentes</td><td>Quanto um jogador espera para abrir outro.<br><em>Em “Opções avançadas”.</em></td><td>60 segundos</td><td>0 – 3.600 segundos</td></tr>
+<tr><td>De onde se abre</td><td>A quantos metros do presente é preciso estar para abrir.<br><em>Em “Opções avançadas”.</em></td><td>4 metros</td><td>1 – 10 metros</td></tr>
+<tr><td>Se alguém trapacear</td><td>O que fazer se um jogador tentar abrir presentes de longe ou rápido demais.<br><em>Em “Opções avançadas”.</em></td><td>Só registrar</td><td>Só registrar, Expulsar</td></tr></tbody></table></div>
+<p><strong>Caixas de presente</strong> (em &quot;Opções avançadas&quot;): qual caixa cai. Se você puser várias, cai uma ao acaso.</p>
+<p>O dia dos presentes (o calendário tem o seu próprio horário) começa na hora de &quot;A que horas começa o dia&quot;, conforme o seu &quot;Fuso horário&quot;. O fuso horário é uma diferença fixa em relação ao UTC: não muda sozinho com o horário de verão. A semana começa na segunda-feira.</p>
+<p><strong>Contra trapaças.</strong> O servidor confere se o jogador está perto, a pé e se o presente já caiu. Também confere se ele não abre presentes mais rápido do que é possível de um lugar a outro. Se um jogador fizer 5 coisas suspeitas em 10 minutos, isso fica no registro e no console do servidor; com &quot;Expulsar&quot;, além disso, ele sai do servidor.</p>
+<h3 id="calendario-do-advento">Calendário do Advento</h3>
+<p>Um prêmio por dia até o Natal. Os jogadores o abrem na aba <strong>Calendário</strong> da janela deles.</p>
+<div class="table"><table><thead><tr><th>Opção</th><th>O que faz</th><th>Padrão</th><th>Valores permitidos</th></tr></thead><tbody><tr><td>Mês</td><td>O mês do calendário. De fábrica, dezembro.</td><td>12</td><td>1 – 12</td></tr>
+<tr><td>Primeiro dia</td><td>O dia do mês em que a porta 1 abre.</td><td>1</td><td>1 – 31</td></tr>
+<tr><td>Hora em que o dia muda</td><td>Nesta hora abre a próxima porta (0 = meia-noite).</td><td>0 h</td><td>0 – 23 h</td></tr>
+<tr><td>Fuso horário (UTC)</td><td>Diferença com o UTC, em minutos. Brasília é -180.</td><td>-180 minutos (UTC−03:00)</td><td>-720 – 840 minutos, de 15 em 15</td></tr>
+<tr><td>Porta 25 surpresa</td><td>Adiciona a porta 25, o presente grande do meio.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Embaralhar as portas</td><td>As portas saem fora de ordem, como num calendário real. Mesma ordem para todos.</td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Podem ser recuperadas</td><td>As portas passadas abrem depois, até o último dia. Desligado: o dia não aberto se perde.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Recuperar custa dinheiro</td><td>Para abrir uma porta passada é preciso pagar com dinheiro do jogo.<br><em>Só com “Podem ser recuperadas” ligado.</em></td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Custo por porta</td><td>Quanto custa recuperar cada porta passada.<br><em>Só com “Recuperar custa dinheiro” ligado.</em></td><td>500</td><td>1 – 10.000.000</td></tr>
+<tr><td>Cobrado de</td><td>De onde sai o dinheiro para recuperar.<br><em>Só com “Recuperar custa dinheiro” ligado.</em></td><td>Banco</td><td>Dinheiro, Banco</td></tr>
+<tr><td>Presente dourado</td><td>Liga a segunda fileira de presentes para quem tem premium.</td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Com dinheiro do jogo</td><td>O jogador compra na janela do calendário.<br><em>Só com “Presente dourado” ligado.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Preço</td><td>Quanto custa o premium por temporada, em dinheiro do jogo.<br><em>Só com “Com dinheiro do jogo” ligado.</em></td><td>25.000</td><td>1 – 100.000.000</td></tr>
+<tr><td>Cobrado de</td><td>De onde sai o dinheiro do premium.<br><em>Só com “Com dinheiro do jogo” ligado.</em></td><td>Banco</td><td>Dinheiro, Banco</td></tr>
+<tr><td>Com código</td><td>O jogador digita um código na janela. Os códigos ficam abaixo.<br><em>Só com “Presente dourado” ligado.</em></td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Com a loja do servidor</td><td>Mostra o endereço da loja. A loja dá o premium com: <code>uga_advent_premium {sid}</code>.<br><em>Só com “Presente dourado” ligado.</em></td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Endereço da loja</td><td>A página onde se compra o premium.<br><em>Só com “Com a loja do servidor” ligado.</em></td><td>—</td><td>Um endereço https://</td></tr>
+<tr><td>Estilo</td><td>Um estilo natalino pronto, com suas cores e seu papel de presente.</td><td>Natal clássico</td><td>Natal clássico, Neve, Noite de Natal, Vila</td></tr>
+<tr><td>Letra</td><td>A tipografia dos títulos e números.</td><td>Festiva</td><td>Festiva, Elegante, Arredondada, Bem clara</td></tr>
+<tr><td>Usar minhas cores</td><td>Troca as cores do estilo pelas que você escolher abaixo.</td><td>Desligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Cor principal</td><td>O cabeçalho e metade das portas.<br><em>Só com “Usar minhas cores” ligado.</em></td><td><code>#A3192D</code></td><td>Qualquer cor</td></tr>
+<tr><td>Cor secundária</td><td>A outra metade das portas e as abas.<br><em>Só com “Usar minhas cores” ligado.</em></td><td><code>#17633D</code></td><td>Qualquer cor</td></tr>
+<tr><td>Cor dos detalhes</td><td>Fitas, números em destaque e botões.<br><em>Só com “Usar minhas cores” ligado.</em></td><td><code>#F2C75C</code></td><td>Qualquer cor</td></tr>
+<tr><td>Cor de fundo</td><td>O fundo da janela.<br><em>Só com “Usar minhas cores” ligado.</em></td><td><code>#0C2619</code></td><td>Qualquer cor</td></tr>
+<tr><td>Luzes</td><td>A guirlanda de luzes no alto da janela.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Neve caindo</td><td>Flocos e brilhos caindo atrás do conteúdo.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Enfeites</td><td>As bolas penduradas e o azevinho dos cantos.</td><td>Ligado</td><td>Ligado, Desligado</td></tr>
+<tr><td>Brilho da porta de hoje</td><td>A porta do dia brilha para ser vista na hora.</td><td>Ligado</td><td>Ligado, Desligado</td></tr></tbody></table></div>
+<p><strong>Portas.</strong> Cada porta tem o <strong>presente do dia</strong>, para todos, e o <strong>presente dourado</strong>, para quem tem premium. Cada um é dinheiro ou um item, até 5 coisas, sem nada ao acaso.</p>
+<ul>
+<li>De fábrica vêm as 25 portas com dinheiro: no total, $35.000 em dinheiro por jogador. O presente dourado de fábrica soma $70.000 no banco.</li>
+<li><strong>Criar as N que faltam</strong>, <strong>Copiar para o próximo</strong> e <strong>Copiar para as vazias</strong> ajudam a preencher rápido.</li>
+<li>O <strong>Resumo</strong> diz quanto cada jogador recebe com as portas de agora.</li>
+</ul>
+<p><strong>Dias perdidos.</strong></p>
+<ul>
+<li>Com &quot;Podem ser recuperadas&quot; desligado, o dia que não foi aberto se perde.</li>
+<li>Ligado, as portas passadas abrem até o último dia.</li>
+<li>Com &quot;Recuperar custa dinheiro&quot;, o jogador paga por cada porta passada. Se o presente não puder ser entregue, o dinheiro é devolvido; se também não puder ser devolvido, fica em <strong>Prêmios para pegar</strong>, que também aparecem na aba <strong>Calendário</strong>.</li>
+</ul>
+<p><strong>Presente dourado (premium).</strong> Desligado, não deixa rastro na janela do jogador. Dá para conseguir de três formas, que podem ser combinadas:</p>
+<ul>
+<li><strong>Com dinheiro do jogo</strong>, pela janela do calendário.</li>
+<li><strong>Com código.</strong> Você os carrega em <strong>Códigos de premium</strong>, cada um com os seus <strong>usos</strong> (quantas pessoas podem resgatá-lo). Cada pessoa usa um código uma vez só. Só o nível Admin vê os códigos. Com 5 códigos errados em 10 minutos, essa conta não pode tentar de novo até passarem 10 minutos desde o primeiro.</li>
+<li><strong>Com a loja do servidor:</strong> a janela mostra o endereço da sua loja (veja &quot;Vender o presente dourado na sua loja&quot;).</li>
+</ul>
+<p>O que se paga dá sempre os presentes fixos das portas: nada ao acaso. Quando o calendário termina, a janela não oferece mais o presente dourado; quem já o tem ainda pode recebê-lo nas portas que abriu, até o fim do ano (se o calendário termina em janeiro, até o seguinte começar).</p>
+<h3 id="jogadores">Jogadores</h3>
+<p>Procure um jogador pelo nome (o do FiveM ou o do personagem) ou pelo ID. A ficha dele mostra:</p>
+<ul>
+<li>se está conectado;</li>
+<li>quantos presentes abriu, hoje e na semana;</li>
+<li>o último presente e os prêmios extras que recebeu;</li>
+<li>o prêmio da meta e os prêmios para pegar;</li>
+<li>os bonecos dele;</li>
+<li>o calendário: as portas que abriu e se tem o presente dourado.</li>
+</ul>
+<p>Cada ação da ficha pede um motivo e fica no registro com o seu nome:</p>
+<div class="table"><table><thead><tr><th>Ação</th><th>Nível</th></tr></thead><tbody><tr><td><strong>Corrigir quantos tem.</strong> Não entrega os prêmios extras do meio nem o prêmio da meta, e nunca passa do máximo no total. Só com jogadores conectados ou que já abriram algum presente na temporada</td><td>Moderador</td></tr>
+<tr><td><strong>Remover</strong> um prêmio para pegar</td><td>Moderador</td></tr>
+<tr><td>Tirar um dos bonecos dele</td><td>Moderador</td></tr>
+<tr><td><strong>Dar um prêmio de novo.</strong> Conectado, recebe agora; se não, pega depois na janela dele. Cada prêmio, uma vez a cada 24 horas para cada jogador</td><td>Admin</td></tr>
+<tr><td>Dar ou tirar o presente dourado, e <strong>Repor</strong> uma porta do calendário: volta a ficar fechada e o jogador sempre pode abri-la de novo, de graça, mesmo um dia passado que não pode ser recuperado ou que custa dinheiro recuperar. No calendário dele ela aparece como <strong>Reposta</strong></td><td>Admin</td></tr></tbody></table></div>
+<p>Em <strong>Bolas e bonecos</strong>, um Moderador também pode tirar os bonecos que tem perto, ou todos os que estão a 30 metros: não pede motivo, pede confirmação, e fica no registro.</p>
+<p><strong>Zerar todos</strong> (Admin) começa uma temporada nova de presentes, por exemplo no ano que vem. Todos voltam a zero e o anterior fica guardado. Pede para digitar uma palavra para confirmar.</p>
+<h3 id="administracao">Administração</h3>
+<p>Quem pode abrir este painel:</p>
+<ul>
+<li><strong>Dar acesso</strong> a um jogador conectado, com o nível dele: Admin, Moderador ou Só ver. Só um Admin do sistema base ou do <code>server.cfg</code> dá ou tira acessos; quem recebeu pelo painel, não.</li>
+<li><strong>Quem tem acesso:</strong> os que receberam pelo painel podem ser tirados aqui. Os do sistema base ou do <code>server.cfg</code> são alterados lá.</li>
+<li><strong>O que cada um pode fazer.</strong></li>
+<li><strong>Avançado: server.cfg:</strong> as linhas para dar acesso por grupo, prontas para copiar.</li>
+</ul>
+<p>Os níveis são explicados em &quot;Permissões&quot;.</p>
+<h3 id="historico">Histórico</h3>
+<ul>
+<li><strong>Versões publicadas:</strong> cada vez que você publica fica a versão, com a data e o autor: as últimas 30, contando a publicada. <strong>Voltar a esta</strong> a traz para o rascunho para você revisar e publicar, com os códigos de premium que estão publicados agora (os que você adicionou só no rascunho se perdem). O que os jogadores já ganharam não é tocado.</li>
+<li><strong>Voltar tudo ao padrão</strong> monta um rascunho com a configuração de fábrica, para revisar e publicar, com os códigos de premium que estão publicados (os que você adicionou só no rascunho se perdem).</li>
+<li><strong>Registro:</strong> cada publicação, cada mudança no mundo, cada presente aberto, cada ajuda a um jogador e cada possível trapaça, com quem fez e a quem. Dá para filtrar por tipo e por nome. Mostra as últimas 50 linhas, e <strong>Ver mais antigos</strong> traz as 50 anteriores. Guarda os últimos 90 dias: o que for mais antigo é apagado sozinho.</li>
+</ul>
+<h2 id="colocar-e-mover-coisas-no-mundo"><span class="n">10.</span>Colocar e mover coisas no mundo</h2>
+<p>Com o painel aberto, perto do que você quer mudar.</p>
+<p><strong>Pôr algo novo.</strong> <strong>Adicionar presente</strong>, <strong>Adicionar decoração</strong>, <strong>Adicionar luz</strong> ou <strong>Adicionar cena</strong>. O painel se esconde e você vê o objeto na sua frente:</p>
+<div class="table"><table><thead><tr><th>Tecla</th><th>O que faz</th></tr></thead><tbody><tr><td>Roda do mouse</td><td>Girar de 15 em 15°</td></tr>
+<tr><td>Setas esquerda e direita</td><td>Girar fino</td></tr>
+<tr><td>Setas para cima e para baixo</td><td>Mais perto ou mais longe</td></tr>
+<tr><td>Page Up e Page Down</td><td>Subir e descer (não numa cena inteira)</td></tr>
+<tr><td>G</td><td>Voltar a apoiar no chão</td></tr>
+<tr><td>Enter</td><td>Colocar aqui</td></tr>
+<tr><td>Backspace ou Esc</td><td>Cancelar</td></tr></tbody></table></div>
+<p>O que você coloca vai para o rascunho: os jogadores veem quando você publicar.</p>
+<p><strong>Mover, tirar e editar.</strong> Cada linha de uma lista tem <strong>Ir</strong> (leva você até lá), <strong>Mover</strong> e tirar. Tudo isso é só para Admin, e mover ou tirar, com a vez de edição. Numa cena, <strong>Editar</strong> mostra os objetos um por um: você pode mover, tirar, <strong>Colocar outro igual</strong>, devolver ao lugar ou <strong>Adicionar objeto</strong>, até 25 objetos adicionados por cena. Ao passar o mouse sobre uma linha, aparece no mundo uma marca dourada sobre essa coisa.</p>
+<p><strong>Selecionar no mundo.</strong> Você mira num objeto e aperta <strong>E</strong> para editá-lo. Backspace ou Esc cancela.</p>
+<p><strong>Modo administrador.</strong> No jogo você vê o nome e a distância do que pode editar perto de você. Continua ao fechar o painel; também se liga e desliga com <code>/xmasadmin edit</code>.</p>
+<p><strong>Perto de você.</strong> O <strong>Resumo</strong> mostra o que está mais perto, com os metros e para que lado.</p>
+<h2 id="vender-o-presente-dourado-na-sua-loja"><span class="n">11.</span>Vender o presente dourado na sua loja</h2>
+<ol>
+<li><p>No painel, <strong>Calendário do Advento</strong>, ligue &quot;Presente dourado&quot; e &quot;Com a loja do servidor&quot;, e escreva o <strong>Endereço da loja</strong>.</p>
+</li>
+<li><p>Na sua loja (por exemplo, Tebex), no pacote do presente dourado, adicione este comando para o servidor de jogo:</p>
+<pre><code>uga_advent_premium {sid}
+</code></pre>
+<p>No Tebex, <code>{sid}</code> é o número do jogador no servidor: marque para o comando rodar &quot;só quando o jogador estiver conectado&quot;. Não use <code>{id}</code>: no Tebex é a conta do Cfx.re do comprador, não o número dele no jogo. Outra loja pode enviar, em vez do número, a licença do jogador (<code>license:...</code>; no Qbox, <code>license2:...</code>), e com a licença funciona mesmo que ele não esteja conectado.</p>
+</li>
+</ol>
+<p>O comando só funciona pelo console do servidor. Se o servidor estiver iniciando, o comando espera sozinho o calendário ficar pronto, até 10 minutos. Se não conseguir dar o presente dourado, o console mostra uma linha <code>ERROR</code>, para você dar manualmente em <strong>Jogadores</strong>. Se a compra chegar quando o calendário já terminou, ela conta para o calendário seguinte, e o console diz para qual.</p>
+<p>O que se vende é o acesso ao presente dourado, com os seus presentes fixos: nada ao acaso.</p>
+<h2 id="conectar-os-seus-outros-recursos"><span class="n">12.</span>Conectar os seus outros recursos</h2>
+<p>Os seus outros recursos podem ler o estado do Natal e ficar sabendo do que acontece. Essas chamadas são feitas do lado do servidor. Nada disso dá prêmios, soma a uma coleção nem liga ou desliga o Natal.</p>
+<pre><code class="language-lua">local ligado = exports.uga_christmas:isOn()                      -- true ou false
+local neve = exports.uga_christmas:getSnowLevel()                -- &#39;ground&#39;, &#39;light&#39;, &#39;heavy&#39;, &#39;storm&#39; ou false
+local presentes = exports.uga_christmas:getPlayerGiftCount(source) -- presentes desta temporada, ou nil
+
+AddEventHandler(&#39;uga_christmas:switched&#39;, function(on) end)                           -- Natal ligado ou desligado
+AddEventHandler(&#39;uga_christmas:giftFound&#39;, function(src, account, count, prizes) end) -- abriu um presente (prizes: o que ganhou)
+AddEventHandler(&#39;uga_christmas:milestone&#39;, function(src, account, count) end)         -- ganhou um prêmio extra
+AddEventHandler(&#39;uga_christmas:goalReached&#39;, function(found) end)                     -- a meta do servidor foi cumprida
+</code></pre>
+<p><code>getPlayerGiftCount</code> aceita o número do jogador ou a licença dele como o recurso a guarda (<code>license:...</code>; no Qbox, <code>license2:...</code>, em minúsculas); com uma licença que não conhece, devolve 0. No lado do cliente, <code>GlobalState[&#39;uga_xmas:on&#39;]</code> diz se o Natal está ligado.</p>
+<p>Esses eventos só saem do servidor. Escute-os com <code>AddEventHandler</code>, nunca com <code>RegisterNetEvent</code>: senão, o jogo de um jogador poderia enviá-los e o seu recurso acreditaria neles.</p>
+<h2 id="o-que-fica-aberto-no-codigo"><span class="n">13.</span>O que fica aberto no código</h2>
+<p>O recurso é protegido com o Cfx.re Asset Escrow e funciona em servidores cuja chave de licença é da conta do Cfx.re que o comprou. Estes arquivos ficam abertos para você ler e adaptar:</p>
+<ul>
+<li><code>server/bridge.lua</code>: tudo o que fala com o sistema base, o inventário e as permissões.</li>
+<li><code>server/weather.lua</code>: como fala com cada script de clima.</li>
+<li><code>shared/schema.lua</code>: a lista de todas as opções.</li>
+<li><code>shared/world.lua</code>: os modelos e os lugares das cenas de fábrica, e como um presente cai.</li>
+<li><code>shared/spots.lua</code>: os lugares de fábrica dos presentes.</li>
+<li><code>client/items.lua</code>: de onde vêm as imagens dos itens.</li>
+<li><code>sql/install.sql</code>: as tabelas. O recurso o lê ao iniciar para criá-las: não o apague nem tire partes dele. As do calendário estão no código.</li>
+<li><code>web/</code> e os arquivos de idioma: as telas do painel e do jogador.</li>
+</ul>
+<p>O resto é protegido.</p>
+<h2 id="perguntas-frequentes"><span class="n">14.</span>Perguntas frequentes</h2>
+<p><strong>Há algo ao acaso?</strong> O prêmio de um presente pode sair de uma lista com probabilidades, porque o presente é grátis. Se você deixar um único pacote a 100 %, como vem de fábrica, não há acaso. O que se paga, o presente dourado do calendário, dá sempre presentes fixos.</p>
+<p><strong>Não vejo nada no mapa.</strong> Confira se no alto do painel aparece <strong>Natal ligado</strong> e se a parte está ligada em <strong>Módulos</strong>. Depois olhe o <strong>Resumo</strong>: diz se falta algo, por exemplo uma versão do jogo mais nova.</p>
+<p><strong>Mudei algo e os jogadores não veem.</strong> As mudanças chegam quando você clica em <strong>Publicar</strong>. Se embaixo diz &quot;Rascunho salvo, sem publicar&quot;, falta esse passo.</p>
+<p><strong>Não cai nenhum presente.</strong> Confira se há lugares em uso (<strong>Presentes</strong>, &quot;Lugares onde caem&quot;) e que o máximo de &quot;Quantos ao mesmo tempo&quot; não esteja cheio. O primeiro presente cai assim que o Natal é ligado; os seguintes, a cada &quot;Cai um a cada&quot;.</p>
+<p><strong>Um jogador abriu um presente e não recebeu o prêmio.</strong> Se não cabia, o presente ficou no lugar ou o prêmio o espera na janela, conforme &quot;Se o prêmio não couber&quot;. Em <strong>Jogadores</strong> você vê os prêmios para pegar dele e pode dar um prêmio de novo.</p>
+<p><strong>Um jogador está com o inventário cheio no calendário.</strong> A porta não abre e nada é cobrado. Quando liberar espaço, ele pode abrir a porta.</p>
+<p><strong>Mudei a tecla e um jogador continua usando a anterior.</strong> A tecla anterior deixa de funcionar e cada jogador recebe a nova. Se um jogador tinha mudado a tecla nas configurações do FiveM, ali ele pode escolher outra para a nova.</p>
+<p><strong>Posso testar eu mesmo?</strong> Enquanto edita, no seu jogo você vê o rascunho; os jogadores veem o publicado. Para testar os presentes ou o calendário como jogador, jogue com o seu personagem normalmente: ninguém pode ajudar a si mesmo em <strong>Jogadores</strong>, mas pode jogar.</p>
+<p><strong>No ano que vem, começo do zero?</strong> O calendário começa de novo sozinho todo ano. Para os presentes, use <strong>Zerar todos</strong> em <strong>Jogadores</strong>: o anterior fica guardado.</p>
+<p><strong>Uma atualização reinicia os meus jogadores?</strong> Não. As atualizações mantêm a configuração e todo o progresso.</p>
+<p><strong>Funciona com vários personagens por jogador?</strong> Sim. Tudo é da conta: um jogador com vários personagens não junta o dobro.</p>
+<h2 id="suporte-e-reembolsos"><span class="n">15.</span>Suporte e reembolsos</h2>
+<ul>
+<li><strong>Discord:</strong> <a href="https://discord.gg/JHambSQ8Nm">https://discord.gg/JHambSQ8Nm</a> (um ticket no seu idioma: português, inglês ou espanhol).</li>
+<li>Respondemos em até 48 horas úteis. Para ajudar mais rápido, envie a versão do recurso, o seu sistema base e uma captura do <strong>Resumo</strong> do painel.</li>
+<li>Nunca vamos pedir senhas nem chaves.</li>
+</ul>
+<p><strong>Atualizações:</strong> as atualizações que corrigem algo que falha ou não funciona como descrito são grátis. Mudanças sob medida são combinadas pelo suporte.</p>
+<p><strong>Reembolsos:</strong> se o recurso não funcionar num sistema base compatível e não o consertarmos em 7 dias, devolvemos a compra pelo Tebex. Fora desse caso não há reembolsos depois de baixado.</p>
+<h2 id="historico-de-mudancas"><span class="n">16.</span>Histórico de mudanças</h2>
+<h3 id="0-0">1.0.0</h3>
+<ul>
+<li>Primeira versão.</li>
+</ul>
+</main>
+</div>
+<footer class="foot"><span>uGa Productions</span><a href="https://discord.gg/JHambSQ8Nm">Suporte no Discord</a><span>uGa Christmas: documentação 1.0.0</span></footer>
+<a class="totop" href="#top">Voltar ao topo</a>
+<script>window.UI_COPY="Copiar";window.UI_COPIED="Copiado";</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
